@@ -1,0 +1,406 @@
+{
+  "hubs": [
+    {
+      "slug": "chatgpt",
+      "group": "chatgpt",
+      "nav_label": "ChatGPT 专区",
+      "title": "ChatGPT Plus / Pro（5x·20x·50x）直充与礼品卡订阅对比",
+      "meta_description": "汇总 ChatGPT Plus 月卡与 Pro 5x/20x/50x 菲区直充、智利订阅与美区 iOS 礼品卡实时价格、续费条件与避坑指南，支持直达 AI 极速补给站（vipai.pro）自动发货下单。",
+      "badge": "ChatGPT 全档位直充",
+      "h1": "ChatGPT Plus / Pro 订阅直充与区服对比",
+      "lead": "整理当前在售的 8 款 ChatGPT 个人订阅规格，覆盖日常办公 Plus、高频开发 Pro 5x、主力 Pro 20x 与旗舰 Pro 50x，先核对原账号订阅状态再跳转 vipai.pro 下单。",
+      "comparison_intro": "不同区服的官方权益一致，核心差别在于适用账号状态（Free 新开 vs 老号续费）以及支付渠道（菲区/智利直充 vs 美区 iOS 礼品卡）：",
+      "tips": [
+        "【Free 无订阅新号】可选菲区 Plus / 20x 新开、智利 Pro 5x / 50x 或美区 iOS 礼品卡，按预算和配额直接匹配。",
+        "【菲区老订阅续费】若原账号已是菲区 Plus，可继续选菲区 Plus 次月续费；已是菲区 20x 且到期前 3 天内，选择「仅限菲区 20x 续费」专用规格。",
+        "【美区 iOS 礼品卡】适合偏好 Apple 账单体系的用户，Plus / Pro 5x / Pro 20x 均有对应规格。",
+        "【避坑提醒】智利订阅（Pro 5x / 50x）明确要求账号处于 Free 无订阅状态，已有未到期订阅请等失效后再拍，避免卡单。"
+      ],
+      "faqs": [
+        {
+          "q": "菲区、智利订阅和美区 iOS 礼品卡，模型功能有区别吗？",
+          "a": "账号在官方获得的同档位模型权限一致，区别主要在充值渠道、价格以及是否要求当前账号为 Free 无订阅状态。下单前核对商品页写的适用条件即可。"
+        },
+        {
+          "q": "已有 Plus 会员想升级 Pro 20x，能直接拍哪个？",
+          "a": "如果原订阅是菲区 Plus 或 5x，可直接看「ChatGPT Pro 20x · 菲区 / 新开 升级」；若原订阅是其他区未到期，建议等当前周期结束变为 Free 后再下单或先联系客服核对。"
+        },
+        {
+          "q": "付款后在哪里查进度和售后？",
+          "a": "所有付款与发货均在合作直充站 vipai.pro 完成，保存订单号后可随时在 vipai.pro 游客订单查询页查看状态，异常直接联系站内售后客服。"
+        }
+      ]
+    },
+    {
+      "slug": "gemini",
+      "group": "gemini",
+      "nav_label": "Gemini 专区",
+      "title": "Gemini Ultra 5x / 20x 礼品卡质保订阅对比与开通指南",
+      "meta_description": "对比 Gemini Ultra 5x 与 20x iOS 礼品卡质保订阅实时价格、Gemini 4 系列模型算力额度与影像创作权益，直达 vipai.pro 下单与库存查看。",
+      "badge": "Google AI 旗舰订阅",
+      "h1": "Gemini Ultra 5x / 20x 礼品卡订阅专区",
+      "lead": "面向深度推理、代码工程与多模态影像创作用户，提供 Gemini Ultra 5x 与 20x 两档 iOS 礼品卡质保订阅，实时同步 vipai.pro 库存与售价。",
+      "comparison_intro": "Gemini Ultra 5x 与 20x 均走 iOS 礼品卡正规订阅路径，按日常算力消耗选择档位：",
+      "tips": [
+        "【Gemini Ultra 5x】对应官方 99.99 美元档位，提供 5 倍高配算力与 Gemini 4 系列模型、Nano Banana Pro 影像能力，适合大多数高频个人用户。",
+        "【Gemini Ultra 20x】对应官方 199.99 美元旗舰档位，20 倍天花板使用上限，适合全天候高并发编程与重度研究，热销档位偶有缺货，可加入 Telegram 频道蹲补货通知。",
+        "【购前核对】先确认目标 Google 账号所在地区与网络环境可用，再前往 vipai.pro 核对当天库存并下单。"
+      ],
+      "faqs": [
+        {
+          "q": "Gemini Ultra 5x 和 20x 怎么选更划算？",
+          "a": "个人日常写代码、做研究与多模态生图，5x 额度通常已足够；如果你每天高强度长上下文并发调用且频繁触顶，再选 20x 旗舰档。"
+        },
+        {
+          "q": "显示暂缺货时什么时候补货？",
+          "a": "库存以 vipai.pro 实时页面为准，建议订阅 @vipaipro Telegram 频道，补货与上新会第一时间通知。"
+        }
+      ]
+    },
+    {
+      "slug": "claude",
+      "group": "claude",
+      "nav_label": "Claude API",
+      "title": "Claude API 满血中转 100 美元额度说明与直购入口",
+      "meta_description": "解决 Claude 账号频繁封号与海外信用卡门槛，提供 Claude API 满血中转 100 美元按量计费额度，支持主流模型调用，直达 vipai.pro 自动发货。",
+      "badge": "防封稳定 API 额度",
+      "h1": "Claude API 满血中转额度专区",
+      "lead": "专为被官方账号封号折腾烦了的开发者准备：无需自己养海外号或绑外币卡，获取中转站 100 美元可用额度，按实际 Token 消耗计费。",
+      "comparison_intro": "下单前请先分清「中转 API 额度」与「官方 Pro/Max 网页会员」的边界：",
+      "tips": [
+        "【定位明确】本商品为中转站 $100 API 额度，并非 Anthropic 官方网页版 Pro / Max 会员订阅，接入 Cursor、Claude Code、Cherry Studio 等支持自定义 Base URL 的客户端即可使用。",
+        "【按量扣费】不同模型单价与倍率不同，具体按实际 Token 消耗及中转站实时计费页面结算。",
+        "【省心防封】不需要频繁换号、接码或担心 IP 波动连坐封号，适合想稳定写代码的开发者直接测试体验。"
+      ],
+      "faqs": [
+        {
+          "q": "买了 Claude 中转 $100 额度可以登录 claude.ai 网页版吗？",
+          "a": "不能。它是 API 中转额度，需要把订单提供的 API Key 和接口地址填进你的编程 IDE、桌面客户端或脚本里调用。"
+        },
+        {
+          "q": "额度用完或调用异常怎么办？",
+          "a": "按订单内说明核对接口地址与余额页面；如遇到账或调用报错，保存订单号联系 vipai.pro 站内客服处理。"
+        }
+      ]
+    },
+    {
+      "slug": "codex",
+      "group": "codex",
+      "nav_label": "Codex 接码",
+      "title": "Codex 接码验证与邀请好友送点数自助发卡入口",
+      "meta_description": "提供 Codex / ChatGPT 美国短信接码自助激活卡密与 Codex 邀请好友送点数服务，付款自动发货，附完整操作核对要点。",
+      "badge": "Codex 接码与配套服务",
+      "h1": "Codex 接码验证 & 邀请点数专区",
+      "lead": "覆盖 Codex 注册验证与点数获取两大高频需求：付款后自动发卡密，按站内指引自助激活，无需交付主账号密码。",
+      "comparison_intro": "两款 Codex 配套工具定位不同，拍前请按需核对：",
+      "tips": [
+        "【Codex 接码验证】专用于 Codex / ChatGPT 短信验证场景，付款后自动发放激活卡密，按订单指引在指定页面自助取码，其他平台请勿误拍。",
+        "【Codex 邀请好友送点数】通过专属邀请机制按平台规则获取点数奖励（以账号实际奖励档位为准），不等于官方会员直充。",
+        "【重度写代码建议】如果你需要长期稳定高频使用 Codex 编程，搭配 ChatGPT Plus 或 Pro 5x/20x 订阅体验更连贯。"
+      ],
+      "faqs": [
+        {
+          "q": "接码服务是人工发验证码还是自动发卡密？",
+          "a": "付款后系统自动发放激活卡密，打开订单内说明的指定接码站点自助输入卡密即可接码，无需干等人工。"
+        },
+        {
+          "q": "Codex 邀请点数和 ChatGPT Plus/Pro 会员是什么关系？",
+          "a": "邀请点数是活动/任务类补充点数，受账号档位与平台规则限制；Plus/Pro 则是按月计算的正式会员订阅额度，两者不是同一类商品。"
+        }
+      ]
+    }
+  ],
+  "agents": [
+    {
+      "name": "OpenAI Codex / ChatGPT",
+      "abbr": "OA",
+      "color": "#10a37f",
+      "tag": "编程 Agent · 对话旗舰",
+      "url": "https://chatgpt.com/",
+      "download_url": "https://chatgpt.com/download/",
+      "desc": "OpenAI 官方全能助手与 Codex 桌面/终端编程 Agent，支持 macOS、Windows 与移动端客户端。"
+    },
+    {
+      "name": "Claude / Claude Code",
+      "abbr": "CL",
+      "color": "#d97757",
+      "tag": "代码推理 · 终端 Agent",
+      "url": "https://claude.ai/",
+      "download_url": "https://claude.ai/download",
+      "desc": "Anthropic 官方旗舰模型与 Claude 桌面客户端 / Claude Code，开发推理能力领先。"
+    },
+    {
+      "name": "Google Antigravity",
+      "abbr": "AG",
+      "color": "#1d5cff",
+      "tag": "Google 智能体 IDE",
+      "url": "https://antigravity.google/",
+      "download_url": "https://antigravity.google/download",
+      "desc": "Google 官方 AI Agent 集成开发环境，深度结合 Gemini 旗舰模型与多任务自主编排。"
+    },
+    {
+      "name": "Google Gemini",
+      "abbr": "GM",
+      "color": "#2563eb",
+      "tag": "多模态 · 超长上下文",
+      "url": "https://gemini.google.com/",
+      "download_url": "https://gemini.google.com/app",
+      "desc": "Google 官方 Gemini 旗舰推理与多模态影像创作入口，支持网页与移动 App 直达。"
+    },
+    {
+      "name": "Cursor",
+      "abbr": "CU",
+      "color": "#1d1d1f",
+      "tag": "AI IDE 编程 Agent",
+      "url": "https://cursor.com/",
+      "download_url": "https://cursor.com/download",
+      "desc": "主流 AI 原生代码编辑器，支持多文件 Agent 重构、自动修 Bug 与自定义 API 接入。"
+    },
+    {
+      "name": "Windsurf",
+      "abbr": "WS",
+      "color": "#0d9488",
+      "tag": "全流程编程 Agent",
+      "url": "https://windsurf.com/",
+      "download_url": "https://windsurf.com/download",
+      "desc": "内置自主编程代理的 AI IDE，适合跨仓库检索、自动跑单测与连续工程任务执行。"
+    },
+    {
+      "name": "GitHub Copilot",
+      "abbr": "GH",
+      "color": "#334155",
+      "tag": "VS Code 原生 Agent",
+      "url": "https://github.com/features/copilot",
+      "download_url": "https://code.visualstudio.com/download",
+      "desc": "深度集成 VS Code 与 GitHub PR/Issue 的官方编程 Agent，点下载直达 VS Code 官方页。"
+    },
+    {
+      "name": "Trae",
+      "abbr": "TR",
+      "color": "#e11d48",
+      "tag": "中文友好 AI IDE",
+      "url": "https://www.trae.ai/",
+      "download_url": "https://www.trae.ai/download",
+      "desc": "面向现代全栈开发的 AI 原生 IDE，内置 Builder 模式自动拆解需求并改码预览。"
+    },
+    {
+      "name": "Zed",
+      "abbr": "ZD",
+      "color": "#4f46e5",
+      "tag": "极速 Rust AI 编辑器",
+      "url": "https://zed.dev/",
+      "download_url": "https://zed.dev/download",
+      "desc": "Rust 编写的高性能轻量代码编辑器，内置原生 AI Agent 面板并支持多模型接入。"
+    },
+    {
+      "name": "Warp",
+      "abbr": "WP",
+      "color": "#0284c7",
+      "tag": "AI 终端 Agent",
+      "url": "https://www.warp.dev/",
+      "download_url": "https://www.warp.dev/download",
+      "desc": "新一代 AI 驱动开发终端，支持自然语言生成命令、自动排错与多步骤运维代理。"
+    },
+    {
+      "name": "Perplexity",
+      "abbr": "PX",
+      "color": "#0e7490",
+      "tag": "AI 搜索研究客户端",
+      "url": "https://www.perplexity.ai/",
+      "download_url": "https://www.perplexity.ai/download",
+      "desc": "带来源引用的 AI 深度研究与实时搜索引擎，提供 macOS、Windows 与手机官方 App。"
+    },
+    {
+      "name": "Grok",
+      "abbr": "GK",
+      "color": "#0f172a",
+      "tag": "实时检索 · xAI",
+      "url": "https://grok.com/",
+      "download_url": "https://grok.com/download",
+      "desc": "xAI 官方模型与客户端入口，结合实时热点检索、深度推理与多模态创作。"
+    }
+  ],
+  "guides": [
+    {
+      "slug": "card-declined",
+      "tag": "报错排查",
+      "title": "ChatGPT 提示 Your card was declined / 银行卡被拒怎么解决？",
+      "meta_description": "详解 ChatGPT Plus/Pro 付款提示 Your card was declined、国内双币卡与虚拟卡被拒的常见原因，以及菲区直充与美区 iOS 礼品卡免绑卡替代方案。",
+      "summary": "梳理银行卡风控被拒的 3 个真实原因，并给出无需自己折腾海外信用卡的 2 种现成开通方式。",
+      "quick_answer": "出现 Your card was declined 绝大多数不是卡里没钱，而是 Stripe 风控拦截了国内发卡行 BIN、账单地址与节点 IP 不一致，或虚拟卡段已被拉黑。与其反复换卡把账号风控升级，直接走正规美区 iOS 礼品卡或菲区直充渠道更稳。",
+      "related_group": "chatgpt",
+      "sections": [
+        {
+          "h2": "为什么换了好几张卡还是提示被拒？",
+          "paragraphs": [
+            "OpenAI 网页端收单通道（Stripe）对发卡地区、住宅 IP 纯净度和账单邮编匹配非常敏感。国内 Visa/MasterCard 双币卡几乎全段拒付；部分常见虚拟卡 BIN 段一旦被批量滥用，即使余额充足也会直接拦截。",
+            "更麻烦的是，短时间内连续尝试失败 3–5 次，账号本身容易进入临时支付风控，后面连好卡也会报错。"
+          ]
+        },
+        {
+          "h2": "两种省心的替代开通方案对比",
+          "list": [
+            "方案 1：菲区直充（性价比高）—— 适合预算敏感、想原号续费或新开 Plus / Pro 20x 的用户，全程质保且无需自备外币卡。",
+            "方案 2：美区 iOS 礼品卡订阅 —— 走苹果官方应用内购体系，账单独立清晰，覆盖 Plus、Pro 5x 与 Pro 20x 三个主流档位。",
+            "方案 3：重度开发冲 Pro 5x / 50x —— 账号当前处于 Free 无订阅状态时，可直接选智利订阅，单价优势明显。"
+          ]
+        },
+        {
+          "h2": "下单前 30 秒必查清单",
+          "list": [
+            "登录官网确认账号当前是 Free 免费状态，还是仍在有效期内的旧订阅。",
+            "如果曾频繁绑卡报错，先停止重复点击付款按钮，避免触发账号风控。",
+            "核对目标商品详情页的区服与续费限制，再点击下方按钮前往 vipai.pro 下单。"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "之前在网页端绑卡被拒过，还能用礼品卡或直充开通吗？",
+          "a": "大多数单纯网页 Stripe 拒付的账号不影响苹果内购或合规渠道订阅；只要账号本身未被封禁且满足商品页写的无订阅条件即可正常开通。"
+        },
+        {
+          "q": "换 IP 能解决 Your card was declined 吗？",
+          "a": "如果卡段本身就不被支持（例如国内发卡行或被拉黑虚拟卡），换再多节点也过不了，需要更换受支持的支付方式。"
+        }
+      ]
+    },
+    {
+      "slug": "chatgpt-plus-renew",
+      "tag": "续费指南",
+      "title": "ChatGPT Plus / Pro 到期怎么原号续费不换号？",
+      "meta_description": "说明 ChatGPT Plus 与 Pro 20x 到期原号续费的正确时间窗口、不同区服能否混用续费，以及防止历史聊天记录丢失的核对步骤。",
+      "summary": "老号不想丢历史对话和 GPTs？这篇把菲区续费窗口、跨区切换和 Free 状态判断讲清楚。",
+      "quick_answer": "原号续费完全可以保留全部历史聊天、自定义指令和项目记录，但最关键的是「同区衔接」或「等旧订阅完全失效变回 Free 再切区」，千万不要在未到期时乱拍不匹配的区服。",
+      "related_group": "chatgpt",
+      "sections": [
+        {
+          "h2": "先判断你现在属于哪种老号情况",
+          "list": [
+            "情况 A：原本就是菲区 Plus —— 支持次月继续选菲区 Plus 月卡续费，最省事。",
+            "情况 B：原本是菲区 Pro 20x —— 注意在订阅到期前 3 天内拍「仅限菲区 20x 续费」专用链接，按说明衔接即可。",
+            "情况 C：原本是菲区 Plus / 5x 想升级 20x —— 选「菲区 / 新开 升级 20x」专用规格。",
+            "情况 D：原本是网页美区/其他区订阅 —— 建议等当前周期到期、账号恢复为 Free 状态后，再自由选择菲区、智利或美区礼品卡。"
+          ]
+        },
+        {
+          "h2": "为什么智利 Pro 5x / 50x 强调必须 Free 状态？",
+          "paragraphs": [
+            "不同区服的官方计费周期和币种互相冲突。如果账号上还有未结束的旧订阅，新渠道无法直接覆盖扣款，强行提交只会耽误交付时间。",
+            "在账号设置里的「我的套餐 / Billing」确认没有有效续订计划，变成 Free 后再拍，通常最顺畅。"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "订阅到期断档一两天，之前的聊天记录会被清空吗？",
+          "a": "不会。到期只是账号暂时退回 Free 权限，你原有的聊天记录、文件和自定义配置都会保留，重新开通后立即恢复使用。"
+        },
+        {
+          "q": "我不确定自己上个月是哪个区开的怎么办？",
+          "a": "先在 ChatGPT 账号的 Billing 账单里看上一次扣款币种（如 PHP 为菲区、USD 为美区），实在拿不准就下单前先在 vipai.pro 找客服核对。"
+        }
+      ]
+    },
+    {
+      "slug": "codex-vs-plus-vs-api",
+      "tag": "选型对比",
+      "title": "ChatGPT 会员、Codex 点数、Claude API 中转有什么区别？",
+      "meta_description": "一文分清 ChatGPT Plus/Pro 订阅、Codex 邀请点数与 Claude API 中转额度的计费方式、适用工具与真实成本，避免买错白花钱。",
+      "summary": "很多写代码的新手容易把会员、点数和 API 额度混为一谈，3 分钟按真实工作流选对不踩坑。",
+      "quick_answer": "一句话区分：想要开箱即用的网页聊天 + 官方 Codex 编程额度选 ChatGPT Plus/Pro；只想低成本补充 Codex 活动体验或接码选 Codex 工具项；要在第三方 IDE/客户端按 Token 调 Claude 且不想被官方封号，选 Claude API 满血中转额度。",
+      "related_group": "claude",
+      "sections": [
+        {
+          "h2": "三者的本质差异",
+          "list": [
+            "ChatGPT Plus / Pro（按月订阅）：包月固定周期，覆盖网页对话、识图、深度研究与官方 Codex 编程配额；5x / 20x / 50x 主要是每周算力天花板逐级翻倍。",
+            "Codex 邀请点数 / 接码（单次工具）：属于注册验证或活动奖励补充，成本只有几块钱，但受活动规则和账号档位约束，不能替代长期包月会员。",
+            "Claude API 满血中转（按量计费）：给的是 API Key 和中转余额（$100 额度），插进支持自定义 API 的编程工具里用，用多少扣多少，不担心登录官方网页触发封号。"
+          ]
+        },
+        {
+          "h2": "按你的主力场景直接对号入座",
+          "list": [
+            "日常办公 + 偶尔写代码：ChatGPT Plus 月卡性价比最高。",
+            "全职写代码、重度跑 Codex Agent：直接上 ChatGPT Pro 5x 或 Pro 20x，别在 Plus 上频繁等冷却。",
+            "习惯 Claude 模型写代码但怕封号：拍 Claude API 中转 $100 额度，立即可接开发工具。"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "买了 ChatGPT Plus 里面已经包含 API 余额吗？",
+          "a": "不包含。ChatGPT 网页/客户端会员和 OpenAI 开发者 API 是两套独立计费体系；需要纯 API 调用请直接选 API 额度类商品。"
+        }
+      ]
+    },
+    {
+      "slug": "gemini-region-fix",
+      "tag": "开通避坑",
+      "title": "Gemini Ultra 提示地区不支持怎么订阅？5x 与 20x 怎么选",
+      "meta_description": "说明 Gemini Ultra 提示所在地区不支持的排查要点，对比 Gemini Ultra 5x 与 20x iOS 礼品卡质保订阅的算力差异与适用人群。",
+      "summary": "解决 Google AI 提示地区受限与外币卡绑定难题，对比 Gemini Ultra 5x 和 20x 真实差距。",
+      "quick_answer": "Gemini 提示地区不支持通常由两件事叠加引起：当前出口网络不在支持区（如美/日/新/台）或 Google 账号归属地受限。把访问节点固定在受支持地区后，通过 iOS 礼品卡质保订阅即可绕开国内银行卡拒付问题。",
+      "related_group": "gemini",
+      "sections": [
+        {
+          "h2": "开通前先做 2 个基础检查",
+          "list": [
+            "确认你的代理出口指向 Google AI 支持的地区（推荐美国、日本或新加坡干净节点，避免频繁跳区）。",
+            "确认目标 Google 账号能正常打开 Gemini 网页端，没有被标记为未成年或受限企业域账号。"
+          ]
+        },
+        {
+          "h2": "Gemini Ultra 5x vs 20x 怎么选",
+          "list": [
+            "Gemini Ultra 5x（对应官方 $99.99 档）：包含 Gemini 4 系列模型、5 倍高配算力与 Nano Banana Pro 图像创作，适合绝大多数重度个人用户。",
+            "Gemini Ultra 20x（对应官方 $199.99 旗舰档）：20 倍超高额度与优先体验前沿功能，适合团队级重度研究、超大代码库分析与高频多模态产出。"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Gemini Ultra 礼品卡订阅需要提供我的 Google 密码吗？",
+          "a": "具体交付流程以 vipai.pro 当天商品详情页说明为准，下单前可先查看页面指引或联系客服确认步骤。"
+        }
+      ]
+    },
+    {
+      "slug": "guest-order-check",
+      "tag": "下单验收",
+      "title": "AI 直充付款后怎么查游客订单与验收？（完整售后步骤）",
+      "meta_description": "手把手教你在 AI 极速补给站（vipai.pro）通过游客订单查询进度、核对自动发货卡密或订阅生效状态，以及异常情况的售后提交规范。",
+      "summary": "没注册账号直接下单了怎么办？收藏这篇查单入口、验收清单与客服沟通模板。",
+      "quick_answer": "在 vipai.pro 游客下单后无需慌张：立刻截图或复制订单号与下单邮箱，打开「游客订单查询」即可随时查看卡密或充值状态；验收通过后再关闭页面。",
+      "related_group": "chatgpt",
+      "sections": [
+        {
+          "h2": "标准 4 步下单与验收流程",
+          "list": [
+            "第 1 步：在 acyg.cc 比完规格与适用条件，点击直达按钮跳转到 vipai.pro 对应商品页。",
+            "第 2 步：再次确认当天的实时价格、库存与注意事项，填写正确接收邮箱完成支付。",
+            "第 3 步：保存订单号，通过 vipai.pro 游客订单查询页获取自动发放的卡密或充值指引。",
+            "第 4 步：按说明完成激活后，立刻到对应官网（ChatGPT / Gemini / 中转后台）确认套餐名称、到期时间或余额无误。"
+          ]
+        },
+        {
+          "h2": "遇到异常怎么最快让客服处理？",
+          "paragraphs": [
+            "如果超过预期时间未生效、或激活时出现报错，请不要重复拍单。准备好「订单号 + 商品名称 + 完整报错截图」，直接联系 vipai.pro 站内售后入口或官方 Telegram 客服，通常能最快定位原因。"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "acyg.cc 和 vipai.pro 是什么关系？",
+          "a": "acyg.cc 是面向搜索引擎的独立纯静态商品导购与使用指南站，不直接收款也不保存订单；所有实际交易、自动发货、查单和售后均在合作直充站 vipai.pro 完成。"
+        },
+        {
+          "q": "忘了保存订单号还能找回吗？",
+          "a": "可以用下单时填写的邮箱在 vipai.pro 游客查单页面检索，或把付款凭证发给站内客服协助查询。"
+        }
+      ]
+    }
+  ]
+}

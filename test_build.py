@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""Minimal verification suite for the generated static SEO storefront."""
+
+import json
+import re
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+DIST = Path(__file__).resolve().parent / "dist"
+
+FORBIDDEN_TOKENS = ["/Users/", "/srv/"]
+IPV4_RE = re.compile(r"(?<![.\d])(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)(?![.\d])")
+SIMPLIFIED_LEAK_CHECK = ["充值", "账号", "下单", "续费", "质保", "礼品卡", "频道", "官网", "免费", "自动"]
+
+
+def main() -> int:
+    errors: list[str] = []
+    if not DIST.exists():
+        print("FAIL: dist/ does not exist")
+        return 1
+
+    html_files = sorted(DIST.rglob("*.html"))
+    if len(html_files) < 20:
+        errors.append(f"Expected >= 20 HTML pages, got {len(html_files)}")
+
+    # 1. Validate GitHub Pages markers, robots.txt & sitemap.xml
+    if not (DIST / ".nojekyll").exists():
+        errors.append("dist/ missing .nojekyll")
+    cname_path = DIST / "CNAME"
+    if not cname_path.exists() or not cname_path.read_text(encoding="utf-8").strip():
+        errors.append("dist/ missing CNAME")
+    else:
+        cname_host = cname_path.read_text(encoding="utf-8").strip()
+        robots = (DIST / "robots.txt").read_text(encoding="utf-8")
+        expected_sitemap = f"Sitemap: https://{cname_host}/sitemap.xml"
+        if expected_sitemap not in robots:
+            errors.append(f"robots.txt missing {expected_sitemap!r}")
+
+    sitemap_root = ET.fromstring((DIST / "sitemap.xml").read_text(encoding="utf-8"))
+    ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    locs = [el.text for el in sitemap_root.findall("sm:url/sm:loc", ns) if el.text]
+    if len(locs) < 20:
+        errors.append(f"sitemap.xml too few URLs: {len(locs)}")
+
+    # 2. Validate every HTML page: JSON-LD, internal links, canonical, hreflang, leak checks, TC check
+    for hf in html_files:
+        text = hf.read_text(encoding="utf-8")
+        rel = hf.relative_to(DIST).as_posix()
+
+        for forbidden in FORBIDDEN_TOKENS:
+            if forbidden in text:
+                errors.append(f"{rel}: leaked forbidden token {forbidden!r}")
+        no_svg = re.sub(r"<svg\b.*?</svg>", "", text, flags=re.S)
+        if IPV4_RE.search(no_svg):
+            errors.append(f"{rel}: leaked IPv4 literal")
+
+        if "<title>" not in text or "<title></title>" in text:
+            errors.append(f"{rel}: empty or missing <title>")
+        if 'rel="canonical"' not in text:
+            errors.append(f"{rel}: missing canonical")
+        if 'hreflang="zh-Hant"' not in text or 'hreflang="zh-Hans"' not in text:
+            errors.append(f"{rel}: missing hreflang alternates")
+
+        # Validate JSON-LD blocks parse cleanly
+        for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', text, re.S):
+            try:
+                json.loads(m.group(1))
+            except json.JSONDecodeError as exc:
+                errors.append(f"{rel}: invalid JSON-LD ({exc})")
+
+        # Validate internal links resolve to real files in dist/
+        for href in re.findall(r'href="(/[^"#?]*)"', text):
+            target = DIST / href.lstrip("/")
+            if href.endswith("/"):
+                target = target / "index.html"
+            if not target.exists():
+                errors.append(f"{rel}: broken internal link {href}")
+
+        # Check zh-tw pages don't leak major simplified terms in visible text
+        if rel.startswith("zh-tw/"):
+            visible = re.sub(r"<script[^>]*>.*?</script>", "", text, flags=re.S)
+            visible = re.sub(r"<[^>]+>", " ", visible)
+            visible = visible.replace("简体中文", "")
+            for bad in SIMPLIFIED_LEAK_CHECK:
+                if bad in visible:
+                    errors.append(f"{rel}: simplified phrase {bad!r} leaked into zh-tw page")
+
+    if errors:
+        print("FAIL:")
+        for e in errors[:25]:
+            print(" -", e)
+        return 1
+
+    print(f"OK: verified {len(html_files)} HTML pages, {len(locs)} sitemap URLs, 0 broken links, 0 leaks.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

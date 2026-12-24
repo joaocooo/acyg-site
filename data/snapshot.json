@@ -1,0 +1,1252 @@
+{
+  "fetched_at": "2026-12-24T15:22:31+08:00",
+  "categories": [
+    {
+      "id": 10,
+      "parent_id": 0,
+      "slug": "number",
+      "name": {
+        "en-US": "",
+        "zh-CN": "📱 美国接码",
+        "zh-TW": ""
+      },
+      "sort_order": 9925
+    },
+    {
+      "id": 5,
+      "parent_id": 0,
+      "slug": "global-kyc",
+      "name": {
+        "en-US": "",
+        "zh-CN": "🌐 海外KYC",
+        "zh-TW": ""
+      },
+      "sort_order": 9
+    },
+    {
+      "id": 2,
+      "parent_id": 0,
+      "slug": "chat gpt",
+      "name": {
+        "en-US": "",
+        "zh-CN": "🇵🇭 菲区充值 ChatGPT",
+        "zh-TW": ""
+      },
+      "sort_order": 0
+    },
+    {
+      "id": 3,
+      "parent_id": 0,
+      "slug": "5",
+      "name": {
+        "en-US": "",
+        "zh-CN": "🤖 Grok",
+        "zh-TW": ""
+      },
+      "sort_order": 0
+    },
+    {
+      "id": 4,
+      "parent_id": 0,
+      "slug": "gemini",
+      "name": {
+        "en-US": "Gemini",
+        "zh-CN": "✦Gemini",
+        "zh-TW": "Gemini"
+      },
+      "sort_order": 0
+    },
+    {
+      "id": 6,
+      "parent_id": 0,
+      "slug": "OPC",
+      "name": {
+        "en-US": "",
+        "zh-CN": "成为合伙人",
+        "zh-TW": ""
+      },
+      "sort_order": 0
+    },
+    {
+      "id": 7,
+      "parent_id": 0,
+      "slug": "Apple id",
+      "name": {
+        "en-US": "",
+        "zh-CN": " Apple id",
+        "zh-TW": ""
+      },
+      "sort_order": 0
+    },
+    {
+      "id": 8,
+      "parent_id": 0,
+      "slug": "chatgpt",
+      "name": {
+        "en-US": "",
+        "zh-CN": "  IOS 礼品卡充值 Chatgpt",
+        "zh-TW": ""
+      },
+      "sort_order": 0
+    },
+    {
+      "id": 9,
+      "parent_id": 0,
+      "slug": "Codex",
+      "name": {
+        "en-US": "",
+        "zh-CN": "🎟️ CODEX邀请点数",
+        "zh-TW": ""
+      },
+      "sort_order": 0
+    },
+    {
+      "id": 11,
+      "parent_id": 0,
+      "slug": "chatgpt-zl",
+      "name": {
+        "en-US": "",
+        "zh-CN": "🇨🇱 智利订阅 chatgpt",
+        "zh-TW": ""
+      },
+      "sort_order": 0
+    },
+    {
+      "id": 12,
+      "parent_id": 0,
+      "slug": "𝕏",
+      "name": {
+        "en-US": "",
+        "zh-CN": "𝕏 推特蓝V",
+        "zh-TW": ""
+      },
+      "sort_order": 0
+    },
+    {
+      "id": 13,
+      "parent_id": 0,
+      "slug": "claude",
+      "name": {
+        "en-US": "",
+        "zh-CN": "🤖 Claude",
+        "zh-TW": ""
+      },
+      "sort_order": 0
+    },
+    {
+      "id": 14,
+      "parent_id": 0,
+      "slug": "Telegram",
+      "name": {
+        "en-US": "",
+        "zh-CN": "✈️Telegram",
+        "zh-TW": ""
+      },
+      "sort_order": 0
+    },
+    {
+      "id": 15,
+      "parent_id": 0,
+      "slug": "muse-1",
+      "name": {
+        "en-US": "",
+        "zh-CN": "MUSE",
+        "zh-TW": ""
+      },
+      "sort_order": 0
+    },
+    {
+      "id": 16,
+      "parent_id": 0,
+      "slug": "bcj",
+      "name": {
+        "en-US": "",
+        "zh-CN": "补差价链接",
+        "zh-TW": ""
+      },
+      "sort_order": 0
+    },
+    {
+      "id": 17,
+      "parent_id": 0,
+      "slug": "pro5x",
+      "name": {
+        "en-US": "",
+        "zh-CN": "🇪🇬埃及订阅",
+        "zh-TW": ""
+      },
+      "sort_order": 0
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "category_id": 2,
+      "slug": "chatgpt-plus",
+      "seo_meta": {
+        "description": {
+          "en-US": "",
+          "zh-CN": "ChatGPT Plus 月卡 | 全程质保，正规官网代订阅支持次月续费",
+          "zh-TW": ""
+        },
+        "keywords": {
+          "en-US": "",
+          "zh-CN": "",
+          "zh-TW": ""
+        }
+      },
+      "title": {
+        "en-US": "",
+        "zh-CN": "ChatGPT Plus 月卡 · 菲区🇵🇭",
+        "zh-TW": ""
+      },
+      "description": {
+        "en-US": "",
+        "zh-CN": "20美元 / 订阅\n\n全程质保，支持次月续费",
+        "zh-TW": ""
+      },
+      "content": {
+        "en-US": "",
+        "zh-CN": "<h3><img class=\"max-w-full h-auto rounded-lg\" src=\"https://chatgpt.com/backend-api/estuary/content?id=file_00000000234081fd8ab20cb2adc0310c&amp;ts=497060&amp;p=fs&amp;cid=1&amp;sig=2c52de018a8756101d0704a94a18c4b99ae4a56d22325d72e13f954428c6bb7a&amp;v=0\" alt=\"海贼王风格ChatGPT激活指南\"><img class=\"max-w-full h-auto rounded-lg\" src=\"https://chatgpt.com/backend-api/estuary/content?id=file_00000000234081fd8ab20cb2adc0310c&amp;ts=497060&amp;p=fs&amp;cid=1&amp;sig=2c52de018a8756101d0704a94a18c4b99ae4a56d22325d72e13f954428c6bb7a&amp;v=0\" alt=\"海贼王风格ChatGPT激活指南\">ChatGPT Plus 会员订阅</h3><p>你的全能 AI 助手，覆盖日常办公、学习、创作、编程及生活中的各种需求，帮助你节省时间，提高工作效率。</p><h3>Plus 可以做什么？</h3><ul><li><p><strong>✍️ 写作创作</strong>｜撰写文章、商业计划书、营销文案、短视频脚本及内容润色。</p></li><li><p><strong>🎨 图片生成</strong>｜制作商品主图、宣传海报、头像、壁纸，支持图片修改与创意设计。</p></li><li><p><strong>📊 办公提效</strong>｜处理 Excel、Word、PDF 等文件，分析数据、制作图表及 PPT。</p></li><li><p><strong>💻 编程开发</strong>｜支持 Codex 辅助编程，编写代码、搭建网站、开发工具及修复 Bug。</p></li><li><p><strong>🔍 深度研究</strong>｜联网搜索资料、行业调研、竞品分析，整理生成研究报告。</p></li><li><p><strong>📚 学习辅导</strong>｜知识讲解、作业辅导、论文润色、多语言翻译及英语口语陪练。</p></li><li><p><strong>🎙️ 语音交流</strong>｜支持实时语音对话、视频互动，随时随地交流与解答问题。</p></li><li><p><strong>💡 日常生活</strong>｜制定旅行攻略、健身计划、饮食方案、购物对比及生活建议。</p></li></ul><h3>相比免费版的优势</h3><ul><li><p>更高级的 AI 模型与推理能力</p></li><li><p>更高的文件上传及图片生成额度</p></li><li><p>更多的 Codex 编程使用额度</p></li><li><p>更快的响应速度，高峰期优先访问</p></li><li><p>更强的上下文理解与记忆能力</p></li><li><p>更高的深度研究使用额度</p></li></ul><p><strong>适合学生、上班族、自媒体创作者、电商卖家、程序员及创业者等人群</strong></p><p>⚠️ 具体功能及使用额度以 OpenAI 官方实际提供为准</p>",
+        "zh-TW": ""
+      },
+      "price_amount": "136.00",
+      "images": [
+        "/uploads/reseller/362/2026/09/5c5c2162-a9bb-43bc-aa41-2646728a21e9.webp"
+      ],
+      "tags": [],
+      "purchase_type": "guest",
+      "min_purchase_quantity": 0,
+      "max_purchase_quantity": 0,
+      "stock_display_mode": "status",
+      "stock_display": "in_stock",
+      "stock_quantity_hidden": true,
+      "fulfillment_type": "auto",
+      "manual_form_schema": {},
+      "manual_stock_available": 0,
+      "auto_stock_available": 1,
+      "stock_status": "in_stock",
+      "is_sold_out": false,
+      "payment_channel_ids": [
+        2,
+        1
+      ],
+      "category": {
+        "id": 2,
+        "parent_id": 0,
+        "slug": "chat gpt",
+        "name": {
+          "en-US": "",
+          "zh-CN": "🇵🇭 菲区充值 ChatGPT",
+          "zh-TW": ""
+        },
+        "sort_order": 0
+      },
+      "skus": [
+        {
+          "id": 1,
+          "sku_code": "DEFAULT",
+          "spec_values": {},
+          "price_amount": "136.00",
+          "manual_stock_total": 0,
+          "manual_stock_sold": 0,
+          "auto_stock_available": 1,
+          "upstream_stock": 0,
+          "stock_status": "in_stock",
+          "stock_display_mode": "status",
+          "stock_display": "in_stock",
+          "stock_quantity_hidden": true,
+          "is_sold_out": false,
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "category_id": 11,
+      "slug": "chatgpt-pro-5x-chile",
+      "seo_meta": {
+        "description": {
+          "en-US": "",
+          "zh-CN": "ChatGPT Pro 5x智利地区订阅服务，仅供Free账号激活使用，下单前请确认账户是Free状态，已有未到期订阅，或续费需求，请不要拍这个",
+          "zh-TW": ""
+        },
+        "keywords": {
+          "en-US": "",
+          "zh-CN": "ChatGPT Pro 5x,ChatGPT智利订阅,智利Pro5x",
+          "zh-TW": ""
+        }
+      },
+      "title": {
+        "en-US": "",
+        "zh-CN": "Chatgpt Pro 5x · 智利订阅🇨🇱",
+        "zh-TW": ""
+      },
+      "description": {
+        "en-US": "",
+        "zh-CN": "100美元 / 订阅\n\n仅支持Free账号充值，充值前确认账户是无订阅状态",
+        "zh-TW": ""
+      },
+      "content": {
+        "en-US": "",
+        "zh-CN": "<h2>ChatGPT Pro 5x 会员订阅</h2><h3>Pro 5x 可以做什么？</h3><ul><li><p><strong>💻 Codex 编程开发</strong>｜开发网站、搭建应用、自动编写代码、修复 Bug、重构项目及开发自动化工具。</p></li><li><p><strong>🧠 Pro 深度推理</strong>｜处理复杂逻辑、数学计算、商业决策、技术难题及多步骤任务。</p></li><li><p><strong>🔍 深度研究</strong>｜开展行业调研、市场分析、竞品调查，整合多方资料并生成专业研究报告。</p></li><li><p><strong>🎨 AI 图片创作</strong>｜制作商品主图、商业海报、品牌设计、电商素材及图片精修。</p></li><li><p><strong>📊 数据分析</strong>｜处理大量表格数据、分析财务报表、制作可视化图表及商业报告。</p></li><li><p><strong>📁 智能办公</strong>｜批量处理文档、制作 PPT、整理会议纪要、撰写商业计划书。</p></li><li><p><strong>🤖 AI 智能代理</strong>｜协助执行网页操作、资料收集、文件处理及多步骤工作任务。</p></li></ul><h3>相比 Plus 的优势</h3><ul><li><p>支持 Pro 级高级推理能力</p></li><li><p>更充足的 Codex 编程额度</p></li><li><p>更高的深度研究及图片生成额度</p></li><li><p>更大的上下文窗口与记忆容量</p></li><li><p>更适合长时间、高强度工作</p></li><li><p>共享额度按周重置，无额外的 5 小时额度限制</p></li></ul><h3>适合哪些人群？</h3><p>程序员、独立开发者、AI 创业者、电商卖家、自媒体创作者、科研人员，以及经常遇到 Plus 额度不足的用户</p><p></p><p><strong>如果 Plus 已经无法满足你的日常工作需求，Pro 5x 是兼顾成本与使用额度的进阶选择</strong></p><p></p><p>⚠️ 当前官方对应套餐为 Pro 100，ChatGPT 与 Codex 共享每周使用额度。5x 为套餐档位标识，各项功能不保证固定五倍使用次数，具体以官方实际权益为准</p>",
+        "zh-TW": "<p></p>"
+      },
+      "price_amount": "680.00",
+      "images": [
+        "/uploads/product/2026/12/f99f6a6d-47c9-4ab4-aaf8-d376545a2674.jpg"
+      ],
+      "tags": [],
+      "purchase_type": "guest",
+      "min_purchase_quantity": 0,
+      "max_purchase_quantity": 0,
+      "stock_display_mode": "status",
+      "stock_display": "in_stock",
+      "stock_quantity_hidden": true,
+      "fulfillment_type": "auto",
+      "manual_form_schema": {},
+      "manual_stock_available": 0,
+      "auto_stock_available": 1,
+      "stock_status": "in_stock",
+      "is_sold_out": false,
+      "payment_channel_ids": [
+        2,
+        1
+      ],
+      "category": {
+        "id": 11,
+        "parent_id": 0,
+        "slug": "chatgpt-zl",
+        "name": {
+          "en-US": "",
+          "zh-CN": "🇨🇱 智利订阅 chatgpt",
+          "zh-TW": ""
+        },
+        "sort_order": 0
+      },
+      "skus": [
+        {
+          "id": 16,
+          "sku_code": "DEFAULT",
+          "spec_values": {},
+          "price_amount": "680.00",
+          "manual_stock_total": 0,
+          "manual_stock_sold": 0,
+          "auto_stock_available": 1,
+          "upstream_stock": 0,
+          "stock_status": "in_stock",
+          "stock_display_mode": "status",
+          "stock_display": "in_stock",
+          "stock_quantity_hidden": true,
+          "is_sold_out": false,
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "category_id": 8,
+      "slug": "chatgpt plus",
+      "seo_meta": {
+        "description": {
+          "en-US": "",
+          "zh-CN": "ChatGPT Plus,GPT Plus,AI会员,自助激活,自动发货",
+          "zh-TW": ""
+        },
+        "keywords": {
+          "en-US": "",
+          "zh-CN": "chatgpt-plus",
+          "zh-TW": ""
+        }
+      },
+      "title": {
+        "en-US": "",
+        "zh-CN": "ChatGPT plus  iOS 礼品卡🇺🇸",
+        "zh-TW": ""
+      },
+      "description": {
+        "en-US": "",
+        "zh-CN": "20美元 /订阅  \n\nIOS 美区礼品卡 \n\n",
+        "zh-TW": ""
+      },
+      "content": {
+        "en-US": "",
+        "zh-CN": "<h2>ChatGPT Plus 会员订阅</h2><p>你的全能 AI 助手，覆盖日常办公、学习、创作、编程及生活中的各种需求，帮助你节省时间，提高工作效率。</p><h3>Plus 可以做什么？</h3><ul><li><p><strong>✍️ 写作创作</strong>｜撰写文章、商业计划书、营销文案、短视频脚本及内容润色。</p></li><li><p><strong>🎨 图片生成</strong>｜制作商品主图、宣传海报、头像、壁纸，支持图片修改与创意设计。</p></li><li><p><strong>📊 办公提效</strong>｜处理 Excel、Word、PDF 等文件，分析数据、制作图表及 PPT。</p></li><li><p><strong>💻 编程开发</strong>｜支持 Codex 辅助编程，编写代码、搭建网站、开发工具及修复 Bug。</p></li><li><p><strong>🔍 深度研究</strong>｜联网搜索资料、行业调研、竞品分析，整理生成研究报告。</p></li><li><p><strong>📚 学习辅导</strong>｜知识讲解、作业辅导、论文润色、多语言翻译及英语口语陪练。</p></li><li><p><strong>🎙️ 语音交流</strong>｜支持实时语音对话、视频互动，随时随地交流与解答问题。</p></li><li><p><strong>💡 日常生活</strong>｜制定旅行攻略、健身计划、饮食方案、购物对比及生活建议。</p></li></ul><h3>相比免费版的优势</h3><ul><li><p>更高级的 AI 模型与推理能力</p></li><li><p>更高的文件上传及图片生成额度</p></li><li><p>更多的 Codex 编程使用额度</p></li><li><p>更快的响应速度，高峰期优先访问</p></li><li><p>更强的上下文理解与记忆能力</p></li><li><p>更高的深度研究使用额度 </p></li></ul><p><strong>适合学生、上班族、自媒体创作者、电商卖家、程序员及创业者等人群</strong></p><p>⚠️ 具体功能及使用额度以 OpenAI 官方实际提供为准</p>",
+        "zh-TW": ""
+      },
+      "price_amount": "150.00",
+      "images": [
+        "/uploads/reseller/362/2026/11/1a962cc9-a4f1-4c83-a627-15f380cd31d3.jpg"
+      ],
+      "tags": [],
+      "purchase_type": "guest",
+      "min_purchase_quantity": 0,
+      "max_purchase_quantity": 0,
+      "stock_display_mode": "status",
+      "stock_display": "in_stock",
+      "stock_quantity_hidden": true,
+      "fulfillment_type": "auto",
+      "manual_form_schema": {},
+      "manual_stock_available": 0,
+      "auto_stock_available": 1,
+      "stock_status": "in_stock",
+      "is_sold_out": false,
+      "payment_channel_ids": [
+        2,
+        1
+      ],
+      "category": {
+        "id": 8,
+        "parent_id": 0,
+        "slug": "chatgpt",
+        "name": {
+          "en-US": "",
+          "zh-CN": "  IOS 礼品卡充值 Chatgpt",
+          "zh-TW": ""
+        },
+        "sort_order": 0
+      },
+      "skus": [
+        {
+          "id": 11,
+          "sku_code": "DEFAULT",
+          "spec_values": {},
+          "price_amount": "150.00",
+          "manual_stock_total": 0,
+          "manual_stock_sold": 0,
+          "auto_stock_available": 1,
+          "upstream_stock": 0,
+          "stock_status": "in_stock",
+          "stock_display_mode": "status",
+          "stock_display": "in_stock",
+          "stock_quantity_hidden": true,
+          "is_sold_out": false,
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "category_id": 8,
+      "slug": "chatgpt 5x pro",
+      "seo_meta": {
+        "description": {
+          "en-US": "",
+          "zh-CN": "ChatGPT  5x pro AI会员,自助激活,自动发货",
+          "zh-TW": ""
+        },
+        "keywords": {
+          "en-US": "",
+          "zh-CN": "chatgpt 5x pro",
+          "zh-TW": ""
+        }
+      },
+      "title": {
+        "en-US": "",
+        "zh-CN": "ChatGPT Pro 5x ·  iOS礼品卡美区🇺🇸",
+        "zh-TW": ""
+      },
+      "description": {
+        "en-US": "",
+        "zh-CN": "100美元 /订阅  \n\nIOS 美区礼品卡 ",
+        "zh-TW": ""
+      },
+      "content": {
+        "en-US": "",
+        "zh-CN": "<h2>ChatGPT Pro 5x 会员订阅</h2><p><strong>100 美元 / 月订阅</strong></p><h3>Pro 5x 可以做什么？</h3><ul><li><p><strong>💻 Codex 编程开发</strong>｜开发网站、搭建应用、自动编写代码、修复 Bug、重构项目及开发自动化工具。</p></li><li><p><strong>🧠 Pro 深度推理</strong>｜处理复杂逻辑、数学计算、商业决策、技术难题及多步骤任务。</p></li><li><p><strong>🔍 深度研究</strong>｜开展行业调研、市场分析、竞品调查，整合多方资料并生成专业研究报告。</p></li><li><p><strong>🎨 AI 图片创作</strong>｜制作商品主图、商业海报、品牌设计、电商素材及图片精修。</p></li><li><p><strong>📊 数据分析</strong>｜处理大量表格数据、分析财务报表、制作可视化图表及商业报告。</p></li><li><p><strong>📁 智能办公</strong>｜批量处理文档、制作 PPT、整理会议纪要、撰写商业计划书。</p></li><li><p><strong>🤖 AI 智能代理</strong>｜协助执行网页操作、资料收集、文件处理及多步骤工作任务。</p></li></ul><h3>相比 Plus 的优势</h3><ul><li><p>支持 Pro 级高级推理能力</p></li><li><p>更充足的 Codex 编程额度</p></li><li><p>更高的深度研究及图片生成额度</p></li><li><p>更大的上下文窗口与记忆容量</p></li><li><p>更适合长时间、高强度工作</p></li><li><p>共享额度按周重置，无额外的 5 小时额度限制</p></li></ul><h3>适合哪些人群？</h3><p>程序员、独立开发者、AI 创业者、电商卖家、自媒体创作者、科研人员，以及经常遇到 Plus 额度不足的用户</p><p></p><p><strong>如果 Plus 已经无法满足你的日常工作需求，Pro 5x 是兼顾成本与使用额度的进阶选择</strong></p><p></p><p>⚠️ 当前官方对应套餐为 Pro 100，ChatGPT 与 Codex 共享每周使用额度。5x 为套餐档位标识，各项功能不保证固定五倍使用次数，具体以官方实际权益为准</p>",
+        "zh-TW": ""
+      },
+      "price_amount": "689.00",
+      "images": [
+        "/uploads/reseller/362/2026/09/3d627474-95e1-4035-9f56-42c3e58ebaea.webp"
+      ],
+      "tags": [],
+      "purchase_type": "guest",
+      "min_purchase_quantity": 0,
+      "max_purchase_quantity": 0,
+      "stock_display_mode": "status",
+      "stock_display": "in_stock",
+      "stock_quantity_hidden": true,
+      "fulfillment_type": "auto",
+      "manual_form_schema": {},
+      "manual_stock_available": 0,
+      "auto_stock_available": 1,
+      "stock_status": "in_stock",
+      "is_sold_out": false,
+      "payment_channel_ids": [
+        2,
+        1
+      ],
+      "category": {
+        "id": 8,
+        "parent_id": 0,
+        "slug": "chatgpt",
+        "name": {
+          "en-US": "",
+          "zh-CN": "  IOS 礼品卡充值 Chatgpt",
+          "zh-TW": ""
+        },
+        "sort_order": 0
+      },
+      "skus": [
+        {
+          "id": 12,
+          "sku_code": "DEFAULT",
+          "spec_values": {},
+          "price_amount": "689.00",
+          "manual_stock_total": 0,
+          "manual_stock_sold": 0,
+          "auto_stock_available": 1,
+          "upstream_stock": 0,
+          "stock_status": "in_stock",
+          "stock_display_mode": "status",
+          "stock_display": "in_stock",
+          "stock_quantity_hidden": true,
+          "is_sold_out": false,
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "category_id": 8,
+      "slug": "chatgpt-pro-20x-us-ios-gift-card",
+      "seo_meta": {
+        "description": {
+          "en-US": "",
+          "zh-CN": "ChatGPT Pro 20x 美区 iOS 礼品卡",
+          "zh-TW": ""
+        },
+        "keywords": {
+          "en-US": "",
+          "zh-CN": "\tChatGPT Pro 20x,GPT Pro 20x,Pro 20x订阅,美区iOS礼品卡,美区Apple礼品卡",
+          "zh-TW": ""
+        }
+      },
+      "title": {
+        "en-US": "",
+        "zh-CN": "ChatGPT Pro 20x ·  iOS礼品卡美区🇺🇸",
+        "zh-TW": ""
+      },
+      "description": {
+        "en-US": "",
+        "zh-CN": "200美元 /订阅  \n\nIOS 美区礼品卡 ",
+        "zh-TW": ""
+      },
+      "content": {
+        "en-US": "",
+        "zh-CN": "<h2>ChatGPT Pro 20x 会员订阅</h2><h3>Pro 20x 可以做什么？</h3><ul><li><p><strong>💻 Codex 编程开发</strong>｜大型项目开发、网站搭建、软件开发、代码重构、自动化测试及持续修复 Bug。</p></li><li><p><strong>🧠 Pro 深度推理</strong>｜处理复杂数学问题、商业决策、技术架构设计及高难度逻辑分析。</p></li><li><p><strong>🤖 AI 智能代理</strong>｜执行多步骤任务、自动操作网页、收集资料、处理文件及搭建自动化工作流程。</p></li><li><p><strong>🔍 深度研究</strong>｜开展行业调研、市场分析、竞品调查、学术研究及专业报告撰写。</p></li><li><p><strong>🎨 AI 图片创作</strong>｜高频生成商品主图、商业海报、电商素材、品牌设计及高清创意图片。</p></li><li><p><strong>📊 专业数据分析</strong>｜处理大型数据表格、分析财务报表、构建数据模型及制作可视化图表。</p></li><li><p><strong>📁 高效办公</strong>｜批量处理文档、制作 PPT、撰写商业计划书及整理海量资料。</p></li></ul><h3>相比 Pro 5x 的优势</h3><ul><li><p>更充足的每周使用额度</p></li><li><p>支持指定模型的 Ultrafast 极速模式</p></li><li><p>更适合长时间、高强度 Codex 编程</p></li><li><p>更适合频繁调用高级推理模型</p></li><li><p>更适合多项目开发及复杂任务处理 </p></li></ul><h3>适合哪些人群？</h3><p></p><p>专业程序员、独立开发者、AI 创业者、科研人员、量化开发者、商业分析师及深度依赖 AI 工作的专业用户</p><p></p><p><strong>如果你每天都在高强度使用 Codex，或者 Pro 5x 已经无法满足你的工作需求，Pro 20x 是更适合你的选择</strong></p><p></p><p>⚠️ 20x 为套餐档位标识，ChatGPT 与 Codex 共享每周使用额度，具体功能及额度以 OpenAI 官方实际权益为准</p><p></p>",
+        "zh-TW": ""
+      },
+      "price_amount": "1390.00",
+      "images": [
+        "/uploads/reseller/362/2026/11/75c419bb-d40a-4494-a546-3bd075982009.jpg"
+      ],
+      "tags": [],
+      "purchase_type": "guest",
+      "min_purchase_quantity": 0,
+      "max_purchase_quantity": 0,
+      "stock_display_mode": "status",
+      "stock_display": "low_stock",
+      "stock_quantity_hidden": true,
+      "fulfillment_type": "auto",
+      "manual_form_schema": {},
+      "manual_stock_available": 0,
+      "auto_stock_available": 1,
+      "stock_status": "low_stock",
+      "is_sold_out": false,
+      "payment_channel_ids": [
+        2,
+        1
+      ],
+      "category": {
+        "id": 8,
+        "parent_id": 0,
+        "slug": "chatgpt",
+        "name": {
+          "en-US": "",
+          "zh-CN": "  IOS 礼品卡充值 Chatgpt",
+          "zh-TW": ""
+        },
+        "sort_order": 0
+      },
+      "skus": [
+        {
+          "id": 26,
+          "sku_code": "DEFAULT",
+          "spec_values": {},
+          "price_amount": "1390.00",
+          "manual_stock_total": 0,
+          "manual_stock_sold": 0,
+          "auto_stock_available": 1,
+          "upstream_stock": 0,
+          "stock_status": "low_stock",
+          "stock_display_mode": "status",
+          "stock_display": "low_stock",
+          "stock_quantity_hidden": true,
+          "is_sold_out": false,
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "category_id": 2,
+      "slug": "chatgpt-pro-20x",
+      "seo_meta": {
+        "description": {
+          "en-US": "",
+          "zh-CN": "ChatGPT Pro 20X  月卡，付款后自动发放专属卡密，进入会员自助服务台验证卡密、核对账号并提交激活。",
+          "zh-TW": ""
+        },
+        "keywords": {
+          "en-US": "",
+          "zh-CN": "ChatGPT 20X",
+          "zh-TW": ""
+        }
+      },
+      "title": {
+        "en-US": "",
+        "zh-CN": "ChatGPT Pro 20x · 仅限菲区20x续费🇵🇭",
+        "zh-TW": ""
+      },
+      "description": {
+        "en-US": "",
+        "zh-CN": "200 美元 / 订阅\n\n⚠️ 仅限菲区 20x 续费\n\n菲区20x订阅到期前 3 天内下单，提前绑卡，到期会自动续费。",
+        "zh-TW": ""
+      },
+      "content": {
+        "en-US": "",
+        "zh-CN": "<h2>ChatGPT Pro 20x 会员订阅</h2><h3>Pro 20x 可以做什么？</h3><ul><li><p><strong>💻 Codex 编程开发</strong>｜大型项目开发、网站搭建、软件开发、代码重构、自动化测试及持续修复 Bug。</p></li><li><p><strong>🧠 Pro 深度推理</strong>｜处理复杂数学问题、商业决策、技术架构设计及高难度逻辑分析。</p></li><li><p><strong>🤖 AI 智能代理</strong>｜执行多步骤任务、自动操作网页、收集资料、处理文件及搭建自动化工作流程。</p></li><li><p><strong>🔍 深度研究</strong>｜开展行业调研、市场分析、竞品调查、学术研究及专业报告撰写。</p></li><li><p><strong>🎨 AI 图片创作</strong>｜高频生成商品主图、商业海报、电商素材、品牌设计及高清创意图片。</p></li><li><p><strong>📊 专业数据分析</strong>｜处理大型数据表格、分析财务报表、构建数据模型及制作可视化图表。</p></li><li><p><strong>📁 高效办公</strong>｜批量处理文档、制作 PPT、撰写商业计划书及整理海量资料。</p></li></ul><h3>相比 Pro 5x 的优势</h3><ul><li><p>更充足的每周使用额度</p></li><li><p>支持指定模型的 Ultrafast 极速模式</p></li><li><p>更适合长时间、高强度 Codex 编程</p></li><li><p>更适合频繁调用高级推理模型</p></li><li><p>更适合多项目开发及复杂任务处理</p></li></ul><h3>适合哪些人群？</h3><p></p><p>专业程序员、独立开发者、AI 创业者、科研人员、量化开发者、商业分析师及深度依赖 AI 工作的专业用户</p><p></p><p><strong>如果你每天都在高强度使用 Codex，或者 Pro 5x 已经无法满足你的工作需求，Pro 20x 是更适合你的选择</strong></p><p></p><p>⚠️ 20x 为套餐档位标识，ChatGPT 与 Codex 共享每周使用额度，具体功能及额度以 OpenAI 官方实际权益为准</p>",
+        "zh-TW": ""
+      },
+      "price_amount": "1190.00",
+      "images": [
+        "/uploads/reseller/362/2026/09/c2904794-e264-4cc1-8ef7-d1b63455512d.webp"
+      ],
+      "tags": [],
+      "purchase_type": "guest",
+      "min_purchase_quantity": 1,
+      "max_purchase_quantity": 1,
+      "stock_display_mode": "status",
+      "stock_display": "low_stock",
+      "stock_quantity_hidden": true,
+      "fulfillment_type": "auto",
+      "manual_form_schema": {},
+      "manual_stock_available": 0,
+      "auto_stock_available": 1,
+      "stock_status": "low_stock",
+      "is_sold_out": false,
+      "payment_channel_ids": [
+        2,
+        1
+      ],
+      "category": {
+        "id": 2,
+        "parent_id": 0,
+        "slug": "chat gpt",
+        "name": {
+          "en-US": "",
+          "zh-CN": "🇵🇭 菲区充值 ChatGPT",
+          "zh-TW": ""
+        },
+        "sort_order": 0
+      },
+      "skus": [
+        {
+          "id": 4,
+          "sku_code": "DEFAULT",
+          "spec_values": {
+            "会员档位": "20X",
+            "服务时长": "1个月"
+          },
+          "price_amount": "1190.00",
+          "manual_stock_total": 0,
+          "manual_stock_sold": 0,
+          "auto_stock_available": 1,
+          "upstream_stock": 0,
+          "stock_status": "low_stock",
+          "stock_display_mode": "status",
+          "stock_display": "low_stock",
+          "stock_quantity_hidden": true,
+          "is_sold_out": false,
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "category_id": 2,
+      "slug": "chatgpt pro 20x",
+      "seo_meta": {
+        "description": {
+          "en-US": "",
+          "zh-CN": "ChatGPT pro 20x ,AI会员,自助激活,自动发货",
+          "zh-TW": ""
+        },
+        "keywords": {
+          "en-US": "",
+          "zh-CN": "chatgpt",
+          "zh-TW": ""
+        }
+      },
+      "title": {
+        "en-US": "",
+        "zh-CN": "ChatGPT Pro 20x · 菲区 / 新开 升级🇵🇭",
+        "zh-TW": ""
+      },
+      "description": {
+        "en-US": "",
+        "zh-CN": "200美元 / 订阅\n\n⚠️ ：菲区新开 / 升级专用\n\nFree 账号可直开20x，菲区 Plus / 5x 可购买升级",
+        "zh-TW": ""
+      },
+      "content": {
+        "en-US": "",
+        "zh-CN": "<h2>ChatGPT Pro 20x 会员订阅</h2><h3>Pro 20x 可以做什么？</h3><ul><li><p><strong>💻 Codex 编程开发</strong>｜大型项目开发、网站搭建、软件开发、代码重构、自动化测试及持续修复 Bug。</p></li><li><p><strong>🧠 Pro 深度推理</strong>｜处理复杂数学问题、商业决策、技术架构设计及高难度逻辑分析。</p></li><li><p><strong>🤖 AI 智能代理</strong>｜执行多步骤任务、自动操作网页、收集资料、处理文件及搭建自动化工作流程。</p></li><li><p><strong>🔍 深度研究</strong>｜开展行业调研、市场分析、竞品调查、学术研究及专业报告撰写。</p></li><li><p><strong>🎨 AI 图片创作</strong>｜高频生成商品主图、商业海报、电商素材、品牌设计及高清创意图片。</p></li><li><p><strong>📊 专业数据分析</strong>｜处理大型数据表格、分析财务报表、构建数据模型及制作可视化图表。</p></li><li><p><strong>📁 高效办公</strong>｜批量处理文档、制作 PPT、撰写商业计划书及整理海量资料。</p></li></ul><h3>相比 Pro 5x 的优势</h3><ul><li><p>更充足的每周使用额度</p></li><li><p>支持指定模型的 Ultrafast 极速模式</p></li><li><p>更适合长时间、高强度 Codex 编程</p></li><li><p>更适合频繁调用高级推理模型</p></li><li><p>更适合多项目开发及复杂任务处理</p></li></ul><h3>适合哪些人群？</h3><p></p><p>专业程序员、独立开发者、AI 创业者、科研人员、量化开发者、商业分析师及深度依赖 AI 工作的专业用户</p><p></p><p><strong>如果你每天都在高强度使用 Codex，或者 Pro 5x 已经无法满足你的工作需求，Pro 20x 是更适合你的选择</strong></p><p></p><p>⚠️ 20x 为套餐档位标识，ChatGPT 与 Codex 共享每周使用额度，具体功能及额度以 OpenAI 官方实际权益为准</p>",
+        "zh-TW": ""
+      },
+      "price_amount": "1190.00",
+      "images": [
+        "/uploads/reseller/362/2026/09/5e817f88-89db-40d6-931e-9a6c13882da6.webp"
+      ],
+      "tags": [],
+      "purchase_type": "guest",
+      "min_purchase_quantity": 0,
+      "max_purchase_quantity": 0,
+      "stock_display_mode": "status",
+      "stock_display": "in_stock",
+      "stock_quantity_hidden": true,
+      "fulfillment_type": "auto",
+      "manual_form_schema": {},
+      "manual_stock_available": 0,
+      "auto_stock_available": 1,
+      "stock_status": "in_stock",
+      "is_sold_out": false,
+      "payment_channel_ids": [
+        2,
+        1
+      ],
+      "category": {
+        "id": 2,
+        "parent_id": 0,
+        "slug": "chat gpt",
+        "name": {
+          "en-US": "",
+          "zh-CN": "🇵🇭 菲区充值 ChatGPT",
+          "zh-TW": ""
+        },
+        "sort_order": 0
+      },
+      "skus": [
+        {
+          "id": 13,
+          "sku_code": "DEFAULT",
+          "spec_values": {},
+          "price_amount": "1190.00",
+          "manual_stock_total": 0,
+          "manual_stock_sold": 0,
+          "auto_stock_available": 1,
+          "upstream_stock": 0,
+          "stock_status": "in_stock",
+          "stock_display_mode": "status",
+          "stock_display": "in_stock",
+          "stock_quantity_hidden": true,
+          "is_sold_out": false,
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "category_id": 11,
+      "slug": "chatgpt-pro-50x-chile",
+      "seo_meta": {
+        "description": {
+          "en-US": "",
+          "zh-CN": "ChatGPT Pro 50 x智利地区订阅服务，使用客户本人账号，下单前请确认当前套餐、订阅地区及到期状态；未到期续费、跨区或升级请先联系客服",
+          "zh-TW": ""
+        },
+        "keywords": {
+          "en-US": "",
+          "zh-CN": "ChatGPT Pro 50 x,ChatGPT智利订阅",
+          "zh-TW": ""
+        }
+      },
+      "title": {
+        "en-US": "",
+        "zh-CN": "Chatgpt Pro 50x · 智利订阅🇨🇱",
+        "zh-TW": ""
+      },
+      "description": {
+        "en-US": "",
+        "zh-CN": "500美元 / 订阅\n\n⚠️ 下单前请确认账号是Free状态，无任何订阅",
+        "zh-TW": ""
+      },
+      "content": {
+        "en-US": "",
+        "zh-CN": "<h2>ChatGPT Pro 50x 会员订阅</h2><p><strong>500 美元 / 月订阅</strong></p><p>ChatGPT 个人订阅旗舰套餐，拥有目前 Pro 系列最高的每周使用额度，支持更多模型的 Ultrafast 极速模式，专为追求极致效率的重度 AI 用户打造。</p><h3>Pro 50x 可以做什么？</h3><ul><li><p><strong>💻 Codex 专业编程</strong>｜大型项目开发、全栈应用搭建、代码重构、自动化测试及多项目持续开发。</p></li><li><p><strong>⚡ Ultrafast 极速模式</strong>｜支持更多高级模型的极速推理，缩短等待时间，提升开发效率。</p></li><li><p><strong>🧠 Pro 深度推理</strong>｜处理复杂算法、数学建模、系统架构设计及高难度逻辑推演。</p></li><li><p><strong>🤖 AI 智能代理</strong>｜执行复杂的多步骤任务、网页操作、自动化办公及工作流搭建。</p></li><li><p><strong>🔍 深度研究</strong>｜开展大规模行业调研、学术研究、市场分析及专业研究报告撰写。</p></li><li><p><strong>🎨 AI 图片创作</strong>｜高频生成商业海报、电商素材、商品主图、品牌视觉及创意设计。</p></li><li><p><strong>📊 专业数据分析</strong>｜处理大型数据集、分析财务报表、构建数据模型及制作可视化报告。</p></li><li><p><strong>📁 高效智能办公</strong>｜批量处理长篇文档、制作专业 PPT、整理复杂资料及商业方案。</p></li></ul><h3>相比 Pro 20x 的优势</h3><ul><li><p>Pro 系列最高的每周使用额度</p></li><li><p>支持更多模型的 Ultrafast 极速模式</p></li><li><p>更充足的 Codex 编程资源</p></li><li><p>更适合长时间、高频率的深度推理</p></li><li><p>更适合大型项目及多任务持续开发</p></li></ul><h3>适合哪些人群？</h3><p>资深程序员、独立开发者、AI 创业者、专业科研人员、量化开发者、大型项目负责人及高度依赖 AI 的生产力用户</p><p></p><p><strong>如果你每天都将 AI 作为核心生产力工具，追求更高额度、更快响应及更高开发效率，Pro 25x 是目前个人订阅中的旗舰选择</strong></p><p></p><p>⚠️ 50x 为套餐规格标识，ChatGPT 与 Codex 共享每周使用额度，极速模式会消耗更多额度，具体功能及使用限制以 OpenAI 官方实际权益为准。</p>",
+        "zh-TW": ""
+      },
+      "price_amount": "3350.00",
+      "images": [
+        "/uploads/reseller/362/2026/10/4b6759c1-d0c9-4f7e-ad8d-cd267ef99886.jpg"
+      ],
+      "tags": [],
+      "purchase_type": "guest",
+      "min_purchase_quantity": 0,
+      "max_purchase_quantity": 0,
+      "stock_display_mode": "status",
+      "stock_display": "low_stock",
+      "stock_quantity_hidden": true,
+      "fulfillment_type": "auto",
+      "manual_form_schema": {},
+      "manual_stock_available": 0,
+      "auto_stock_available": 1,
+      "stock_status": "low_stock",
+      "is_sold_out": false,
+      "payment_channel_ids": [
+        1,
+        2
+      ],
+      "category": {
+        "id": 11,
+        "parent_id": 0,
+        "slug": "chatgpt-zl",
+        "name": {
+          "en-US": "",
+          "zh-CN": "🇨🇱 智利订阅 chatgpt",
+          "zh-TW": ""
+        },
+        "sort_order": 0
+      },
+      "skus": [
+        {
+          "id": 19,
+          "sku_code": "DEFAULT",
+          "spec_values": {},
+          "price_amount": "3350.00",
+          "manual_stock_total": 0,
+          "manual_stock_sold": 0,
+          "auto_stock_available": 1,
+          "upstream_stock": 0,
+          "stock_status": "low_stock",
+          "stock_display_mode": "status",
+          "stock_display": "low_stock",
+          "stock_quantity_hidden": true,
+          "is_sold_out": false,
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "category_id": 13,
+      "slug": "Claude-100",
+      "seo_meta": {
+        "description": {
+          "en-US": "",
+          "zh-CN": "Claude 中转站 $100 额度，高速稳定，即买即用。适用于 AI 对话、编程开发、文案写作、长文本分析、研究总结等多种场景，为开发者和 AI 重度用户提供便捷的 Claude 使用体验",
+          "zh-TW": ""
+        },
+        "keywords": {
+          "en-US": "",
+          "zh-CN": "Claude,Claude中转站,Claude API,Claude额度",
+          "zh-TW": ""
+        }
+      },
+      "title": {
+        "en-US": "",
+        "zh-CN": "Claude API 满血中转 100美元额度",
+        "zh-TW": ""
+      },
+      "description": {
+        "en-US": "",
+        "zh-CN": "Claude 中转站$100使用额度\n\n基本模型都有，缺点就是贵！\n\n被封号封烦了的兄弟可以拍个体验",
+        "zh-TW": ""
+      },
+      "content": {
+        "en-US": "",
+        "zh-CN": "<p>本商品为 Claude 中转站 <strong>$100 使用额度</strong></p><p>请按照订单内提供的地址及说明进行使用。</p><p>额度按照实际模型调用产生的 Token / 使用量进行扣除，不同模型的消耗标准可能不同，具体以站内实时计费页面为准。</p><p></p><p><strong>请注意：</strong></p><p> 本商品为中转站使用额度，并非 Claude 官方 Pro / Max 会员账号</p><p>使用过程中如遇到账、额度或使用问题，请联系网站客服并提供订单号处理。</p>",
+        "zh-TW": ""
+      },
+      "price_amount": "120.00",
+      "images": [
+        "/uploads/reseller/362/2026/09/e11d6e0b-439f-418e-9a20-9e29527fbe39.webp"
+      ],
+      "tags": [],
+      "purchase_type": "guest",
+      "min_purchase_quantity": 0,
+      "max_purchase_quantity": 0,
+      "stock_display_mode": "status",
+      "stock_display": "in_stock",
+      "stock_quantity_hidden": true,
+      "fulfillment_type": "auto",
+      "manual_form_schema": {},
+      "manual_stock_available": 0,
+      "auto_stock_available": 1,
+      "stock_status": "in_stock",
+      "is_sold_out": false,
+      "payment_channel_ids": [
+        2,
+        1
+      ],
+      "category": {
+        "id": 13,
+        "parent_id": 0,
+        "slug": "claude",
+        "name": {
+          "en-US": "",
+          "zh-CN": "🤖 Claude",
+          "zh-TW": ""
+        },
+        "sort_order": 0
+      },
+      "skus": [
+        {
+          "id": 17,
+          "sku_code": "DEFAULT",
+          "spec_values": {},
+          "price_amount": "120.00",
+          "manual_stock_total": 0,
+          "manual_stock_sold": 0,
+          "auto_stock_available": 1,
+          "upstream_stock": 0,
+          "stock_status": "in_stock",
+          "stock_display_mode": "status",
+          "stock_display": "in_stock",
+          "stock_quantity_hidden": true,
+          "is_sold_out": false,
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "category_id": 4,
+      "slug": "gemini-ultra-20x-ios",
+      "seo_meta": {
+        "description": {
+          "en-US": "",
+          "zh-CN": "Gemini Ultra 20x 旗舰会员订阅，200美元月付档，支持 Gemini 4 Carbon / Neon 模型、20倍使用额度、Nano Banana Pro 图像生成、Omni Flash 视频创作、每月25000 Flow点数、Antigravity 高额度编程及30TB云存储。",
+          "zh-TW": ""
+        },
+        "keywords": {
+          "en-US": "",
+          "zh-CN": "Gemini Ultra 20x,Gemini200美元档,Google AI Ultra,Gemini 4 Carbon,Gemini 4 Neon,Nano Banana Pro,Google Antigravity,Google Flow,Gemini会员充值,iOS礼品卡",
+          "zh-TW": ""
+        }
+      },
+      "title": {
+        "en-US": "",
+        "zh-CN": "Gemini Ultra 20x 礼品卡 质保订阅",
+        "zh-TW": ""
+      },
+      "description": {
+        "en-US": "",
+        "zh-CN": "199.99美元 / 订阅\n\nIOS礼品卡",
+        "zh-TW": ""
+      },
+      "content": {
+        "en-US": "",
+        "zh-CN": "<h1>🌟 Gemini Ultra 20x 旗舰订阅核心权益</h1><p><strong>🧠 旗舰模型与 20 倍天花板算力</strong></p><ul><li><p><strong>Gemini 4 Carbon / Neon：</strong> 畅享新一代旗舰模型，轻松胜任复杂逻辑推理、深度学术研究及高难度编程开发任务。</p></li><li><p><strong>20x 超高使用额度：</strong> 相较 Google AI Pro 提供 <strong>20 倍</strong>超高使用上限，全天候高强度并发调用无压力。</p></li><li><p><strong>新功能优先体验：</strong> 优先解锁并体验符合账号开放条件的 Google 前沿高级 AI 功能。</p></li></ul><p><strong>🎨 专业影像与海量创作点数</strong></p><ul><li><p><strong>Google Flow（25,000 点数/月）：</strong> 每月附赠高达 <strong>2.5 万</strong>创作点数，满足工作室级高频 AI 视频制作需求。</p></li><li><p><strong>Nano Banana Pro：</strong> 专业级 AI 图像生成、精细图片编辑、商品设计与商业视觉创作。</p></li><li><p><strong>Gemini Omni Flash：</strong> 新一代 AI 视频生成与智能编辑，覆盖多元创意制作场景。</p></li></ul><p><strong>💻 顶级开发套件与 30TB 云端空间</strong></p><ul><li><p><strong>Google Antigravity：</strong> 解锁旗舰档位的智能编程辅助与自动化任务执行额度。</p></li><li><p><strong>Gemini Notebook：</strong> 超高额度长文档分析、海量资料整理与深度辅助研究。</p></li><li><p><strong>30TB 顶级云存储：</strong> 适用于 Google Drive、Gmail 和 Google Photos，海量工程文件与素材随心存。</p></li></ul><h4>⚠️ 购买与充值须知（拍前必读）</h4><ol><li><p><strong>对应档位与渠道：</strong> 本商品对应官方 <strong>Google AI Ultra 20x</strong> 旗舰档，采用 <strong>正规 iOS 礼品卡</strong>&nbsp;充值。</p></li><li><p><strong>老用户升级/续费提醒：</strong> 账号内<strong>已有未到期订阅、需要跨档位升级或续费</strong>的用户，<strong>请务必先联系客服确认</strong>后再下单，避免因苹果内购规则导致订阅冲突。</p></li><li><p><strong>关于 20x 的说明：</strong> “20x”指相较于 Google AI Pro 档位的<strong>使用额度/上限提升</strong>，并非模型本身性能提升 20 倍，请知悉。</p></li><li><p><strong>权益展示：</strong> 具体功能开放进度及实际额度上限，均以 Google 官方规则及账号内实际显示为准。</p></li></ol><h4>🛡️ 售后说明</h4><ul><li><p>虚拟数字商品一经充值/兑换成功，非商品质量问题不支持无理由退换</p></li></ul><p></p><ul><li><p>如遇<strong>充值失败、兑换异常或订阅权益不符</strong>，请务必保留<strong>订单号</strong>及<strong>完整报错截图</strong>联系客服，我们将第一时间为您核实处理</p></li></ul><p></p>",
+        "zh-TW": ""
+      },
+      "price_amount": "1599.00",
+      "images": [
+        "/uploads/reseller/362/2026/11/ed87af48-6cd1-444d-8f93-dae392f53d23.jpg"
+      ],
+      "tags": [],
+      "purchase_type": "guest",
+      "min_purchase_quantity": 0,
+      "max_purchase_quantity": 0,
+      "stock_display_mode": "status",
+      "stock_display": "out_of_stock",
+      "stock_quantity_hidden": true,
+      "fulfillment_type": "auto",
+      "manual_form_schema": {},
+      "manual_stock_available": 0,
+      "auto_stock_available": 0,
+      "stock_status": "out_of_stock",
+      "is_sold_out": true,
+      "payment_channel_ids": [
+        2,
+        1
+      ],
+      "category": {
+        "id": 4,
+        "parent_id": 0,
+        "slug": "gemini",
+        "name": {
+          "en-US": "Gemini",
+          "zh-CN": "✦Gemini",
+          "zh-TW": "Gemini"
+        },
+        "sort_order": 0
+      },
+      "skus": [
+        {
+          "id": 29,
+          "sku_code": "DEFAULT",
+          "spec_values": {},
+          "price_amount": "1599.00",
+          "manual_stock_total": 0,
+          "manual_stock_sold": 0,
+          "auto_stock_available": 0,
+          "upstream_stock": 0,
+          "stock_status": "out_of_stock",
+          "stock_display_mode": "status",
+          "stock_display": "out_of_stock",
+          "stock_quantity_hidden": true,
+          "is_sold_out": true,
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "category_id": 4,
+      "slug": "gemini-ultra-5x-ios",
+      "seo_meta": {
+        "description": {
+          "en-US": "",
+          "zh-CN": "Gemini Ultra 5x 高额度会员订阅，100美元月付档。包含 Gemini 4 系列模型、Nano Banana Pro 图像生成、Omni Flash 视频创作、高额度 Antigravity 编程工具、每月10000 Flow点数及20TB云存储。",
+          "zh-TW": ""
+        },
+        "keywords": {
+          "en-US": "",
+          "zh-CN": "Gemini Ultra 5x,Gemini会员,Gemini100美元档,Google AI Ultra,Gemini 4 Carbon,Gemini 4 Neon,Nano Banana Pro,Google Antigravity,Google Flow,Gemini充值,iOS礼品卡",
+          "zh-TW": ""
+        }
+      },
+      "title": {
+        "en-US": "",
+        "zh-CN": "Gemini Ultra 5x 礼品卡 质保订阅",
+        "zh-TW": ""
+      },
+      "description": {
+        "en-US": "",
+        "zh-CN": "99.99美元 / 订阅\n\nIOS 礼品卡",
+        "zh-TW": ""
+      },
+      "content": {
+        "en-US": "",
+        "zh-CN": "<h2>🌟 Gemini Ultra 5x 核心订阅权益一览</h2><p><strong>🧠 旗舰模型与 5 倍算力</strong></p><ul><li><p><strong>Gemini 4 系列模型：</strong> 畅享 Carbon、Neon 等新一代旗舰模型，胜任复杂逻辑推理、深度数据分析与高难度编程开发。</p></li><li><p><strong>5x 超高使用额度：</strong> 相较 Google AI Pro 提供更高对话与算力上限，高频重度使用更从容。</p></li></ul><p><strong>🎨 专业多模态影像创作</strong></p><ul><li><p><strong>Nano Banana Pro：</strong> 专业级 AI 图像生成、精细图片编辑、商品设计与商业视觉创作。</p></li><li><p><strong>Gemini Omni Flash：</strong> 新一代 AI 视频生成与创意短片制作。</p></li><li><p><strong>Google Flow（10,000 点数/月）：</strong> 每月附赠 1 万创作点数，视频内容创作者主力引擎。</p></li></ul><p><strong>💻 编程开发与云端办公</strong></p><ul><li><p><strong>Google Antigravity：</strong> 解锁更高额度的 AI 编程辅助与自动化任务执行能力。</p></li><li><p><strong>Gemini Notebook：</strong> 超高额度资料整理、长文档深度分析与辅助研究。</p></li><li><p><strong>20TB 顶级云存储：</strong> 适用于 Google Drive、Gmail 及 Google Photos，海量素材随心存。</p></li></ul><h4>📌 购买与充值须知（拍前必读）</h4><ol><li><p><strong>对应档位：</strong> 本商品对应官方 <strong>Google AI Ultra 5x</strong> 订阅档位。</p></li><li><p><strong>充值方式：</strong> 采用 <strong>正规 iOS 礼品卡</strong> 渠道完成 App Store 内购订阅</p></li><li><p><strong>关于 5x 的说明：</strong> “5x”指相较于 Google AI Pro 档位的<strong>使用额度/上限提升</strong>，并非模型本身性能提升 5 倍，请知悉。</p></li><li><p><strong>权益展示：</strong> 具体模型版本、功能开放进度及实际额度上限，均以 Google 官方政策及账号内实际显示为准。</p></li></ol><h4>🛡️ 售后说明</h4><ul><li><p>虚拟数字商品一经充值/兑换成功，非商品质量问题不支持无理由退换。</p></li><li><p>如遇<strong>充值失败、兑换异常或订阅权益不符</strong>，请务必保留<strong>订单号</strong>及<strong>完整报错截图</strong>联系客服处理。</p></li></ul><p></p>",
+        "zh-TW": ""
+      },
+      "price_amount": "799.00",
+      "images": [
+        "/uploads/reseller/362/2026/11/b126205f-62a1-4871-9492-87e405431ef9.jpg"
+      ],
+      "tags": [],
+      "purchase_type": "guest",
+      "min_purchase_quantity": 0,
+      "max_purchase_quantity": 0,
+      "stock_display_mode": "status",
+      "stock_display": "out_of_stock",
+      "stock_quantity_hidden": true,
+      "fulfillment_type": "auto",
+      "manual_form_schema": {},
+      "manual_stock_available": 0,
+      "auto_stock_available": 0,
+      "stock_status": "out_of_stock",
+      "is_sold_out": true,
+      "payment_channel_ids": [
+        1,
+        2
+      ],
+      "category": {
+        "id": 4,
+        "parent_id": 0,
+        "slug": "gemini",
+        "name": {
+          "en-US": "Gemini",
+          "zh-CN": "✦Gemini",
+          "zh-TW": "Gemini"
+        },
+        "sort_order": 0
+      },
+      "skus": [
+        {
+          "id": 28,
+          "sku_code": "DEFAULT",
+          "spec_values": {},
+          "price_amount": "799.00",
+          "manual_stock_total": 0,
+          "manual_stock_sold": 0,
+          "auto_stock_available": 0,
+          "upstream_stock": 0,
+          "stock_status": "out_of_stock",
+          "stock_display_mode": "status",
+          "stock_display": "out_of_stock",
+          "stock_quantity_hidden": true,
+          "is_sold_out": true,
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "category_id": 10,
+      "slug": "us-sms-verification",
+      "seo_meta": {
+        "description": {
+          "en-US": "",
+          "zh-CN": "美国接码卡密，付款后自动发货，通过指定网站自助激活并使用短信验证码接收服务，下单前请确认支持平台、卡密有效期及接码次数，具体服务权益以所购商品规格说明为准。",
+          "zh-TW": ""
+        },
+        "keywords": {
+          "en-US": "",
+          "zh-CN": "美国接码,美国号码,美国短信接码,短信验证码接收",
+          "zh-TW": ""
+        }
+      },
+      "title": {
+        "en-US": "",
+        "zh-CN": "Codex接码验证",
+        "zh-TW": ""
+      },
+      "description": {
+        "en-US": "",
+        "zh-CN": "Codex / ChatGPT 接码验证\n\n付款后自动发货，网站自助激活并接收短信验证码\n\n主要用于 Codex 接码，其他平台勿拍",
+        "zh-TW": ""
+      },
+      "content": {
+        "en-US": "",
+        "zh-CN": "<p><img class=\"max-w-full h-auto rounded-lg\" src=\"https://chatgpt.com/backend-api/estuary/content?id=file_00000000555c8230803d0792a2d7325b&amp;ts=497140&amp;p=fs&amp;cid=1&amp;sig=cc74045fe3a42e85e3c0deb8c7689aef88f98351b457974b346041c35691a5b8&amp;v=0\" alt=\"美国接码卡密宣传海报\">🇺🇸 美国接码服务｜自助激活卡密</p><p><strong>主要用于 Codex、ChatGPT 短信接码，付款获取卡密，按指引自助激活。</strong></p><p></p><p><strong>⚡ 自动发放卡密，无需等待人工发货</strong><br>完成付款后，系统自动发放激活卡密。请保存好订单信息，并按订单内的说明前往指定网站使用。</p><p></p><p><strong>🛠️ 自助激活，操作流程清楚</strong><br>打开指定接码网站，输入卡密并按照页面提示完成激活，即可使用对应规格的接码服务。</p><p></p><p><strong>💬 接收短信验证码，满足账号验证需求</strong><br>主要用于本人账号在支持平台上的正常注册或短信验证。下单前请确认所购规格支持的平台、服务时长及接码次数。</p><p></p><p><strong>🎧 售后协助，遇到异常可联系处理</strong><br>如出现卡密无法激活或接码服务异常，请保留订单号、问题描述及报错截图，联系客服协助排查。</p><h3>⚠️ 购买须知</h3><p>本商品交付的是<strong>接码服务激活卡密，不是实体电话卡，也不是已注册的平台账号，按流程激活验证即可。</strong></p>",
+        "zh-TW": ""
+      },
+      "price_amount": "9.90",
+      "images": [
+        "/uploads/reseller/362/2026/09/23c83951-eeca-4d1a-979c-6162b69d5d3d.webp"
+      ],
+      "tags": [],
+      "purchase_type": "guest",
+      "min_purchase_quantity": 1,
+      "max_purchase_quantity": 0,
+      "stock_display_mode": "status",
+      "stock_display": "in_stock",
+      "stock_quantity_hidden": true,
+      "fulfillment_type": "auto",
+      "manual_form_schema": {},
+      "manual_stock_available": 0,
+      "auto_stock_available": 1,
+      "stock_status": "in_stock",
+      "is_sold_out": false,
+      "payment_channel_ids": [
+        2,
+        1
+      ],
+      "category": {
+        "id": 10,
+        "parent_id": 0,
+        "slug": "number",
+        "name": {
+          "en-US": "",
+          "zh-CN": "📱 美国接码",
+          "zh-TW": ""
+        },
+        "sort_order": 9925
+      },
+      "skus": [
+        {
+          "id": 15,
+          "sku_code": "DEFAULT",
+          "spec_values": {},
+          "price_amount": "9.90",
+          "manual_stock_total": 0,
+          "manual_stock_sold": 0,
+          "auto_stock_available": 1,
+          "upstream_stock": 0,
+          "stock_status": "in_stock",
+          "stock_display_mode": "status",
+          "stock_display": "in_stock",
+          "stock_quantity_hidden": true,
+          "is_sold_out": false,
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "category_id": 9,
+      "slug": "codex-invite-points",
+      "seo_meta": {
+        "description": {
+          "en-US": "",
+          "zh-CN": "Codex 邀请好友赚点数服务，下单后根据指引自助获取专属邀请链接，分享给好友完成注册并使用后，符合平台条件即可获得点数奖励。流程清晰、操作便捷，具体奖励数量及到账时间以 Codex 平台规则为准。",
+          "zh-TW": ""
+        },
+        "keywords": {
+          "en-US": "",
+          "zh-CN": "Codex邀请,Codex点数,Codex邀请码,Codex邀请好友,Codex推荐奖励,Codex积分,Codex点数获取,Codex专属邀请链接",
+          "zh-TW": ""
+        }
+      },
+      "title": {
+        "en-US": "",
+        "zh-CN": "Codex 邀请好友送点数｜专属邀请邮箱",
+        "zh-TW": ""
+      },
+      "description": {
+        "en-US": "",
+        "zh-CN": "Codex 邀请好友送点数｜专属邀请邮箱\n\n在线自助激活，点数秒到账\n\n奖励 250–1000 点，以账号实际奖励档位为准",
+        "zh-TW": ""
+      },
+      "content": {
+        "en-US": "",
+        "zh-CN": "<h3>Codex 邀请好友赚点数</h3><p>通过专属邀请链接邀请好友加入并使用 Codex，完成平台规定的有效操作后，即可获得相应的点数奖励。购买后按照页面指引自助操作，流程简单，无需复杂设置。</p><p></p><p>⚡ <strong>流程清晰</strong>：购买后即可查看专属操作指引<br>🔗 <strong>自助激活</strong>：获取邀请链接后自行分享，无需提交账号密码<br>🎁 <strong>邀请有礼</strong>：好友完成注册并使用后，系统自动记录奖励<br>⏱️ <strong>在线到账</strong>：满足平台条件后自动发放，具体时间以系统为准<br>🛡️ <strong>安全省心</strong>：全程使用本人 Codex 账号及官方页面操作</p><h3>操作流程</h3><ol><li><p>选择商品并完成购买</p></li><li><p>根据订单说明获取专属邀请链接</p></li><li><p>将链接里面的邮箱复制进去codex 点击发送</p></li><li><p>然后回到网页点击我已发送&nbsp; 完成✅</p></li><li><p>平台审核有效后，点数自动发放至对应账号</p></li></ol>",
+        "zh-TW": ""
+      },
+      "price_amount": "4.90",
+      "images": [
+        "/uploads/reseller/362/2026/09/a273a686-6738-4191-b654-749239bca727.webp"
+      ],
+      "tags": [],
+      "purchase_type": "guest",
+      "min_purchase_quantity": 0,
+      "max_purchase_quantity": 0,
+      "stock_display_mode": "status",
+      "stock_display": "out_of_stock",
+      "stock_quantity_hidden": true,
+      "fulfillment_type": "auto",
+      "manual_form_schema": {},
+      "manual_stock_available": 0,
+      "auto_stock_available": 0,
+      "stock_status": "out_of_stock",
+      "is_sold_out": true,
+      "payment_channel_ids": [
+        2,
+        1
+      ],
+      "category": {
+        "id": 9,
+        "parent_id": 0,
+        "slug": "Codex",
+        "name": {
+          "en-US": "",
+          "zh-CN": "🎟️ CODEX邀请点数",
+          "zh-TW": ""
+        },
+        "sort_order": 0
+      },
+      "skus": [
+        {
+          "id": 14,
+          "sku_code": "DEFAULT",
+          "spec_values": {},
+          "price_amount": "4.90",
+          "manual_stock_total": 0,
+          "manual_stock_sold": 0,
+          "auto_stock_available": 0,
+          "upstream_stock": 0,
+          "stock_status": "out_of_stock",
+          "stock_display_mode": "status",
+          "stock_display": "out_of_stock",
+          "stock_quantity_hidden": true,
+          "is_sold_out": true,
+          "is_active": true
+        }
+      ]
+    }
+  ]
+}
