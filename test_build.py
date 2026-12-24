@@ -24,9 +24,15 @@ def main() -> int:
     if len(html_files) < 20:
         errors.append(f"Expected >= 20 HTML pages, got {len(html_files)}")
 
-    # 1. Validate GitHub Pages markers, robots.txt & sitemap.xml
-    if not (DIST / ".nojekyll").exists():
-        errors.append("dist/ missing .nojekyll")
+    # 1. Validate GitHub Pages markers, SEO files, robots.txt & sitemap.xml
+    for req_file in (".nojekyll", "llms.txt", "llms-full.txt", "assets/favicon.svg", "assets/og-card.png"):
+        if not (DIST / req_file).exists():
+            errors.append(f"dist/ missing {req_file}")
+    key_src = Path(__file__).resolve().parent / "data" / "indexnow.key"
+    if key_src.exists():
+        key_val = key_src.read_text(encoding="utf-8").strip()
+        if key_val and not (DIST / f"{key_val}.txt").exists():
+            errors.append(f"dist/ missing IndexNow key file {key_val}.txt")
     cname_path = DIST / "CNAME"
     if not cname_path.exists() or not cname_path.read_text(encoding="utf-8").strip():
         errors.append("dist/ missing CNAME")
@@ -61,6 +67,8 @@ def main() -> int:
             errors.append(f"{rel}: missing canonical")
         if 'hreflang="zh-Hant"' not in text or 'hreflang="zh-Hans"' not in text:
             errors.append(f"{rel}: missing hreflang alternates")
+        if 'property="og:image"' not in text or '/assets/favicon.svg' not in text:
+            errors.append(f"{rel}: missing og:image or favicon")
 
         # Validate JSON-LD blocks parse cleanly
         for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', text, re.S):

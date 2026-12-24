@@ -30,6 +30,7 @@ from sc2tc import to_tc
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT / "data"
 IMAGE_CACHE_DIR = DATA_DIR / "images"
+INDEXNOW_KEY_PATH = DATA_DIR / "indexnow.key"
 SNAPSHOT_PATH = DATA_DIR / "snapshot.json"
 GUIDES_PATH = ROOT / "content" / "guides.json"
 ASSETS_DIR = ROOT / "assets"
@@ -458,6 +459,9 @@ def render_shell(
     other_href_override: str = "",
     body_class: str = "",
     extra_bottom_html: str = "",
+    og_image: str = "",
+    og_image_w: int = 1200,
+    og_image_h: int = 630,
 ) -> str:
     html_lang = "zh-Hant" if lang == "zh-TW" else "zh-Hans"
     sc_url = base_url.rstrip("/") + url_for(rel_path, "zh-CN")
@@ -490,6 +494,7 @@ def render_shell(
     nav_html = "".join(nav_parts)
 
     ld_html = "\n  ".join(json_ld_script(item) for item in json_lds)
+    resolved_og = og_image or (base_url.rstrip("/") + "/assets/og-card.png")
 
     return f"""<!doctype html>
 <html lang="{html_lang}">
@@ -500,6 +505,7 @@ def render_shell(
   <title>{esc(title, lang)}</title>
   <meta name="description" content="{esc(meta_desc, lang)}">
   <meta name="robots" content="{robots_meta}">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="{html.escape(canon_url, quote=True)}">
   <link rel="alternate" hreflang="zh-Hans" href="{html.escape(sc_url, quote=True)}">
   <link rel="alternate" hreflang="zh-Hant" href="{html.escape(tc_url, quote=True)}">
@@ -509,7 +515,11 @@ def render_shell(
   <meta property="og:title" content="{esc(title, lang)}">
   <meta property="og:description" content="{esc(meta_desc, lang)}">
   <meta property="og:url" content="{html.escape(canon_url, quote=True)}">
+  <meta property="og:image" content="{html.escape(resolved_og, quote=True)}">
+  <meta property="og:image:width" content="{og_image_w}">
+  <meta property="og:image:height" content="{og_image_h}">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{html.escape(resolved_og, quote=True)}">
   <link rel="stylesheet" href="/assets/styles.css?v={asset_version()}">
   {ld_html}
 </head>
@@ -873,7 +883,8 @@ def render_guides_index_page(
             <button type="button" class="quiz-btn selected" data-guide-filter="all" aria-pressed="true">{esc(f'全部指南 ({len(guides)})', lang)}</button>
             <button type="button" class="quiz-btn" data-guide-filter="chatgpt" aria-pressed="false">{esc('ChatGPT 续费/拒付', lang)}</button>
             <button type="button" class="quiz-btn" data-guide-filter="gemini" aria-pressed="false">{esc('Gemini 订阅', lang)}</button>
-            <button type="button" class="quiz-btn" data-guide-filter="claude" aria-pressed="false">{esc('API 与选型对比', lang)}</button>
+            <button type="button" class="quiz-btn" data-guide-filter="claude" aria-pressed="false">{esc('API 与防封', lang)}</button>
+            <button type="button" class="quiz-btn" data-guide-filter="codex" aria-pressed="false">{esc('Codex 接码', lang)}</button>
           </div>
         </div>
         <div class="guide-grid">{cards_html}</div>
@@ -1574,6 +1585,7 @@ def render_product_page(
             "seller": {"@type": "Organization", "name": t("AI 极速补给站（vipai.pro）", lang)},
         },
     }
+    full_img = ""
     if p["img_url"]:
         full_img = base_url.rstrip("/") + p["img_url"] if p["img_url"].startswith("/") else p["img_url"]
         product_ld["image"] = [full_img]
@@ -1609,6 +1621,9 @@ def render_product_page(
         updated_date=updated_date,
         body_class="has-mobile-buy",
         extra_bottom_html=mobile_bar,
+        og_image=full_img,
+        og_image_w=1000 if full_img else 1200,
+        og_image_h=1000 if full_img else 630,
     )
 
 
@@ -1824,6 +1839,102 @@ def build_robots(base_url: str) -> str:
     )
 
 
+def load_indexnow_key(cli_key: str) -> str:
+    if cli_key.strip():
+        return cli_key.strip()
+    if INDEXNOW_KEY_PATH.exists():
+        return INDEXNOW_KEY_PATH.read_text(encoding="utf-8").strip()
+    return ""
+
+
+def build_llms_txt(
+    base_url: str,
+    products: list[dict[str, Any]],
+    guides_cfg: dict[str, Any],
+    updated_date: str,
+) -> str:
+    b = base_url.rstrip("/")
+    lines = [
+        "# AI 极速补给站（www.acyg.cc）",
+        "",
+        f"> 面向中文用户的 AI 会员直充与发卡导购目录（最近同步：{updated_date}）。覆盖 ChatGPT Plus / Pro（5x/20x/50x）、Gemini Ultra（5x/20x）、Claude API 满血中转额度与 Codex 接码验证，免海外信用卡，对照区服与适用条件后一键直达合作站 vipai.pro 自动发货。",
+        "",
+        "## 核心频道",
+        f"- [导购首页]({b}/): 实时在售目录、3 秒智能选型器与官方美元订阅对比表",
+        f"- [繁體中文首頁]({b}/zh-tw/): 面向港台海外用戶的繁體中文完整導購目錄",
+        f"- [主流 AI Agent 官网导航]({b}/agents/): 收录 12 个主流编程与通用 AI Agent 正版官网与官方下载页",
+        f"- [避坑指南中心]({b}/guides/): 银行卡被拒排查、原号续费、档位对比、防封与游客查单实操教程",
+    ]
+    for hub in guides_cfg["hubs"]:
+        lines.append(f"- [{hub['nav_label']} 专区]({b}/{hub['slug']}/): {hub['meta_description']}")
+
+    lines.append("")
+    lines.append("## 实时在售与目录规格")
+    for p in products:
+        _, stock_lbl, _ = stock_badge(p["stock_code"], "zh-CN")
+        lines.append(
+            f"- [{p['title']}]({b}/p/{p['clean_slug']}/): 参考价 ¥{p['price_display']}（{p['official_hint']} · {stock_lbl}）— {p['summary']}"
+        )
+
+    lines.append("")
+    lines.append("## 购前与排障指南")
+    for g in guides_cfg["guides"]:
+        lines.append(f"- [{g['title']}]({b}/guide/{g['slug']}/): {g['summary']}")
+
+    lines.append("")
+    lines.append("## 完整文本版")
+    lines.append(f"- [llms-full.txt]({b}/llms-full.txt): 包含全部商品要点、常见问答与攻略结论的完整结构化文本")
+    lines.append(f"- [sitemap.xml]({b}/sitemap.xml): 全站简繁双语站点地图")
+    return "\n".join(lines) + "\n"
+
+
+def build_llms_full_txt(
+    base_url: str,
+    products: list[dict[str, Any]],
+    guides_cfg: dict[str, Any],
+    updated_date: str,
+) -> str:
+    b = base_url.rstrip("/")
+    lines = [
+        f"# AI 极速补给站完整知识索引（www.acyg.cc）",
+        f"更新日期：{updated_date}",
+        f"合作下单与自动发货站：{VIPAI_ORIGIN}",
+        f"游客订单查询：{GUEST_ORDERS_URL}",
+        f"售后保障说明：{AFTER_SALES_URL}",
+        "",
+        "## 一、全站商品目录明细",
+    ]
+    for p in products:
+        _, stock_lbl, _ = stock_badge(p["stock_code"], "zh-CN")
+        lines.extend(
+            [
+                f"### {p['title']}",
+                f"- 详情页：{b}/p/{p['clean_slug']}/",
+                f"- 直达下单：{p['vipai_url']}",
+                f"- 参考价：¥{p['price_display']}（官方档位：{p['official_hint']}）",
+                f"- 库存状态：{stock_lbl} | 标签：{' / '.join(p['chips'])}",
+                f"- 适用说明：{p['summary']}",
+                "",
+            ]
+        )
+    lines.append("## 二、高意向购前与排障指南摘要")
+    for g in guides_cfg["guides"]:
+        lines.extend(
+            [
+                f"### {g['title']}",
+                f"- 链接：{b}/guide/{g['slug']}/",
+                f"- 一句话结论：{g['quick_answer']}",
+            ]
+        )
+        for faq in g.get("faqs", []):
+            lines.append(f"- Q: {faq['q']} A: {faq['a']}")
+        lines.append("")
+    lines.append("## 三、主流 AI Agent 官方正版入口")
+    for ag in guides_cfg.get("agents", []):
+        lines.append(f"- {ag['name']}（{ag['tag']}）：官网 {ag['url']} | 官方下载 {ag.get('download_url') or ag['url']}")
+    return "\n".join(lines) + "\n"
+
+
 def ping_indexnow(base_url: str, key: str, rel_paths: list[str]) -> None:
     host = urllib.parse.urlparse(base_url).netloc
     urls = []
@@ -1914,13 +2025,16 @@ def build_site(
         write_page(tmp_dir, "/404.html", render_404_page(base_url, updated_date))
         (tmp_dir / "robots.txt").write_text(build_robots(base_url), encoding="utf-8")
         (tmp_dir / "sitemap.xml").write_text(build_sitemap(base_url, rel_paths, updated_date), encoding="utf-8")
+        (tmp_dir / "llms.txt").write_text(build_llms_txt(base_url, products, guides_cfg, updated_date), encoding="utf-8")
+        (tmp_dir / "llms-full.txt").write_text(build_llms_full_txt(base_url, products, guides_cfg, updated_date), encoding="utf-8")
         (tmp_dir / ".nojekyll").write_text("", encoding="utf-8")
         host = urllib.parse.urlparse(base_url).hostname or ""
         if host and host not in {"localhost", "127.0.0.1"}:
             (tmp_dir / "CNAME").write_text(host + "\n", encoding="utf-8")
 
-        if indexnow_key:
-            (tmp_dir / f"{indexnow_key}.txt").write_text(indexnow_key + "\n", encoding="utf-8")
+        effective_key = load_indexnow_key(indexnow_key)
+        if effective_key:
+            (tmp_dir / f"{effective_key}.txt").write_text(effective_key + "\n", encoding="utf-8")
 
         # Atomic swap
         old_backup = dist_dir.parent / f".{dist_dir.name}.old"
@@ -1937,9 +2051,9 @@ def build_site(
         raise
 
     if do_ping_indexnow:
-        if not indexnow_key:
-            raise RuntimeError("使用 --ping-indexnow 时必须提供 --indexnow-key 或环境变量 INDEXNOW_KEY")
-        ping_indexnow(base_url, indexnow_key, rel_paths)
+        if not effective_key:
+            raise RuntimeError("使用 --ping-indexnow 时必须提供 --indexnow-key、环境变量 INDEXNOW_KEY 或 data/indexnow.key")
+        ping_indexnow(base_url, effective_key, rel_paths)
 
     return {
         "updated_date": updated_date,
@@ -1956,9 +2070,24 @@ def main() -> int:
     parser.add_argument("--base-url", default="https://www.acyg.cc", help="Canonical site origin (default: https://www.acyg.cc)")
     parser.add_argument("--dist", default=str(DEFAULT_DIST), help="Output directory")
     parser.add_argument("--offline", action="store_true", help="Build from cached data/snapshot.json without network")
-    parser.add_argument("--indexnow-key", default=os.environ.get("INDEXNOW_KEY", ""), help="Optional Bing IndexNow key")
+    parser.add_argument("--indexnow-key", default=os.environ.get("INDEXNOW_KEY", ""), help="Optional Bing IndexNow key (defaults to data/indexnow.key)")
     parser.add_argument("--ping-indexnow", action="store_true", help="Submit generated URLs to Bing IndexNow after build")
+    parser.add_argument("--ping-only", action="store_true", help="Only submit existing catalog URLs to IndexNow without rewriting dist/")
     args = parser.parse_args()
+
+    if args.ping_only:
+        snapshot = load_catalog(offline=True)
+        products = normalize_products(snapshot, offline=True)
+        guides_cfg = json.loads(GUIDES_PATH.read_text(encoding="utf-8"))
+        rel_paths = ["/", "/agents/", "/guides/"]
+        rel_paths.extend(f"/{h['slug']}/" for h in guides_cfg["hubs"])
+        rel_paths.extend(f"/p/{p['clean_slug']}/" for p in products)
+        rel_paths.extend(f"/guide/{g['slug']}/" for g in guides_cfg["guides"])
+        key = load_indexnow_key(args.indexnow_key)
+        if not key:
+            raise RuntimeError("Missing IndexNow key")
+        ping_indexnow(args.base_url, key, rel_paths)
+        return 0
 
     summary = build_site(
         base_url=args.base_url,
