@@ -187,4 +187,118 @@
       });
     });
   }
+
+  // 7. AI Cost Calculator (/tools/#cost-calc)
+  var calcRoot = document.getElementById("cost-calc");
+  if (calcRoot && window.__ACYG_CALC__) {
+    var calcData = window.__ACYG_CALC__;
+    var calcState = { level: "daily", pref: "cheap" };
+    var cTitle = document.getElementById("calc-title");
+    var cReason = document.getElementById("calc-reason");
+    var cOfficial = document.getElementById("calc-official");
+    var cActual = document.getElementById("calc-actual");
+    var cSave = document.getElementById("calc-save");
+    var cBuy = document.getElementById("calc-buy");
+    var cDetail = document.getElementById("calc-detail");
+
+    function renderCalc() {
+      var pick = calcData[calcState.level + ":" + calcState.pref] || calcData[calcState.level + ":cheap"] || calcData["daily:cheap"];
+      if (!pick) return;
+      if (cTitle) cTitle.textContent = pick.title;
+      if (cReason) cReason.textContent = pick.reason;
+      if (cOfficial) cOfficial.textContent = pick.officialCny;
+      if (cActual) cActual.textContent = pick.actualCny;
+      if (cSave) cSave.textContent = pick.saveText;
+      if (cBuy) cBuy.setAttribute("href", pick.buyUrl);
+      if (cDetail) cDetail.setAttribute("href", pick.detailUrl);
+    }
+
+    calcRoot.querySelectorAll("[data-calc-level]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        calcState.level = btn.getAttribute("data-calc-level");
+        calcRoot.querySelectorAll("[data-calc-level]").forEach(function (b) {
+          b.classList.toggle("selected", b === btn);
+        });
+        renderCalc();
+      });
+    });
+
+    calcRoot.querySelectorAll("[data-calc-pref]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        calcState.pref = btn.getAttribute("data-calc-pref");
+        calcRoot.querySelectorAll("[data-calc-pref]").forEach(function (b) {
+          b.classList.toggle("selected", b === btn);
+        });
+        renderCalc();
+      });
+    });
+
+    renderCalc();
+  }
+
+  // 8. AI Error & Downgrade Interactive Diagnostic (/tools/#error-diag)
+  var diagRoot = document.getElementById("error-diag");
+  if (diagRoot && window.__ACYG_DIAG__) {
+    var diagData = window.__ACYG_DIAG__;
+    var dTitle = document.getElementById("diag-title");
+    var dCause = document.getElementById("diag-cause");
+    var dSteps = document.getElementById("diag-steps");
+    var dGuide = document.getElementById("diag-guide");
+    var dBuy = document.getElementById("diag-buy");
+
+    function renderDiag(key) {
+      var item = diagData[key] || diagData["card_declined"];
+      if (!item) return;
+      if (dTitle) dTitle.textContent = item.title;
+      if (dCause) dCause.textContent = item.cause;
+      if (dSteps) {
+        dSteps.innerHTML = "";
+        (item.steps || []).forEach(function (s) {
+          var li = document.createElement("li");
+          li.textContent = s;
+          dSteps.appendChild(li);
+        });
+      }
+      if (dGuide) dGuide.setAttribute("href", item.guideUrl);
+      if (dBuy) {
+        dBuy.setAttribute("href", item.buyUrl);
+        dBuy.textContent = item.buyLabel;
+      }
+    }
+
+    var diagBtns = diagRoot.querySelectorAll("[data-diag-key]");
+    diagBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var key = btn.getAttribute("data-diag-key");
+        diagBtns.forEach(function (b) {
+          b.classList.toggle("selected", b === btn);
+        });
+        renderDiag(key);
+      });
+    });
+    renderDiag("card_declined");
+  }
+
+  // 9. One-Click Share Link Copy on Guide Pages
+  document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var url = window.location.href;
+      var orig = btn.getAttribute("data-copy-orig") || btn.textContent;
+      btn.setAttribute("data-copy-orig", orig);
+      var doneText = btn.getAttribute("data-copy-done") || "已复制链接";
+      function markDone() {
+        btn.textContent = doneText;
+        setTimeout(function () {
+          btn.textContent = orig;
+        }, 2200);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(markDone, function () {
+          window.prompt("复制链接：", url);
+        });
+      } else {
+        window.prompt("复制链接：", url);
+      }
+    });
+  });
 })();

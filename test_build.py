@@ -25,9 +25,23 @@ def main() -> int:
         errors.append(f"Expected >= 20 HTML pages, got {len(html_files)}")
 
     # 1. Validate GitHub Pages markers, SEO files, robots.txt, feed.xml & sitemap.xml
-    for req_file in (".nojekyll", "llms.txt", "llms-full.txt", "feed.xml", "assets/favicon.svg", "assets/og-card.png"):
+    for req_file in (
+        ".nojekyll",
+        "llms.txt",
+        "llms-full.txt",
+        "feed.xml",
+        "tools/index.html",
+        "zh-tw/tools/index.html",
+        "assets/favicon.svg",
+        "assets/og-card.png",
+    ):
         if not (DIST / req_file).exists():
             errors.append(f"dist/ missing {req_file}")
+    for tf in ("tools/index.html", "zh-tw/tools/index.html"):
+        if (DIST / tf).exists():
+            t_txt = (DIST / tf).read_text(encoding="utf-8")
+            if "window.__ACYG_CALC__" not in t_txt or "window.__ACYG_DIAG__" not in t_txt:
+                errors.append(f"{tf}: missing interactive calculator or diagnostic payload")
     if (DIST / "feed.xml").exists():
         try:
             feed_root = ET.fromstring((DIST / "feed.xml").read_text(encoding="utf-8"))

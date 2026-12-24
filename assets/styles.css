@@ -2027,6 +2027,102 @@ details.faq-item .faq-answer {
   color: var(--ink-muted);
 }
 
+/* Free Interactive Tools Page (/tools/) */
+.tool-panel {
+  background: var(--glass-strong);
+  backdrop-filter: blur(20px) saturate(1.75);
+  -webkit-backdrop-filter: blur(20px) saturate(1.75);
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--card-shadow);
+}
+
+.calc-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.calc-metric {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px 14px;
+}
+
+.calc-metric small {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.calc-metric strong {
+  display: block;
+  font-size: 20px;
+  color: var(--ink);
+  margin-top: 2px;
+}
+
+.calc-metric.is-save {
+  background: var(--green-soft);
+  border-color: rgba(22, 156, 91, 0.24);
+}
+
+.calc-metric.is-save strong {
+  color: var(--green);
+}
+
+.diag-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.diag-btn {
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.35s var(--spring), border-color 0.2s, background 0.2s;
+}
+
+.diag-btn:hover {
+  background: #fff;
+  border-color: var(--brand);
+}
+
+.diag-btn.selected {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+  box-shadow: 0 8px 18px rgba(20, 24, 36, 0.2);
+}
+
+.diag-steps {
+  margin: 10px 0 14px;
+  padding-left: 18px;
+  color: var(--ink-secondary);
+}
+
+.diag-steps li {
+  margin-bottom: 6px;
+}
+
+@media (max-width: 680px) {
+  .calc-metrics,
+  .diag-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Motion accessibility */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

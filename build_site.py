@@ -497,7 +497,8 @@ def render_shell(
         ("gemini", url_for("/gemini/", lang), t("Gemini", lang)),
         ("claude", url_for("/claude/", lang), t("Claude API", lang)),
         ("codex", url_for("/codex/", lang), t("Codex 接码", lang)),
-        ("agents", url_for("/agents/", lang), t("主流 Agent 官网", lang)),
+        ("agents", url_for("/agents/", lang), t("Agent 官网", lang)),
+        ("tools", url_for("/tools/", lang), t("免费工具", lang)),
         ("guides", url_for("/guides/", lang), t("避坑指南", lang)),
     ]
     brand_nav_keys = {"chatgpt", "gemini", "claude", "codex"}
@@ -597,6 +598,7 @@ def render_shell(
             <li><a href="{url_for('/claude/', lang)}">{esc('Claude API 满血中转', lang)}</a></li>
             <li><a href="{url_for('/codex/', lang)}">{esc('Codex 接码与点数', lang)}</a></li>
             <li><a href="{url_for('/agents/', lang)}">{esc('主流 Agent 官网导航', lang)}</a></li>
+            <li><a href="{url_for('/tools/', lang)}">{esc('AI 省钱算账与报错诊断', lang)}</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -1088,6 +1090,7 @@ def render_home_page(
               <div class="hero-cta">
                 <a class="btn btn-primary btn-lg" href="#catalog">{esc('立即挑选商品', lang)}</a>
                 <a class="btn btn-outline btn-lg" href="#recommender">{esc('3 秒智能选型', lang)}</a>
+                <a class="btn btn-soft btn-lg" href="{url_for('/tools/', lang)}">{esc('省钱算账 / 报错诊断', lang)}</a>
               </div>
             </div>
             <div class="hero-trust-grid" aria-label="{esc('服务保障与查单入口', lang)}">
@@ -1735,6 +1738,7 @@ def render_guide_page(
           <div class="hero-cta" style="margin-top:20px">
             <a class="btn btn-primary" href="#guide-products">{esc('直接看对应在售直充商品', lang)}</a>
             <a class="btn btn-tg" href="{TG_CHANNEL_URL}" target="_blank" rel="noopener">{esc('关注 @vipaipro 每日更新', lang)}</a>
+            <button type="button" class="btn btn-outline" data-copy-link data-copy-done="{esc('已复制链接，可直接发群', lang)}">📋 {esc('复制攻略链接发朋友', lang)}</button>
           </div>
         </article>
       </div>
@@ -1813,6 +1817,383 @@ def render_guide_page(
         json_lds=[article_ld, faq_ld, crumb_ld],
         updated_date=updated_date,
         og_type="article",
+    )
+
+
+def build_tools_data(products: list[dict[str, Any]], lang: str) -> tuple[dict[str, Any], dict[str, Any]]:
+    by_id = {p["id"]: p for p in products}
+    usd_rate = 7.25
+
+    def pack_calc(pid: int, official_usd: float, reason: str, fallback_idx: int = 0) -> dict[str, Any]:
+        p = by_id.get(pid) or products[min(fallback_idx, len(products) - 1)]
+        off_cny = int(round(official_usd * usd_rate))
+        act_cny = p["price_val"]
+        diff = off_cny - act_cny
+        if diff >= 10:
+            save_text = t(f"约省 ¥{int(round(diff))}/月", lang)
+        elif diff >= 0:
+            save_text = t("免办外币卡损耗", lang)
+        else:
+            save_text = t("苹果官方原生账单", lang)
+        return {
+            "title": t(p["title"], lang),
+            "officialCny": f"≈ ¥{off_cny} (${official_usd:g})",
+            "actualCny": f"¥{p['price_display']}",
+            "saveText": save_text,
+            "reason": t(reason, lang),
+            "buyUrl": with_utm(p["vipai_url"], f"tools_calc_{p['clean_slug']}"),
+            "detailUrl": url_for(f"/p/{p['clean_slug']}/", lang),
+        }
+
+    calc_data = {
+        "daily:cheap": pack_calc(1, 20, "入门最稳组合：对比自办虚拟卡开卡费+手续费，菲区月卡直充更省心且支持次月原号续费。"),
+        "daily:apple": pack_calc(10, 20, "走 Apple App Store 美区礼品卡内购通道，完全绕开网页 Stripe 拒付风控，账单清晰。"),
+        "daily:api": pack_calc(16, 100, "轻度写代码/写长文可直接按量调用 Claude API 满血中转 $100 额度，不用不扣固定月租。"),
+        "dev:cheap": pack_calc(15, 100, "独立开发与高频 Codex 甜点档：智利 Pro 5x 相比官方 $100 档门槛更低，注意需 Free 无订阅号。"),
+        "dev:apple": pack_calc(11, 100, "需要 5x 开发算力又偏爱苹果官方内购账单，直接选美区 iOS 礼品卡 Pro 5x 档位。"),
+        "dev:api": pack_calc(16, 100, "Claude Code / Cursor / Windsurf 主力开发最省钱组合：$100 满血 API 中转按量扣费，彻底免官方封号。"),
+        "heavy:cheap": pack_calc(12, 200, "全职多项目并发跑 Codex 与长上下文重构主力：菲区 Pro 20x 相比 $200 官方直购立省一大截，后续还可原号续费。"),
+        "heavy:apple": pack_calc(24, 200, "高并发 20x 旗舰算力 + 苹果官方内购账单，适合长期重度开发且不想碰网页绑卡的用户。"),
+        "heavy:api": pack_calc(16, 100, "不想被官方网页风控限流？用 Claude API $100 满血中转叠加 Pro 包月，复杂重构与高频任务分流最稳。"),
+        "multi:cheap": pack_calc(26, 99.99, "超长上下文、论文科研与多模态影音首选 Gemini Ultra 5x 美区礼品卡质保订阅（如暂缺货可进频道看补货）。"),
+        "multi:apple": pack_calc(27, 199.99, "重度长文档与视频生成工作流选 Gemini Ultra 20x 美区礼品卡质保订阅，免自备外币卡。"),
+        "multi:api": pack_calc(16, 100, "如果只需要超强长文逻辑分析且要接入本地客户端，Claude API 满血中转 $100 额度即可随时按量调用。"),
+    }
+
+    def buy_of(pid: int, tag: str) -> str:
+        p = by_id.get(pid)
+        return with_utm(p["vipai_url"], f"tools_diag_{tag}") if p else with_utm(f"{VIPAI_ORIGIN}/products", f"tools_diag_{tag}")
+
+    diag_data = {
+        "card_declined": {
+            "title": t("诊断结果：Stripe 拦截了国内发卡行 BIN 或风控虚拟卡", lang),
+            "cause": t("OpenAI 网页端会交叉校验发卡地、账单邮编与当前出口 IP，国内双币卡和公共虚拟卡段几乎必拒。", lang),
+            "steps": [
+                t("立刻停止短时间反复重试（连续失败 3 次以上会触发 24 小时冷却）。", lang),
+                t("不要再花冤枉钱办高手续费虚拟卡，改走菲区直充月卡（¥136 起）或美区 iOS 礼品卡内购。", lang),
+                t("确认账号当前处于 Free 无订阅状态，再前往下单站自动发货激活。", lang),
+            ],
+            "guideUrl": url_for("/guide/card-declined/", lang),
+            "buyUrl": buy_of(1, "card_declined"),
+            "buyLabel": t("看免卡直充方案（¥136 起）→", lang),
+        },
+        "phone_verify": {
+            "title": t("诊断结果：命中 VoIP 虚拟号拦截或高风险共享节点 IP", lang),
+            "cause": t("Google Voice、TextNow 及公开免费接码站号码已被 OpenAI 拉黑，高风险共享 IP 也会直接抛出 verify failed。", lang),
+            "steps": [
+                t("切换到低共享、干净的美国/海外节点，打开全新浏览器无痕窗口登录。", lang),
+                t("若刚刚频繁点击发送验证码，先静置 15–30 分钟解除冷却。", lang),
+                t("使用专用一次性美国实体段接码（¥9.90），粘贴纯数字号码（勿重复加 +1）。", lang),
+            ],
+            "guideUrl": url_for("/guide/openai-phone-verify-failed/", lang),
+            "buyUrl": buy_of(14, "phone_verify"),
+            "buyLabel": t("去拿自助美国接码（¥9.90）→", lang),
+        },
+        "claude_ban": {
+            "title": t("诊断结果：触发 Anthropic 账号风控封禁（Account Disabled）", lang),
+            "cause": t("共享机场 IP 连坐、频繁跨地区切换节点、或虚拟卡 BIN 异常，导致 Anthropic 后台自动封号。", lang),
+            "steps": [
+                t("先检查注册邮箱里的封禁通知并按真实个人开发用途提交一次申诉（切忌刷单）。", lang),
+                t("不要在同 IP、同设备上立刻重买官方网页号，极大概率几小时内再次连坐。", lang),
+                t("开发与客户端使用直接切换「Claude API 满血中转 $100 额度（¥120）」，彻底告别封号。", lang),
+            ],
+            "guideUrl": url_for("/guide/claude-account-disabled-fix/", lang),
+            "buyUrl": buy_of(16, "claude_ban"),
+            "buyLabel": t("看零封号 Claude API 中转 →", lang),
+        },
+        "downgrade": {
+            "title": t("诊断结果：代理出口 IP 风险分过高触发 ChatGPT 静默降智", lang),
+            "cause": t("账号和订阅本身没坏，是多人共用低纯净度节点导致 OpenAI 后台静默切到低算力模型并屏蔽工具调用。", lang),
+            "steps": [
+                t("更换低共享、干净地区的代理节点（美/日/新/台优先），不要每小时频繁跳国家。", lang),
+                t("打开无痕窗口重新登录 ChatGPT，排除旧 Cookie 与插件干扰。", lang),
+                t("新开会话测试联网检索或执行 Python 计算；若属于重度写代码撞限，可升级 Pro 5x/20x。", lang),
+            ],
+            "guideUrl": url_for("/guide/chatgpt-downgrade-check-fix/", lang),
+            "buyUrl": buy_of(12, "downgrade"),
+            "buyLabel": t("看高配额 Pro 20x 规格 →", lang),
+        },
+        "gemini_region": {
+            "title": t("诊断结果：网络出口与 Google 账号付款资料地区未对齐", lang),
+            "cause": t("只切换节点但 Google 账号本身绑过非支持地区付款资料，依然会提示所在地区暂不支持。", lang),
+            "steps": [
+                t("切换至美国或官方支持地区节点，确保浏览器的定位与出口地区一致。", lang),
+                t("检查 Google Payments 中心是否残留非支持地区付款资料，必要时改用干净美区账号。", lang),
+                t("通过美区 iOS 礼品卡质保订阅开通 Gemini Ultra 5x / 20x，绕过外币卡拒付。", lang),
+            ],
+            "guideUrl": url_for("/guide/gemini-region-fix/", lang),
+            "buyUrl": buy_of(26, "gemini_region"),
+            "buyLabel": t("查看 Gemini Ultra 规格 →", lang),
+        },
+        "renew_old": {
+            "title": t("诊断结果：原号续费必须核对原区服与到期窗口", lang),
+            "cause": t("跨区直接叠加下单容易冲突，历史对话与自定义 GPTs 只要原号正确续费都不会丢失。", lang),
+            "steps": [
+                t("如果原本是菲区 Plus 或菲区 Pro 20x，优先沿用同区续费规格（Pro 20x 在到期前 3 天内可拍专链续费）。", lang),
+                t("如果之前用的是虚拟卡或其他区服，先等当月会员自然到期变回 Free 状态，再拍新开规格即可无缝保留全部对话。", lang),
+                t("下单后保存订单号，随时在游客查单页核对交付进度。", lang),
+            ],
+            "guideUrl": url_for("/guide/chatgpt-plus-renew/", lang),
+            "buyUrl": buy_of(4, "renew_old"),
+            "buyLabel": t("看原号续费规格 →", lang),
+        },
+    }
+    return calc_data, diag_data
+
+
+def render_tools_page(
+    products: list[dict[str, Any]],
+    guides_cfg: dict[str, Any],
+    lang: str,
+    base_url: str,
+    updated_date: str,
+) -> str:
+    rel_path = "/tools/"
+    calc_data, diag_data = build_tools_data(products, lang)
+    by_id = {p["id"]: p for p in products}
+    usd_rate = 7.25
+
+    compare_specs = [
+        (1, "ChatGPT Plus（菲区直充）", 20.0),
+        (10, "ChatGPT Plus（美区 iOS 礼品卡）", 20.0),
+        (15, "ChatGPT Pro 5x（智利订阅）", 100.0),
+        (12, "ChatGPT Pro 20x（菲区主力）", 200.0),
+        (18, "ChatGPT Pro 50x（智利旗舰）", 500.0),
+        (26, "Gemini Ultra 5x（美区礼品卡）", 99.99),
+        (16, "Claude API 满血中转 $100 额度", 100.0),
+    ]
+    rows_html = []
+    for pid, label, off_usd in compare_specs:
+        p = by_id.get(pid)
+        if not p:
+            continue
+        off_cny = int(round(off_usd * usd_rate))
+        diff = off_cny - p["price_val"]
+        save_str = f"约省 ¥{int(round(diff))}" if diff >= 10 else "免外币卡损耗"
+        _, st_lbl, _ = stock_badge(p["stock_code"], lang)
+        rows_html.append(
+            f"""<tr>
+              <td><strong><a href="{url_for(f'/p/{p["clean_slug"]}/', lang)}">{esc(label, lang)}</a></strong></td>
+              <td>${off_usd:g}（≈ ¥{off_cny}）</td>
+              <td><strong>¥{p['price_display']}</strong></td>
+              <td><span class="pill pill-in">{esc(save_str, lang)}</span></td>
+              <td>{esc(st_lbl, lang)}</td>
+              <td><a class="btn btn-soft btn-sm" href="{html.escape(with_utm(p['vipai_url'], f'tools_tbl_{p["clean_slug"]}'), quote=True)}" target="_blank" rel="noopener">{esc('去下单', lang)}</a></td>
+            </tr>"""
+        )
+
+    tools_faqs = [
+        {
+            "q": "这个 AI 订阅省钱算账器的价格是实时的吗？",
+            "a": f"所有渠道实付参考价均同步自 vipai.pro 公开商品目录（最近同步：{updated_date}），官方美元折算按 1 USD ≈ ¥7.25 估算，方便你直观对比差价；最终以结算页为准。",
+        },
+        {
+            "q": "报错诊断器给出的排障步骤需要下载软件或登录账号吗？",
+            "a": "不需要。本页全部工具纯浏览器本地运行，不收集任何账号、卡号或隐私数据，收藏本页即可随时查报错或分享给遇到同类问题的朋友。",
+        },
+    ]
+    faq_html = "".join(
+        f"""<details class="faq-item">
+          <summary>{esc(f['q'], lang)}</summary>
+          <div class="faq-answer">{esc(f['a'], lang)}</div>
+        </details>"""
+        for f in tools_faqs
+    )
+
+    body = f"""
+    <div class="container">
+      <nav class="breadcrumb" aria-label="{esc('面包屑导航', lang)}">
+        <a href="{url_for('/', lang)}">{esc('首页', lang)}</a> /
+        <span>{esc('免费工具箱', lang)}</span>
+      </nav>
+    </div>
+
+    <section class="hero" style="padding-top:10px">
+      <div class="container">
+        <div class="hero-card" style="grid-template-columns:1fr">
+          <div>
+            <div class="hero-badge"><span class="dot-live"></span><span>{esc('零登录 · 纯本地实时计算 · 同步于 ' + updated_date, lang)}</span></div>
+            <h1>{esc('AI 订阅省钱算账器 & 报错降智交互诊断台', lang)}</h1>
+            <p class="hero-desc">{esc('买会员前 10 秒算清 Plus / Pro / Gemini / Claude API 哪套最省钱；遇到银行卡被拒、接码失败、Claude 封号或 ChatGPT 降智时，点一下立刻拿到排障步骤。', lang)}</p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#cost-calc">{esc('打开省钱算账器', lang)}</a>
+              <a class="btn btn-outline" href="#error-diag">{esc('打开报错诊断台', lang)}</a>
+              <a class="btn btn-soft" href="#price-diff">{esc('看官方差价速查表', lang)}</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cost-calc">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>{esc('工具 1：AI 订阅与 API 成本省钱算账器', lang)}</h2>
+            <p>{esc('按你的日常强度与支付偏好点选，实时比对官方美元折算价与渠道实付价。', lang)}</p>
+          </div>
+        </div>
+        <div class="tool-grid">
+          <div class="tool-panel">
+            <div class="quiz-step">
+              <strong>{esc('1. 你的主要使用强度？', lang)}</strong>
+              <div class="quiz-options">
+                <button type="button" class="quiz-btn selected" data-calc-level="daily">{esc('轻度日常 / 办公写作', lang)}</button>
+                <button type="button" class="quiz-btn" data-calc-level="dev">{esc('独立开发 / 高频写代码', lang)}</button>
+                <button type="button" class="quiz-btn" data-calc-level="heavy">{esc('极限并发 / 多项目 Agent', lang)}</button>
+                <button type="button" class="quiz-btn" data-calc-level="multi">{esc('超长文档 / 多模态视频', lang)}</button>
+              </div>
+            </div>
+            <div class="quiz-step" style="margin-bottom:0">
+              <strong>{esc('2. 你的付费与防封偏好？', lang)}</strong>
+              <div class="quiz-options">
+                <button type="button" class="quiz-btn selected" data-calc-pref="cheap">{esc('追求最低月成本（菲区/智利）', lang)}</button>
+                <button type="button" class="quiz-btn" data-calc-pref="apple">{esc('偏爱苹果官方内购账单（美区礼品卡）', lang)}</button>
+                <button type="button" class="quiz-btn" data-calc-pref="api">{esc('怕封号 / 优先按量 API 额度', lang)}</button>
+              </div>
+            </div>
+          </div>
+          <div class="quiz-result">
+            <span class="pill pill-in">{esc('实时算账推荐', lang)}</span>
+            <h3 id="calc-title">{esc('ChatGPT Plus 月卡 · 菲区', lang)}</h3>
+            <div class="calc-metrics">
+              <div class="calc-metric">
+                <small>{esc('官方美金折算', lang)}</small>
+                <strong id="calc-official">≈ ¥145 ($20)</strong>
+              </div>
+              <div class="calc-metric">
+                <small>{esc('同步渠道实付', lang)}</small>
+                <strong id="calc-actual">¥136</strong>
+              </div>
+              <div class="calc-metric is-save">
+                <small>{esc('差价优势', lang)}</small>
+                <strong id="calc-save">{esc('免办外币卡损耗', lang)}</strong>
+              </div>
+            </div>
+            <p id="calc-reason">{esc('点击左侧场景立即重新计算最省钱组合。', lang)}</p>
+            <div class="hero-cta">
+              <a id="calc-buy" class="btn btn-primary" href="{html.escape(with_utm(f'{VIPAI_ORIGIN}/products', 'tools_calc'), quote=True)}" target="_blank" rel="noopener">{esc('直达下单站核验实时价 →', lang)}</a>
+              <a id="calc-detail" class="btn btn-outline" href="{url_for('/p/chatgpt-plus-ph/', lang)}">{esc('看规格与适用条件', lang)}</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="error-diag">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>{esc('工具 2：AI 报错与降智 3 秒交互诊断台', lang)}</h2>
+            <p>{esc('点选你屏幕上出现的报错原话或症状，立刻获得对应排查清单与免折腾解法。', lang)}</p>
+          </div>
+        </div>
+        <div class="tool-panel">
+          <div class="diag-grid">
+            <button type="button" class="diag-btn selected" data-diag-key="card_declined">{esc('💳 Your card was declined / 银行卡被拒', lang)}</button>
+            <button type="button" class="diag-btn" data-diag-key="phone_verify">{esc("📱 We couldn't verify your phone number / 接码失败", lang)}</button>
+            <button type="button" class="diag-btn" data-diag-key="claude_ban">{esc('🚫 Your account has been disabled / Claude 封号', lang)}</button>
+            <button type="button" class="diag-btn" data-diag-key="downgrade">{esc('🧠 ChatGPT 突然变笨 / 不联网不调工具（降智）', lang)}</button>
+            <button type="button" class="diag-btn" data-diag-key="gemini_region">{esc('🌏 Gemini 提示所在地区暂不支持', lang)}</button>
+            <button type="button" class="diag-btn" data-diag-key="renew_old">{esc('♻️ 老号到期想续费 / 怕丢历史对话和 GPTs', lang)}</button>
+          </div>
+          <div class="quiz-result" style="margin-top:0">
+            <h3 id="diag-title">{esc('诊断结果', lang)}</h3>
+            <div class="notice-box" style="margin:8px 0 12px">
+              <strong>{esc('根因判定：', lang)}</strong><span id="diag-cause"></span>
+            </div>
+            <strong>{esc('建议排查步骤：', lang)}</strong>
+            <ul class="diag-steps" id="diag-steps"></ul>
+            <div class="hero-cta">
+              <a id="diag-guide" class="btn btn-outline" href="{url_for('/guide/card-declined/', lang)}">{esc('阅读完整图文排障攻略', lang)}</a>
+              <a id="diag-buy" class="btn btn-primary" href="{html.escape(with_utm(f'{VIPAI_ORIGIN}/products', 'tools_diag'), quote=True)}" target="_blank" rel="noopener">{esc('查看现成替代方案 →', lang)}</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="price-diff">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>{esc('工具 3：官方美元原价 vs 渠道实付差价速查表', lang)}</h2>
+            <p>{esc('按 1 USD ≈ ¥7.25 估算官方原价（未计入虚拟卡开卡与 3%–5% 手续费），数据同步自 ' + updated_date + '。', lang)}</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>{esc('热门规格', lang)}</th>
+                <th>{esc('官方原价折算', lang)}</th>
+                <th>{esc('渠道参考价', lang)}</th>
+                <th>{esc('差价对比', lang)}</th>
+                <th>{esc('状态', lang)}</th>
+                <th>{esc('直达', lang)}</th>
+              </tr>
+            </thead>
+            <tbody>{''.join(rows_html)}</tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head"><div><h2>{esc('工具常见说明', lang)}</h2></div></div>
+        <div class="faq-list">{faq_html}</div>
+      </div>
+    </section>
+
+    {render_channel_banner(lang)}
+    """
+
+    canon_page = base_url.rstrip("/") + url_for(rel_path, lang)
+    app_ld = {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": t("AI 订阅省钱算账器 & 报错降智诊断台", lang),
+        "url": canon_page,
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"},
+    }
+    faq_ld = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": t(f["q"], lang),
+                "acceptedAnswer": {"@type": "Answer", "text": t(f["a"], lang)},
+            }
+            for f in tools_faqs
+        ],
+    }
+    crumb_ld = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": t("首页", lang), "item": base_url.rstrip("/") + url_for("/", lang)},
+            {"@type": "ListItem", "position": 2, "name": t("免费工具箱", lang), "item": canon_page},
+        ],
+    }
+    calc_json = json.dumps(calc_data, ensure_ascii=False).replace("</", "<\\/")
+    diag_json = json.dumps(diag_data, ensure_ascii=False).replace("</", "<\\/")
+    extra_js = f"<script>window.__ACYG_CALC__ = {calc_json};window.__ACYG_DIAG__ = {diag_json};</script>"
+
+    return render_shell(
+        lang=lang,
+        rel_path=rel_path,
+        title="AI 订阅省钱算账器 & 报错降智诊断台｜ChatGPT·Claude·Gemini 免费工具",
+        meta_desc="免费在线工具：10 秒对比 ChatGPT Plus/Pro、Gemini Ultra 与 Claude API 真实月成本，以及 Your card was declined、接码失败、Claude 封号与 ChatGPT 降智交互排查。",
+        base_url=base_url,
+        active_nav="tools",
+        body_html=body,
+        json_lds=[app_ld, faq_ld, crumb_ld],
+        updated_date=updated_date,
+        extra_script=extra_js,
     )
 
 
@@ -1989,6 +2370,7 @@ def build_readme_md(
             f"- [**Claude API 满血中转专区**]({b}/claude/)：免官方封号，$100 额度适配 Claude Code / Cursor / Windsurf",
             f"- [**Codex 接码与点数专区**]({b}/codex/)：美国手机号自助短信验证与邀请活动点数",
             f"- [**12 个主流 AI Agent 官网导航**]({b}/agents/)：ChatGPT、Claude、Gemini、Cursor、Windsurf、Copilot、Cline 等正版官方入口",
+            f"- [**AI 省钱算账器 & 报错诊断台**]({b}/tools/)：10 秒算清 Plus/Pro/API 真实差价，点选英文报错原话立即获取排障步骤",
             "",
             f"## 三、高频避坑与排障指南（共 {len(guides_cfg['guides'])} 篇）",
             "",
@@ -2062,6 +2444,7 @@ def build_llms_txt(
         f"- [导购首页]({b}/): 实时在售目录、3 秒智能选型器与官方美元订阅对比表",
         f"- [繁體中文首頁]({b}/zh-tw/): 面向港台海外用戶的繁體中文完整導購目錄",
         f"- [主流 AI Agent 官网导航]({b}/agents/): 收录 12 个主流编程与通用 AI Agent 正版官网与官方下载页",
+        f"- [免费省钱算账与报错诊断台]({b}/tools/): 在线对比 ChatGPT/Claude/Gemini 官方价与渠道差价，交互排查拒付、接码、封号与降智问题",
         f"- [避坑指南中心]({b}/guides/): 银行卡被拒排查、原号续费、档位对比、防封与游客查单实操教程",
     ]
     for hub in guides_cfg["hubs"]:
@@ -2176,7 +2559,7 @@ def build_site(
     guides_cfg = json.loads(GUIDES_PATH.read_text(encoding="utf-8"))
     updated_date = str(snapshot.get("fetched_at") or "")[:10] or dt.date.today().isoformat()
 
-    rel_paths: list[str] = ["/", "/agents/", "/guides/"]
+    rel_paths: list[str] = ["/", "/agents/", "/tools/", "/guides/"]
     for hub in guides_cfg["hubs"]:
         rel_paths.append(f"/{hub['slug']}/")
     for p in products:
@@ -2198,6 +2581,11 @@ def build_site(
                 tmp_dir,
                 url_for("/agents/", lang),
                 render_agents_page(guides_cfg.get("agents", []), products, lang, base_url, updated_date),
+            )
+            write_page(
+                tmp_dir,
+                url_for("/tools/", lang),
+                render_tools_page(products, guides_cfg, lang, base_url, updated_date),
             )
             write_page(
                 tmp_dir,
@@ -2294,7 +2682,7 @@ def main() -> int:
         snapshot = load_catalog(offline=True)
         products = normalize_products(snapshot, offline=True)
         guides_cfg = json.loads(GUIDES_PATH.read_text(encoding="utf-8"))
-        rel_paths = ["/", "/agents/", "/guides/"]
+        rel_paths = ["/", "/agents/", "/tools/", "/guides/"]
         rel_paths.extend(f"/{h['slug']}/" for h in guides_cfg["hubs"])
         rel_paths.extend(f"/p/{p['clean_slug']}/" for p in products)
         rel_paths.extend(f"/guide/{g['slug']}/" for g in guides_cfg["guides"])

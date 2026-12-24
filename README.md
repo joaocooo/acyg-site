@@ -30,8 +30,9 @@
 - [**Claude API 满血中转专区**](https://www.acyg.cc/claude/)：免官方封号，$100 额度适配 Claude Code / Cursor / Windsurf
 - [**Codex 接码与点数专区**](https://www.acyg.cc/codex/)：美国手机号自助短信验证与邀请活动点数
 - [**12 个主流 AI Agent 官网导航**](https://www.acyg.cc/agents/)：ChatGPT、Claude、Gemini、Cursor、Windsurf、Copilot、Cline 等正版官方入口
+- [**AI 省钱算账器 & 报错诊断台**](https://www.acyg.cc/tools/)：10 秒算清 Plus/Pro/API 真实差价，点选英文报错原话立即获取排障步骤
 
-## 三、高频避坑与排障指南（共 13 篇）
+## 三、高频避坑与排障指南（共 16 篇）
 
 - **[报错排查]** [ChatGPT 提示 Your card was declined / 银行卡被拒怎么解决？](https://www.acyg.cc/guide/card-declined/) — 梳理银行卡风控被拒的 3 个真实原因，并给出无需自己折腾海外信用卡的 2 种现成开通方式。
 - **[续费指南]** [ChatGPT Plus / Pro 到期怎么原号续费不换号？](https://www.acyg.cc/guide/chatgpt-plus-renew/) — 老号不想丢历史对话和 GPTs？这篇把菲区续费窗口、跨区切换和 Free 状态判断讲清楚。
@@ -46,6 +47,9 @@
 - **[编程工具]** [Cursor vs Claude Code vs Codex 怎么选？额度、防封与月度成本对比](https://www.acyg.cc/guide/cursor-vs-claude-code-vs-codex/) — 写代码该充 Cursor、买 ChatGPT Pro 跑 Codex，还是接 Claude Code API？算清真实账单与风控差异。
 - **[降智排查]** [ChatGPT 降智怎么检测与恢复？节点纯净度、PoW 与模型切换排查指南](https://www.acyg.cc/guide/chatgpt-downgrade-check-fix/) — 买了 Plus 却觉得回复变敷衍、不调用工具？90% 是出口 IP 被标记高风险触发了静默降智。
 - **[防封指南]** [Claude 为什么频繁封号？高危雷区排查与零封号替代方案](https://www.acyg.cc/guide/claude-ban-check-prevent/) — 刚付完 Claude Pro 就收到 Account Disabled 邮件？避开这 5 个高危雷区并选对稳定用法。
+- **[平替方案]** [海外虚拟卡停服/充 ChatGPT 被拒怎么办？2026 免绑卡 3 种稳定平替方案](https://www.acyg.cc/guide/virtual-card-alternative/) — 不想再交高额虚拟卡开卡费，又怕卡平台跑路或 Stripe 秒拒？看清 3 条零绑卡平替路线。
+- **[报错原话]** [提示 We couldn't verify your phone number 怎么办？OpenAI / Codex 接码排障](https://www.acyg.cc/guide/openai-phone-verify-failed/) — 反复弹出 We couldn't verify your phone number？别再瞎试免费接码站，按这 4 步一次过。
+- **[封号排查]** [提示 Your account has been disabled 怎么办？Claude 封号申诉与不封号平替](https://www.acyg.cc/guide/claude-account-disabled-fix/) — 刚登录就弹出 Your account has been disabled？看清要不要花时间申诉，以及如何彻底不再被封。
 
 ## 四、快捷入口与 AI 搜索索引
 

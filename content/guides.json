@@ -697,6 +697,118 @@
           "a": "支持 Claude Code、Cursor、Windsurf、Cline、Roo Code 以及 Cherry Studio / LobeChat 等主流客户端，下单后按商品页提供的 Base URL 与 Key 填入即可使用。"
         }
       ]
+    },
+    {
+      "slug": "virtual-card-alternative",
+      "tag": "平替方案",
+      "title": "海外虚拟卡停服/充 ChatGPT 被拒怎么办？2026 免绑卡 3 种稳定平替方案",
+      "meta_description": "海外虚拟信用卡（如 WildCard 等同类平台）停服、提现难或频遭 Stripe 拒付？对比 2026 年无需自办虚拟卡开通 ChatGPT Plus/Pro 与 Gemini Ultra 的 3 种稳定平替路线。",
+      "summary": "不想再交高额虚拟卡开卡费，又怕卡平台跑路或 Stripe 秒拒？看清 3 条零绑卡平替路线。",
+      "quick_answer": "虚拟卡不仅有开卡费、充值手续费与汇率损耗，还面临发卡 BIN 被 OpenAI 批量封禁或平台突然停服的风险。现在更稳的平替方案是：ChatGPT Plus/Pro 选「菲区直充（支持原号续费）」或「美区 iOS 礼品卡内购」，Gemini Ultra 选「美区礼品卡质保订阅」，Claude 开发直接改用「按量 API 中转」。",
+      "related_group": "chatgpt",
+      "sections": [
+        {
+          "h2": "为什么越来越多人放弃海外虚拟卡？",
+          "list": [
+            "综合成本隐形偏高：开卡费 + 每次 3%–5% 充值手续费 + 结汇点差，实际到手成本往往远超官方汇率。",
+            "BIN 风控拒付频繁：Stripe 与 Anthropic 对公共虚拟卡段识别越来越精准，容易突然提示 Your card was declined 甚至触发封号。",
+            "资金沉淀与停服风险：小众发卡平台一旦维护或关停，卡内剩余美元极难原路退回。"
+          ]
+        },
+        {
+          "h2": "2026 免绑卡 3 种稳定平替方案",
+          "list": [
+            "平替 1（高性价比日常/续费）：ChatGPT Plus 菲区月卡（¥136 起）或 Pro 20x 菲区直充（¥1190），无需自己持有外币卡，支持次月原号续费不丢历史记录。",
+            "平替 2（苹果原生官方账单）：美区 iOS 礼品卡渠道（覆盖 ChatGPT Plus / Pro 5x / Pro 20x / Gemini Ultra 5x & 20x），走 Apple App Store 内购通道，天然免疫网页 Stripe 拒付。",
+            "平替 3（写代码防封平替）：把原本拿去充 Claude Pro 的预算换成 Claude API 满血中转 $100 额度（¥120），按量计费零月租浪费。"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "之前用虚拟卡开过 ChatGPT Plus，到期后能无缝切到免卡直充吗？",
+          "a": "可以。等虚拟卡对应的当月周期到期、账号恢复 Free 无订阅状态后，即可直接按菲区或美区礼品卡方式续开，原账号里的全部对话和自定义 GPTs 都会完整保留。"
+        },
+        {
+          "q": "免绑卡直充需要把自己的信用卡信息或苹果密码交给平台吗？",
+          "a": "不需要提供任何银行卡信息。不同规格的交付方式在商品详情页与 vipai.pro 结算页均有清晰说明，按需选择自助卡密、礼品卡或合规直充即可。"
+        }
+      ]
+    },
+    {
+      "slug": "openai-phone-verify-failed",
+      "tag": "报错原话",
+      "title": "提示 We couldn't verify your phone number 怎么办？OpenAI / Codex 接码排障",
+      "meta_description": "注册 OpenAI、激活 Codex 或绑定 API 手机号时反复报错 We couldn't verify your phone number 或收不到短信？列出 4 个真实诱因与一次通过实操步骤。",
+      "summary": "反复弹出 We couldn't verify your phone number？别再瞎试免费接码站，按这 4 步一次过。",
+      "quick_answer": "提示「We couldn't verify your phone number」通常只有两个根因：要么填了被 OpenAI 拉黑的虚拟号（VoIP / 公开免费接码号），要么当前代理出口 IP 风险分过高触发拦截。换干净海外节点 + 使用专用一次性美国接码（¥9.90），并在无痕窗口操作即可一次通过。",
+      "related_group": "codex",
+      "sections": [
+        {
+          "h2": "触发报错的 4 个高频原因",
+          "list": [
+            "使用了 VoIP 虚拟号（如 Google Voice、TextNow 或公开免费接码网站号码），OpenAI 后端直接拒绝下发验证码。",
+            "网络出口 IP 纯净度太差，导致号码还没校验就被风控拦截并统一抛出 verify failed 提示。",
+            "同一账号 10 分钟内连续多次点击 Send code，触发服务端频率冷却锁定。",
+            "粘贴美国号码时重复带上了 +1 区号或包含空格、连字符导致格式校验失败。"
+          ]
+        },
+        {
+          "h2": "一次通过的 4 步标准排障流程",
+          "list": [
+            "第 1 步：切换到低共享、干净的美国或海外节点，关闭可能泄露真实地区的浏览器扩展，打开全新无痕窗口。",
+            "第 2 步：若刚刚连续报错多次，先静置等待 15–30 分钟让账号冷却，再重新进入验证页。",
+            "第 3 步：通过 vipai.pro 获取「Codex 接码验证（¥9.90）」自助激活卡密，领取专享美国实体段号码。",
+            "第 4 步：选择区号 +1，粘贴纯数字号码发送验证码，10–40 秒内填入短信码并开启 2FA 验证器备份。"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "如果提示 This phone number is already linked to the maximum number of accounts 怎么办？",
+          "a": "说明该号码已被绑定到过多 OpenAI 账号达到上限，不要继续重试同一个号码，直接在自助接码页面切换新号码即可。"
+        },
+        {
+          "q": "验证成功后，后续跑 Codex 命令行还需要反复接短信吗？",
+          "a": "不需要。首次短信验证仅用于解除 API / Codex 账号风控门槛，通过后日常使用与登录不依赖该短信号码。"
+        }
+      ]
+    },
+    {
+      "slug": "claude-account-disabled-fix",
+      "tag": "封号排查",
+      "title": "提示 Your account has been disabled 怎么办？Claude 封号申诉与不封号平替",
+      "meta_description": "登录 Claude 时突然看到 Your account has been disabled？详解 Anthropic 封号后的申诉流程、退款可能性，以及零封号风险的 Claude API 满血中转平替方案。",
+      "summary": "刚登录就弹出 Your account has been disabled？看清要不要花时间申诉，以及如何彻底不再被封。",
+      "quick_answer": "看到「Your account has been disabled」代表该账号已被 Anthropic 风控系统封禁。你可以先通过官方邮箱收到的封禁通知链接提交申诉，但国内网络环境触发风控的解封率偏低；如果主力用于写代码或客户端对话，直接切换「Claude API 满血中转 $100 额度（¥120）」可彻底绕开账号封禁。",
+      "related_group": "claude",
+      "sections": [
+        {
+          "h2": "收到封号提示后，先做这 3 件事",
+          "list": [
+            "检查注册邮箱：Anthropic 通常会发送一封账号禁用邮件，里面附带官方申诉入口（或可通过 support.anthropic.com 提交工单）。",
+            "按真实个人用途礼貌申诉：简要说明自己是正常开发者/个人学习用途，未使用自动化刷量或违规内容；切忌短时间重复轰炸工单。",
+            "核对扣款账单：若刚订阅 Pro 不久即被封禁，留意原支付方式（如 Apple App Store 内购或发卡行）是否自动触发退款，苹果内购通道在异常封号时相对更容易申请退费。"
+          ]
+        },
+        {
+          "h2": "为什么换新号重买大概率还是会再封？",
+          "list": [
+            "同一条多人共享机场 IP、同一设备浏览器指纹、或同一风控虚拟卡段，往往在注册新号后数小时内再次连坐。",
+            "对于 Claude Code、Cursor、Windsurf、Cline、Cherry Studio 用户来说，直接填满血 API 中转的 Base URL + Key（$100 额度约 ¥120），无需维护 Anthropic 官方网页号，省钱且零封号焦虑。"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Claude 账号被禁用后，之前的对话记录还能导出来吗？",
+          "a": "一旦显示 Your account has been disabled，官方网页后台会被立即锁死无法登录导出。因此日常重要代码和长提示词务必保存在本地项目或笔记软件中。"
+        },
+        {
+          "q": "满血 API 中转能直接用在 Claude Code 终端里吗？",
+          "a": "可以。配置对应的 ANTHROPIC_BASE_URL 与 ANTHROPIC_API_KEY 环境变量即可在 Claude Code 终端稳定调用，支持按量扣费不撞网页账号风控。"
+        }
+      ]
     }
   ]
 }
