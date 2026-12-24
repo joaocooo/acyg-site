@@ -47,6 +47,8 @@ AFTER_SALES_URL = f"{VIPAI_ORIGIN}/after-sales"
 NOTICE_URL = f"{VIPAI_ORIGIN}/notice"
 TERMS_URL = f"{VIPAI_ORIGIN}/terms"
 PRIVACY_URL = f"{VIPAI_ORIGIN}/privacy"
+CF_BEACON_TOKEN = "77922894334b483baf2cc1bbc5699c92"
+CLARITY_PROJECT_ID = "zyahrv1ih5"
 
 # 屏蔽非对客/无需 SEO 收录的内部分类 slug
 EXCLUDED_CATEGORY_SLUGS = {"bcj", "opc", "补差价链接"}
@@ -513,6 +515,20 @@ def render_shell(
 
     ld_html = "\n  ".join(json_ld_script(item) for item in json_lds)
     resolved_og = og_image or (base_url.rstrip("/") + "/assets/og-card.png")
+    clarity_html = (
+        f'<script type="text/javascript">(function(c,l,a,r,i,t,y){{c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};'
+        f't=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;'
+        f'y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);}})'
+        f'(window,document,"clarity","script","{CLARITY_PROJECT_ID}");</script>'
+        if CLARITY_PROJECT_ID and base_url.startswith("https://")
+        else ""
+    )
+    cf_beacon_html = (
+        f'<script defer src="https://static.cloudflareinsights.com/beacon.min.js" '
+        f"data-cf-beacon='{{\"token\": \"{CF_BEACON_TOKEN}\"}}'></script>"
+        if CF_BEACON_TOKEN and base_url.startswith("https://")
+        else ""
+    )
 
     return f"""<!doctype html>
 <html lang="{html_lang}">
@@ -541,6 +557,7 @@ def render_shell(
   <meta name="twitter:image" content="{html.escape(resolved_og, quote=True)}">
   <link rel="stylesheet" href="/assets/styles.css?v={asset_version()}">
   {ld_html}
+  {clarity_html}
 </head>
 <body{' class="' + body_class + '"' if body_class else ''}>
   <header class="site-header">
@@ -641,6 +658,7 @@ def render_shell(
   </div>
   {extra_script}
   <script src="/assets/app.js?v={asset_version()}" defer></script>
+  {cf_beacon_html}
 </body>
 </html>
 """

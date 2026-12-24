@@ -92,6 +92,10 @@ def main() -> int:
             errors.append(f"{rel}: missing hreflang alternates")
         if 'property="og:image"' not in text or '/assets/favicon.svg' not in text:
             errors.append(f"{rel}: missing og:image or favicon")
+        if 'static.cloudflareinsights.com/beacon.min.js' not in text:
+            errors.append(f"{rel}: missing Cloudflare Web Analytics beacon")
+        if 'www.clarity.ms/tag/' not in text:
+            errors.append(f"{rel}: missing Microsoft Clarity tag")
         if (rel.startswith("p/") or rel.startswith("zh-tw/p/")) and 'property="og:type" content="product"' not in text:
             errors.append(f"{rel}: product page missing og:type=product")
         if (rel.startswith("guide/") or rel.startswith("zh-tw/guide/")) and 'property="og:type" content="article"' not in text:
