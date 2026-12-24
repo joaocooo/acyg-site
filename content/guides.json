@@ -547,6 +547,156 @@
           "a": "接码验证（¥9.90）用于解决手机短信验证门槛；邀请好友送点数（¥4.90）用于获取专属邀请邮箱参加 250–1000 活动点数奖励，两者用途不同。"
         }
       ]
+    },
+    {
+      "slug": "chatgpt-vs-claude-vs-gemini",
+      "tag": "模型对比",
+      "title": "ChatGPT Plus vs Claude Pro vs Gemini Ultra 怎么选？2026 订阅与算力实测对比",
+      "meta_description": "从日常对话、代码开发、超长上下文、价格成本与国内使用门槛全面对比 ChatGPT Plus/Pro、Claude API 与 Gemini Ultra，帮你按真实场景一次选对。",
+      "summary": "三大旗舰 AI 订阅不知道买哪个最划算？按写代码、深度研究、多模态与预算拆解最优组合。",
+      "quick_answer": "通用办公与全能首选 ChatGPT Plus（¥136 起）；主力写代码与大项目重构选 ChatGPT Pro 20x（搭配 Codex）或 Claude API 满血中转 $100 额度（约 ¥120，按量不封号）；看重超长上下文、Google 生态联动与多模态视频能力选 Gemini Ultra 5x/20x 礼品卡。",
+      "related_group": "chatgpt",
+      "sections": [
+        {
+          "h2": "三大主力模型核心强项对比",
+          "list": [
+            "ChatGPT Plus / Pro：生态最全，深度研究、语音对话、数据分析与 Codex 编程 Agent 一站打通；Plus 月卡入门成本低，Pro 5x/20x 适合重度开发。",
+            "Claude（API 满血中转）：代码理解、架构重构与中文写作质感公认一线，但官方网页对国内 IP 与虚拟卡风控极严，开发场景更推荐按量调用满血 API 中转。",
+            "Gemini Ultra 5x / 20x：原生超长上下文窗口与多模态理解突出，深度整合 Google Workspace 与影音生成能力，通过美区 iOS 礼品卡质保订阅省去绑卡烦恼。"
+          ]
+        },
+        {
+          "h2": "按预算与职业的 3 套高性价比组合",
+          "list": [
+            "学生 / 职场日常（月预算 ¥150 内）：单买 ChatGPT Plus 菲区月卡（¥136），覆盖 90% 写作、翻译、检索与轻度代码需求。",
+            "全职开发者（追求效率与防封）：ChatGPT Plus/Pro 5x 做日常检索与 Codex 任务，叠加一份 Claude API $100 满血中转（¥120）接进 Claude Code / Cursor 按量跑关键代码。",
+            "视频创作 / 科研文献重度用户：优先 Gemini Ultra 5x 或 20x 处理超长文档与多模态素材，再按需搭配 ChatGPT Plus。"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "新手预算有限，只能先买一个 AI 会员推荐哪个？",
+          "a": "优先选 ChatGPT Plus（菲区月卡 ¥136 起），综合能力最均衡、门槛最低且支持原号次月续费；等明确出现高频写代码或长上下文瓶颈再升级 Pro 或补 Claude API。"
+        },
+        {
+          "q": "同时买多个包月会员太贵怎么办？",
+          "a": "采用「1 个主力包月 + 1 个按量 API」最省钱：例如 ChatGPT Plus 负责日常交互，Claude 改用按量计费的满血 API 中转额度，不用不扣月租。"
+        }
+      ]
+    },
+    {
+      "slug": "cursor-vs-claude-code-vs-codex",
+      "tag": "编程工具",
+      "title": "Cursor vs Claude Code vs Codex 怎么选？额度、防封与月度成本对比",
+      "meta_description": "横向对比 Cursor、Claude Code 与 OpenAI Codex 三大 AI 编程 Agent 的收费结构、重度开发限额、国内防封稳定性与高性价比配额方案。",
+      "summary": "写代码该充 Cursor、买 ChatGPT Pro 跑 Codex，还是接 Claude Code API？算清真实账单与风控差异。",
+      "quick_answer": "习惯 IDE 图形化补全与多文件编辑选 Cursor；喜欢终端全自动改项目、跑测试并控制成本，用 Claude Code 接满血 API 中转（$100 额度约 ¥120，按量扣费不封号）最稳；需要长时间多任务并发跑后台 Agent，则选 ChatGPT Pro 5x/20x 绑定 Codex。",
+      "related_group": "claude",
+      "sections": [
+        {
+          "h2": "三大 AI 编程工具核心差异",
+          "list": [
+            "Cursor（IDE 一体化）：编辑器体验顺手，Tab 补全与 Composer 交互门槛低，但重度调用顶级推理模型时快额消耗快，超额按量账单容易飙升。",
+            "Claude Code（命令行深度 Agent）：直接读整个仓库、改多文件并自动跑测试，推理质量极高；缺点是直连 Anthropic 官方订阅极易触发封号，接满血 API 中转是最省心的生产方案。",
+            "OpenAI Codex（绑 ChatGPT 订阅）：直接共享 ChatGPT Plus / Pro（5x / 20x / 50x）算力配额，开 Pro 20x（菲区 ¥1190）后可高强度连续跑代码重构，不必担心单次 Token 账单失控。"
+          ]
+        },
+        {
+          "h2": "开发团队与独立开发者的省钱搭配建议",
+          "list": [
+            "中轻度写代码：ChatGPT Plus + Codex 配合免费/轻度 IDE，月成本控制在 ¥150 左右。",
+            "全职主力开发：Claude Code / Cursor 填入 Claude API 满血中转 $100 额度（¥120），按实际消耗扣费，既保留顶级模型质量又彻底避开官方账号封禁。",
+            "高并发多项目 Agent：直接上 ChatGPT Pro 5x（约 ¥680）或 Pro 20x（¥1190），大额包月算力比纯按 Token 计费更稳。"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "在 Cursor 或 Claude Code 里填中转 API Key 安全吗？会影响功能吗？",
+          "a": "只要配置好对应的 Base URL 与 API Key，模型推理与工具调用均可正常运行；建议将项目敏感密钥保存在本地 .env 中并遵循最小权限原则。"
+        },
+        {
+          "q": "想体验 Codex 命令行但卡在绑定美国手机号怎么办？",
+          "a": "可通过本站导购的「Codex 接码验证（¥9.90）」自助完成一次性美国短信验证，几分钟即可打通环境。"
+        }
+      ]
+    },
+    {
+      "slug": "chatgpt-downgrade-check-fix",
+      "tag": "降智排查",
+      "title": "ChatGPT 降智怎么检测与恢复？节点纯净度、PoW 与模型切换排查指南",
+      "meta_description": "ChatGPT Plus/Pro 突然变笨、不联网、不画图或代码质量骤降？教你快速判断是否触发 IP 降智（Degrade），并提供 4 步实测有效的恢复方法。",
+      "summary": "买了 Plus 却觉得回复变敷衍、不调用工具？90% 是出口 IP 被标记高风险触发了静默降智。",
+      "quick_answer": "ChatGPT 降智几乎都不是账号本身的问题，而是当前代理节点 IP 被大量人共享、风险分过高，导致 OpenAI 后台静默切换为低算力模型。换一条干净的低滥用出口节点（优先美/日/新/台原生或低共享线路），清缓存刷新后通常立即恢复满血。",
+      "related_group": "chatgpt",
+      "sections": [
+        {
+          "h2": "3 个特征快速判断你是否被降智了",
+          "list": [
+            "原本默认会触发联网检索、代码解释器或深度思考的问题，突然秒回简短套话且拒绝调用工具。",
+            "打开浏览器开发者工具查看会话接口返回的 PoW 难度极高，或反复弹出 Cloudflare 人机验证、提示 Unusual activity。",
+            "明显感觉逻辑推理断崖式下降，连续多轮忘记上下文约束，但切到手机官方 App 或更换干净节点后立刻变聪明。"
+          ]
+        },
+        {
+          "h2": "4 步实测有效的恢复满血方法",
+          "list": [
+            "第 1 步：切换低共享、干净地区的代理节点（避开万人共享的免费/低价机场机房 IP），尽量固定单一地区不要每小时跳国家。",
+            "第 2 步：在浏览器新建无痕窗口重新登录 ChatGPT，排查是否是旧 Cookie 或浏览器扩展干扰。",
+            "第 3 步：开启新对话测试工具调用（如要求实时搜索当天新闻或执行一段 Python 计算），确认工具栏正常触发。",
+            "第 4 步：如果你本身在使用高频推理或 Codex，确认是否触发了 Plus 的周期限额——若已撞限，可考虑升级 ChatGPT Pro 5x 或 20x 获得更高配额。"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "通过菲区直充或美区 iOS 礼品卡开的 Plus/Pro，会比美卡自购更容易降智吗？",
+          "a": "不会。订阅激活后账号权限完全等同于官方直购，是否触发降智只取决于你日常访问时的网络出口 IP 纯净度与高频并发行为，与代充区服无关。"
+        },
+        {
+          "q": "降智会导致账号直接被封吗？",
+          "a": "单次 IP 降智通常是临时风控限流，及时换干净节点即可恢复；但如果长期混用高风险黑名单节点或自动化批量刷接口，确实会增加封号概率。"
+        }
+      ]
+    },
+    {
+      "slug": "claude-ban-check-prevent",
+      "tag": "防封指南",
+      "title": "Claude 为什么频繁封号？高危雷区排查与零封号替代方案",
+      "meta_description": "深度拆解 Anthropic Claude 账号刚注册或刚充 Pro 就被封禁的 5 大核心原因，附申诉注意点与适合开发者的满血 API 中转零封号方案。",
+      "summary": "刚付完 Claude Pro 就收到 Account Disabled 邮件？避开这 5 个高危雷区并选对稳定用法。",
+      "quick_answer": "Anthropic 风控在所有大模型厂商中最严苛，共享机房 IP、中国大陆关联环境、虚拟卡 BIN 异常、频繁切地区或敏感词触发都会直接秒封且几乎不退款。如果你主要是写代码或日常调模型，直接用「Claude API 满血中转 $100 额度（¥120）」彻底绕开官方账号风控最划算。",
+      "related_group": "claude",
+      "sections": [
+        {
+          "h2": "Claude 封号的 5 大高危雷区",
+          "list": [
+            "出口 IP 被污染：多人共用同一机场节点登录 Claude，只要同 IP 有人被封，其余账号容易被连坐。",
+            "节点地区漂移：上午美国、下午新加坡、晚上日本，高频跨区登录会直接触发风控拦截。",
+            "支付方式异常：使用风控黑名单虚拟卡或账单地址与 IP 明显冲突的卡段开通 Pro。",
+            "账号环境残留：浏览器语言、时区与节点不匹配，或同一设备短期注册/切换多个账号。",
+            "自动化高频并发：直接把个人网页 Session Cookie 逆向转成 API 给多人或脚本高频调用。"
+          ]
+        },
+        {
+          "h2": "不想反复折腾账号？更省心的替代路线",
+          "list": [
+            "开发与重度写作首选满血 API 中转：在 vipai.pro 获取 Claude API $100 额度（参考价 ¥120），接入 Claude Code、Cursor、Cherry Studio、NextChat 等客户端，免海外号、免绑卡、不吃网页封号风控。",
+            "必须用官方网页版时：固定一条独享住宅 IP，全程单一设备与浏览器配置文件使用，绝不把账号借人共用。"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Claude 账号已经被封（Account Disabled），申诉还能解封吗？",
+          "a": "可以通过官方表单礼貌申诉说明正常个人用途，但国内环境触发风控的解封成功率总体偏低，建议不要在单个官方号上堆叠过多未导出资料，重要代码与提示词随时本地备份。"
+        },
+        {
+          "q": "Claude API 满血中转支持哪些常用客户端？",
+          "a": "支持 Claude Code、Cursor、Windsurf、Cline、Roo Code 以及 Cherry Studio / LobeChat 等主流客户端，下单后按商品页提供的 Base URL 与 Key 填入即可使用。"
+        }
+      ]
     }
   ]
 }

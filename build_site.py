@@ -94,6 +94,22 @@ FEATURED_BADGES = {
 ALLOWED_HTML_TAGS = {"h2", "h3", "h4", "p", "ul", "ol", "li", "strong", "b", "em", "br", "hr"}
 
 
+def with_utm(url: str, campaign: str = "catalog") -> str:
+    """Append acyg referral UTM parameters to vipai.pro outbound URLs."""
+    if not url.startswith(VIPAI_ORIGIN):
+        return url
+    parsed = urllib.parse.urlsplit(url)
+    params = urllib.parse.parse_qsl(parsed.query, keep_blank_values=True)
+    keys = {k for k, _ in params}
+    if "utm_source" not in keys:
+        params.append(("utm_source", "acyg"))
+    if "utm_medium" not in keys:
+        params.append(("utm_medium", "referral"))
+    if "utm_campaign" not in keys and campaign:
+        params.append(("utm_campaign", campaign))
+    return urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, parsed.path, urllib.parse.urlencode(params), parsed.fragment))
+
+
 def fetch_json(url: str, timeout: int = 12) -> dict[str, Any]:
     req = urllib.request.Request(
         url,
@@ -301,6 +317,7 @@ def normalize_products(snapshot: dict[str, Any], offline: bool = False) -> list[
                 "fulfill": fulfill,
                 "img_url": img_url,
                 "vipai_url": vipai_url,
+                "vipai_buy_url": with_utm(vipai_url, f"sku_{cslug}"),
                 "chips": chips[:3],
             }
         )
@@ -416,7 +433,7 @@ def render_product_card(p: dict[str, Any], lang: str) -> str:
           </div>
           <div class="card-actions">
             <a class="btn btn-soft btn-sm" href="{detail_href}">{detail_label}</a>
-            <a class="{btn_cls}" href="{html.escape(p['vipai_url'], quote=True)}" target="_blank" rel="noopener">{buy_label}</a>
+            <a class="{btn_cls}" href="{html.escape(p['vipai_buy_url'], quote=True)}" target="_blank" rel="noopener">{buy_label}</a>
           </div>
         </div>
       </div>
@@ -459,6 +476,7 @@ def render_shell(
     other_href_override: str = "",
     body_class: str = "",
     extra_bottom_html: str = "",
+    og_type: str = "website",
     og_image: str = "",
     og_image_w: int = 1200,
     og_image_h: int = 630,
@@ -506,11 +524,12 @@ def render_shell(
   <meta name="description" content="{esc(meta_desc, lang)}">
   <meta name="robots" content="{robots_meta}">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="{esc('AI 极速补给站 · 避坑指南与目录更新', lang)}" href="/feed.xml">
   <link rel="canonical" href="{html.escape(canon_url, quote=True)}">
   <link rel="alternate" hreflang="zh-Hans" href="{html.escape(sc_url, quote=True)}">
   <link rel="alternate" hreflang="zh-Hant" href="{html.escape(tc_url, quote=True)}">
   <link rel="alternate" hreflang="x-default" href="{html.escape(sc_url, quote=True)}">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="{html.escape(og_type, quote=True)}">
   <meta property="og:site_name" content="{esc('AI 极速补给站 · acyg.cc 导购目录', lang)}">
   <meta property="og:title" content="{esc(title, lang)}">
   <meta property="og:description" content="{esc(meta_desc, lang)}">
@@ -537,7 +556,7 @@ def render_shell(
       <div class="header-actions">
         <a class="lang-switch" href="{other_href}" hreflang="{'zh-Hans' if other_lang == 'zh-CN' else 'zh-Hant'}">{other_label}</a>
         <a class="btn btn-tg btn-sm" href="{TG_CHANNEL_URL}" target="_blank" rel="noopener">{esc('Telegram 频道', lang)}</a>
-        <a class="btn btn-primary btn-sm" href="{VIPAI_ORIGIN}/products" target="_blank" rel="noopener">{esc('直达下单站', lang)}</a>
+        <a class="btn btn-primary btn-sm" href="{html.escape(with_utm(f'{VIPAI_ORIGIN}/products', 'header_nav'), quote=True)}" target="_blank" rel="noopener">{esc('直达下单站', lang)}</a>
       </div>
     </div>
   </header>
@@ -575,9 +594,9 @@ def render_shell(
         <div class="footer-col">
           <h4>{esc('下单、售后与频道', lang)}</h4>
           <ul>
-            <li><a href="{VIPAI_ORIGIN}/products" target="_blank" rel="noopener">{esc('vipai.pro 全部在售商品', lang)}</a></li>
-            <li><a href="{GUEST_ORDERS_URL}" target="_blank" rel="noopener">{esc('游客订单查询入口', lang)}</a></li>
-            <li><a href="{AFTER_SALES_URL}" target="_blank" rel="noopener">{esc('售后说明与保障', lang)}</a></li>
+            <li><a href="{html.escape(with_utm(f'{VIPAI_ORIGIN}/products', 'footer_nav'), quote=True)}" target="_blank" rel="noopener">{esc('vipai.pro 全部在售商品', lang)}</a></li>
+            <li><a href="{html.escape(with_utm(GUEST_ORDERS_URL, 'footer_nav'), quote=True)}" target="_blank" rel="noopener">{esc('游客订单查询入口', lang)}</a></li>
+            <li><a href="{html.escape(with_utm(AFTER_SALES_URL, 'footer_nav'), quote=True)}" target="_blank" rel="noopener">{esc('售后说明与保障', lang)}</a></li>
             <li><a href="{TG_CHANNEL_URL}" target="_blank" rel="noopener">{esc('Telegram 每日上新频道 @vipaipro', lang)}</a></li>
             <li><a href="{TG_SUPPORT_URL}" target="_blank" rel="noopener">{esc('Telegram 在线客服', lang)}</a></li>
           </ul>
@@ -586,6 +605,8 @@ def render_shell(
       <div class="footer-bottom">
         <span>{esc(f'商品目录同步日期：{updated_date} · 实时售价与库存以 vipai.pro 结算页为准', lang)}</span>
         <span>
+          <a href="/feed.xml">RSS</a> ·
+          <a href="/llms.txt">llms.txt</a> ·
           <a href="{TERMS_URL}" target="_blank" rel="noopener">{esc('服务条款', lang)}</a> ·
           <a href="{PRIVACY_URL}" target="_blank" rel="noopener">{esc('隐私政策', lang)}</a> ·
           <a href="{NOTICE_URL}" target="_blank" rel="noopener">{esc('购前公告', lang)}</a>
@@ -635,7 +656,7 @@ def build_reco_data(products: list[dict[str, Any]], lang: str) -> dict[str, Any]
             "title": t(p["title"], lang),
             "reason": t(reason, lang),
             "priceText": t(f"同步参考价：¥{p['price_display']}（{st_text}，结算以 vipai.pro 为准）", lang),
-            "buyUrl": p["vipai_url"],
+            "buyUrl": p["vipai_buy_url"],
             "detailUrl": url_for(f"/p/{p['clean_slug']}/", lang),
         }
 
@@ -665,7 +686,7 @@ def render_channel_banner(lang: str) -> str:
             <p>{esc('选中规格可直接前往 vipai.pro 自动发货下单；暂时观望或等热销档位补货，欢迎加入官方 Telegram 频道 @vipaipro，每天同步在售商品、补货通知与避坑提醒。', lang)}</p>
           </div>
           <div class="channel-actions">
-            <a class="btn btn-white btn-lg" href="{VIPAI_ORIGIN}/products" target="_blank" rel="noopener">{esc('立即去 vipai.pro 下单', lang)}</a>
+            <a class="btn btn-white btn-lg" href="{html.escape(with_utm(f'{VIPAI_ORIGIN}/products', 'channel_banner'), quote=True)}" target="_blank" rel="noopener">{esc('立即去 vipai.pro 下单', lang)}</a>
             <a class="btn btn-ghost-white btn-lg" href="{TG_CHANNEL_URL}" target="_blank" rel="noopener">{esc('加入 @vipaipro 频道', lang)}</a>
             <a class="btn btn-ghost-white btn-lg" href="{GUEST_ORDERS_URL}" target="_blank" rel="noopener">{esc('游客查单入口', lang)}</a>
           </div>
@@ -962,7 +983,7 @@ def render_home_page(
               <td><strong>¥{p['price_display']}</strong></td>
               <td><span class="pill {pill_cls}">{esc(pill_text, lang)}</span></td>
               <td>{esc(p['summary'][:46], lang)}</td>
-              <td><a class="btn btn-soft btn-sm" href="{html.escape(p['vipai_url'], quote=True)}" target="_blank" rel="noopener">{esc('去下单', lang)}</a></td>
+              <td><a class="btn btn-soft btn-sm" href="{html.escape(p['vipai_buy_url'], quote=True)}" target="_blank" rel="noopener">{esc('去下单', lang)}</a></td>
             </tr>"""
         )
 
@@ -1018,7 +1039,7 @@ def render_home_page(
         svg = load_icon_svg(icon_name)
         thumb_cls = f"showcase-thumb {extra_cls}".strip()
         showcase_rows.append(
-            f"""<a class="showcase-row" href="{html.escape(sp['vipai_url'], quote=True)}" target="_blank" rel="noopener">
+            f"""<a class="showcase-row" href="{html.escape(sp['vipai_buy_url'], quote=True)}" target="_blank" rel="noopener">
               <span class="{thumb_cls}" style="color:{icon_color}">{svg}</span>
               <span class="showcase-info">
                 <b class="notranslate" translate="no">{esc(sp['title'], lang)}</b>
@@ -1116,7 +1137,7 @@ def render_home_page(
             <h2>{esc('实时在售直充商品目录', lang)}</h2>
             <p>{esc('按分类滑动切换或输入关键词筛选，点击「去下单」直接进入 vipai.pro 对应商品页结账。', lang)}</p>
           </div>
-          <a class="btn btn-outline btn-sm" href="{VIPAI_ORIGIN}/products" target="_blank" rel="noopener">{esc('查看 vipai.pro 全店 →', lang)}</a>
+          <a class="btn btn-outline btn-sm" href="{html.escape(with_utm(f'{VIPAI_ORIGIN}/products', 'home_catalog'), quote=True)}" target="_blank" rel="noopener">{esc('查看 vipai.pro 全店 →', lang)}</a>
         </div>
 
         <div class="catalog-toolbar">
@@ -1225,7 +1246,7 @@ def render_home_page(
               <p id="reco-reason"></p>
               <div class="quiz-price-line" id="reco-price"></div>
               <div class="quiz-result-actions">
-                <a id="reco-buy" class="btn btn-primary" href="{VIPAI_ORIGIN}/products" target="_blank" rel="noopener">{esc('一键去 vipai.pro 下单', lang)}</a>
+                <a id="reco-buy" class="btn btn-primary" href="{html.escape(with_utm(f'{VIPAI_ORIGIN}/products', 'reco_default'), quote=True)}" target="_blank" rel="noopener">{esc('一键去 vipai.pro 下单', lang)}</a>
                 <a id="reco-detail" class="btn btn-outline" href="{url_for('/chatgpt/', lang)}">{esc('先看规格详情', lang)}</a>
               </div>
             </div>
@@ -1535,7 +1556,7 @@ def render_product_page(
             </div>
           </div>
           <div class="hero-cta">
-            <a class="btn btn-primary btn-lg" href="{html.escape(p['vipai_url'], quote=True)}" target="_blank" rel="noopener">{esc(cta_text, lang)}</a>
+            <a class="btn btn-primary btn-lg" href="{html.escape(p['vipai_buy_url'], quote=True)}" target="_blank" rel="noopener">{esc(cta_text, lang)}</a>
             <a class="btn btn-tg btn-lg" href="{TG_CHANNEL_URL}" target="_blank" rel="noopener">{esc('进频道看补货/优惠', lang)}</a>
           </div>
           <div class="trust-strip">
@@ -1568,6 +1589,10 @@ def render_product_page(
     """
 
     canon_page = base_url.rstrip("/") + url_for(rel_path, lang)
+    try:
+        valid_until = (dt.date.fromisoformat(updated_date) + dt.timedelta(days=30)).isoformat()
+    except ValueError:
+        valid_until = (dt.date.today() + dt.timedelta(days=30)).isoformat()
     product_ld: dict[str, Any] = {
         "@context": "https://schema.org",
         "@type": "Product",
@@ -1581,6 +1606,7 @@ def render_product_page(
             "url": p["vipai_url"],
             "priceCurrency": "CNY",
             "price": f"{p['price_val']:.2f}",
+            "priceValidUntil": valid_until,
             "availability": schema_avail,
             "seller": {"@type": "Organization", "name": t("AI 极速补给站（vipai.pro）", lang)},
         },
@@ -1606,7 +1632,7 @@ def render_product_page(
         <strong>¥{p['price_display']}</strong>
         <small>{esc(pill_text, lang)} · {esc('以 vipai.pro 为准', lang)}</small>
       </div>
-      <a class="btn btn-primary" href="{html.escape(p['vipai_url'], quote=True)}" target="_blank" rel="noopener">{esc('查看补货' if p['stock_code'] == 'out_of_stock' else '立即去下单 →', lang)}</a>
+      <a class="btn btn-primary" href="{html.escape(p['vipai_buy_url'], quote=True)}" target="_blank" rel="noopener">{esc('查看补货' if p['stock_code'] == 'out_of_stock' else '立即去下单 →', lang)}</a>
     </div>"""
 
     return render_shell(
@@ -1621,6 +1647,7 @@ def render_product_page(
         updated_date=updated_date,
         body_class="has-mobile-buy",
         extra_bottom_html=mobile_bar,
+        og_type="product",
         og_image=full_img,
         og_image_w=1000 if full_img else 1200,
         og_image_h=1000 if full_img else 630,
@@ -1730,6 +1757,8 @@ def render_guide_page(
         "@type": "Article",
         "headline": t(guide["title"], lang),
         "description": t(guide["meta_description"], lang),
+        "image": base_url.rstrip("/") + "/assets/og-card.png",
+        "datePublished": updated_date,
         "dateModified": updated_date,
         "mainEntityOfPage": canon_page,
         "publisher": {"@type": "Organization", "name": t("AI 极速补给站 · acyg.cc", lang)},
@@ -1765,6 +1794,7 @@ def render_guide_page(
         body_html=body,
         json_lds=[article_ld, faq_ld, crumb_ld],
         updated_date=updated_date,
+        og_type="article",
     )
 
 
@@ -1807,17 +1837,27 @@ def write_page(dist_root: Path, url_path: str, content: str) -> None:
     target.write_text(content, encoding="utf-8")
 
 
-def build_sitemap(base_url: str, rel_paths: list[str], updated_date: str) -> str:
+def build_sitemap(
+    base_url: str,
+    rel_paths: list[str],
+    updated_date: str,
+    page_images: dict[str, tuple[str, str]] | None = None,
+) -> str:
+    b = base_url.rstrip("/")
+    page_images = page_images or {}
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+        'xmlns:xhtml="http://www.w3.org/1999/xhtml" '
+        'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
     ]
     for rp in rel_paths:
-        sc = base_url.rstrip("/") + url_for(rp, "zh-CN")
-        tc = base_url.rstrip("/") + url_for(rp, "zh-TW")
+        sc = b + url_for(rp, "zh-CN")
+        tc = b + url_for(rp, "zh-TW")
         prio = "1.0" if rp == "/" else ("0.9" if rp.startswith("/p/") or rp.count("/") == 2 else "0.8")
         freq = "daily" if rp == "/" or rp.startswith("/p/") else "weekly"
-        for loc in (sc, tc):
+        img_info = page_images.get(rp)
+        for lang_code, loc in (("zh-CN", sc), ("zh-TW", tc)):
             lines.append("  <url>")
             lines.append(f"    <loc>{html.escape(loc)}</loc>")
             lines.append(f'    <xhtml:link rel="alternate" hreflang="zh-Hans" href="{html.escape(sc)}"/>')
@@ -1826,9 +1866,150 @@ def build_sitemap(base_url: str, rel_paths: list[str], updated_date: str) -> str
             lines.append(f"    <lastmod>{updated_date}</lastmod>")
             lines.append(f"    <changefreq>{freq}</changefreq>")
             lines.append(f"    <priority>{prio}</priority>")
+            if img_info:
+                img_loc, img_title = img_info
+                lines.append("    <image:image>")
+                lines.append(f"      <image:loc>{html.escape(img_loc)}</image:loc>")
+                lines.append(f"      <image:title>{html.escape(t(img_title, lang_code))}</image:title>")
+                lines.append("    </image:image>")
             lines.append("  </url>")
     lines.append("</urlset>")
     return "\n".join(lines) + "\n"
+
+
+def build_feed_xml(
+    base_url: str,
+    products: list[dict[str, Any]],
+    guides_cfg: dict[str, Any],
+    updated_date: str,
+) -> str:
+    b = base_url.rstrip("/")
+    updated_iso = f"{updated_date}T00:00:00Z"
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<feed xmlns="http://www.w3.org/2005/Atom">',
+        f"  <title>{html.escape('AI 极速补给站（www.acyg.cc）· 避坑指南与直充目录更新')}</title>",
+        f'  <link href="{html.escape(b + "/feed.xml")}" rel="self" type="application/atom+xml"/>',
+        f'  <link href="{html.escape(b + "/")}" rel="alternate" type="text/html"/>',
+        f"  <id>{html.escape(b + '/feed.xml')}</id>",
+        f"  <updated>{updated_iso}</updated>",
+        "  <author><name>AI 极速补给站</name></author>",
+    ]
+    for g in guides_cfg["guides"]:
+        link = f"{b}/guide/{g['slug']}/"
+        lines.extend(
+            [
+                "  <entry>",
+                f"    <title>{html.escape(g['title'])}</title>",
+                f'    <link href="{html.escape(link)}" rel="alternate" type="text/html"/>',
+                f"    <id>{html.escape(link)}</id>",
+                f"    <updated>{updated_iso}</updated>",
+                f'    <category term="{html.escape(g["tag"])}"/>',
+                f"    <summary>{html.escape(g['quick_answer'])}</summary>",
+                "  </entry>",
+            ]
+        )
+    for p in products:
+        if p["stock_code"] == "out_of_stock":
+            continue
+        link = f"{b}/p/{p['clean_slug']}/"
+        _, stock_lbl, _ = stock_badge(p["stock_code"], "zh-CN")
+        title = f"{p['title']}（¥{p['price_display']} · {stock_lbl}）"
+        lines.extend(
+            [
+                "  <entry>",
+                f"    <title>{html.escape(title)}</title>",
+                f'    <link href="{html.escape(link)}" rel="alternate" type="text/html"/>',
+                f"    <id>{html.escape(link)}</id>",
+                f"    <updated>{updated_iso}</updated>",
+                f'    <category term="{html.escape(group_label(p["group"], "zh-CN"))}"/>',
+                f"    <summary>{html.escape(p['summary'])}</summary>",
+                "  </entry>",
+            ]
+        )
+    lines.append("</feed>")
+    return "\n".join(lines) + "\n"
+
+
+def build_readme_md(
+    base_url: str,
+    products: list[dict[str, Any]],
+    guides_cfg: dict[str, Any],
+    updated_date: str,
+) -> str:
+    b = base_url.rstrip("/")
+    in_stock_cnt = sum(1 for p in products if p["stock_code"] != "out_of_stock")
+    lines = [
+        "# AI 极速补给站｜ChatGPT Plus / Pro · Gemini Ultra · Claude API · Codex 导购目录",
+        "",
+        f"> 🌐 **在线目录与 3 秒选型器**：[{b}/]({b}/) ｜ **繁體中文版**：[{b}/zh-tw/]({b}/zh-tw/) ｜ **Telegram 补货频道**：[@vipaipro]({TG_CHANNEL_URL})",
+        f"> 📅 最近目录同步：`{updated_date}`（当前 **{in_stock_cnt}/{len(products)}** 款现货可拍，实时售价与库存以 [vipai.pro]({with_utm(f'{VIPAI_ORIGIN}/products', 'github_readme')}) 结算页为准）",
+        "",
+        "免海外信用卡，集中对比 **ChatGPT Plus / Pro（5x·20x·50x）**、**Gemini Ultra（5x·20x）**、**Claude API 满血中转** 与 **Codex 美国接码** 的区服规则、续费条件与防封避坑方案。",
+        "",
+        "## 一、实时在售目录与参考价对比",
+        "",
+        "| 商品规格 | 官方档位 | 参考价 | 库存状态 | 适用要点 | 详情与下单 |",
+        "| :--- | :--- | :--- | :--- | :--- | :--- |",
+    ]
+    for p in products:
+        _, stock_lbl, _ = stock_badge(p["stock_code"], "zh-CN")
+        detail_url = f"{b}/p/{p['clean_slug']}/"
+        buy_url = with_utm(p["vipai_url"], f"gh_{p['clean_slug']}")
+        chips_str = " / ".join(p["chips"])
+        lines.append(
+            f"| **{p['title']}** | {p['official_hint']} | **¥{p['price_display']}** | {stock_lbl} | {chips_str} | [详情]({detail_url}) · [下单]({buy_url}) |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "## 二、核心品类专区与实用工具",
+            "",
+            f"- [**ChatGPT Plus / Pro 专区**]({b}/chatgpt/)：菲区月卡、美区 iOS 礼品卡、智利订阅与 Pro 5x/20x/50x 对比",
+            f"- [**Gemini Ultra 5x / 20x 专区**]({b}/gemini/)：美区礼品卡质保订阅与地区限制排查",
+            f"- [**Claude API 满血中转专区**]({b}/claude/)：免官方封号，$100 额度适配 Claude Code / Cursor / Windsurf",
+            f"- [**Codex 接码与点数专区**]({b}/codex/)：美国手机号自助短信验证与邀请活动点数",
+            f"- [**12 个主流 AI Agent 官网导航**]({b}/agents/)：ChatGPT、Claude、Gemini、Cursor、Windsurf、Copilot、Cline 等正版官方入口",
+            "",
+            f"## 三、高频避坑与排障指南（共 {len(guides_cfg['guides'])} 篇）",
+            "",
+        ]
+    )
+    for g in guides_cfg["guides"]:
+        lines.append(f"- **[{g['tag']}]** [{g['title']}]({b}/guide/{g['slug']}/) — {g['summary']}")
+
+    lines.extend(
+        [
+            "",
+            "## 四、快捷入口与 AI 搜索索引",
+            "",
+            f"- 游客订单查询：[{GUEST_ORDERS_URL}]({with_utm(GUEST_ORDERS_URL, 'github_readme')})",
+            f"- 售后说明与质保边界：[{AFTER_SALES_URL}]({with_utm(AFTER_SALES_URL, 'github_readme')})",
+            f"- RSS / Atom 订阅：[{b}/feed.xml]({b}/feed.xml)",
+            f"- AI 搜索引擎索引：[`llms.txt`]({b}/llms.txt) ｜ [`llms-full.txt`]({b}/llms-full.txt)",
+            "",
+            "<details>",
+            "<summary>开发者与构建部署说明（点击展开）</summary>",
+            "",
+            "零后端、零数据库、零第三方依赖（仅 Python 3 标准库），通过 GitHub Actions 每日定时自动同步公开商品目录并部署到 GitHub Pages：",
+            "",
+            "```bash",
+            "# 1. 拉取公开目录并构建全站（可选 --update-readme 同步更新本页表格）",
+            "python3 build_site.py --update-readme",
+            "",
+            "# 2. 离线构建（使用 data/snapshot.json）",
+            "python3 build_site.py --offline",
+            "",
+            "# 3. 校验全部 HTML、JSON-LD、图片 sitemap、feed.xml 与繁体转换",
+            "python3 test_build.py",
+            "```",
+            "",
+            "</details>",
+            "",
+        ]
+    )
+    return "\n".join(lines)
 
 
 def build_robots(base_url: str) -> str:
@@ -1884,7 +2065,8 @@ def build_llms_txt(
     lines.append("")
     lines.append("## 完整文本版")
     lines.append(f"- [llms-full.txt]({b}/llms-full.txt): 包含全部商品要点、常见问答与攻略结论的完整结构化文本")
-    lines.append(f"- [sitemap.xml]({b}/sitemap.xml): 全站简繁双语站点地图")
+    lines.append(f"- [feed.xml]({b}/feed.xml): Atom 订阅源（实时目录与避坑指南更新）")
+    lines.append(f"- [sitemap.xml]({b}/sitemap.xml): 全站简繁双语与商品图片站点地图")
     return "\n".join(lines) + "\n"
 
 
@@ -1966,6 +2148,7 @@ def build_site(
     offline: bool,
     indexnow_key: str,
     do_ping_indexnow: bool,
+    update_readme: bool = False,
 ) -> dict[str, Any]:
     snapshot = load_catalog(offline=offline)
     products = normalize_products(snapshot, offline=offline)
@@ -2022,9 +2205,19 @@ def build_site(
                     render_guide_page(g, products, guides_cfg["guides"], lang, base_url, updated_date),
                 )
 
+        b_origin = base_url.rstrip("/")
+        page_images: dict[str, tuple[str, str]] = {
+            "/": (f"{b_origin}/assets/og-card.png", "AI 极速补给站｜ChatGPT Plus · Pro · Gemini Ultra · Claude API 直充导购"),
+        }
+        for p in products:
+            if p["img_url"]:
+                abs_img = b_origin + p["img_url"] if p["img_url"].startswith("/") else p["img_url"]
+                page_images[f"/p/{p['clean_slug']}/"] = (abs_img, p["title"])
+
         write_page(tmp_dir, "/404.html", render_404_page(base_url, updated_date))
         (tmp_dir / "robots.txt").write_text(build_robots(base_url), encoding="utf-8")
-        (tmp_dir / "sitemap.xml").write_text(build_sitemap(base_url, rel_paths, updated_date), encoding="utf-8")
+        (tmp_dir / "sitemap.xml").write_text(build_sitemap(base_url, rel_paths, updated_date, page_images), encoding="utf-8")
+        (tmp_dir / "feed.xml").write_text(build_feed_xml(base_url, products, guides_cfg, updated_date), encoding="utf-8")
         (tmp_dir / "llms.txt").write_text(build_llms_txt(base_url, products, guides_cfg, updated_date), encoding="utf-8")
         (tmp_dir / "llms-full.txt").write_text(build_llms_full_txt(base_url, products, guides_cfg, updated_date), encoding="utf-8")
         (tmp_dir / ".nojekyll").write_text("", encoding="utf-8")
@@ -2050,6 +2243,9 @@ def build_site(
             shutil.rmtree(tmp_dir)
         raise
 
+    if update_readme:
+        (ROOT / "README.md").write_text(build_readme_md(base_url, products, guides_cfg, updated_date), encoding="utf-8")
+
     if do_ping_indexnow:
         if not effective_key:
             raise RuntimeError("使用 --ping-indexnow 时必须提供 --indexnow-key、环境变量 INDEXNOW_KEY 或 data/indexnow.key")
@@ -2073,6 +2269,7 @@ def main() -> int:
     parser.add_argument("--indexnow-key", default=os.environ.get("INDEXNOW_KEY", ""), help="Optional Bing IndexNow key (defaults to data/indexnow.key)")
     parser.add_argument("--ping-indexnow", action="store_true", help="Submit generated URLs to Bing IndexNow after build")
     parser.add_argument("--ping-only", action="store_true", help="Only submit existing catalog URLs to IndexNow without rewriting dist/")
+    parser.add_argument("--update-readme", action="store_true", help="Regenerate repository README.md with live catalog and guide links")
     args = parser.parse_args()
 
     if args.ping_only:
@@ -2095,6 +2292,7 @@ def main() -> int:
         offline=args.offline,
         indexnow_key=args.indexnow_key.strip(),
         do_ping_indexnow=args.ping_indexnow,
+        update_readme=args.update_readme,
     )
     print(json.dumps(summary, ensure_ascii=False))
     return 0

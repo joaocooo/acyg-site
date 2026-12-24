@@ -24,10 +24,27 @@ def main() -> int:
     if len(html_files) < 20:
         errors.append(f"Expected >= 20 HTML pages, got {len(html_files)}")
 
-    # 1. Validate GitHub Pages markers, SEO files, robots.txt & sitemap.xml
-    for req_file in (".nojekyll", "llms.txt", "llms-full.txt", "assets/favicon.svg", "assets/og-card.png"):
+    # 1. Validate GitHub Pages markers, SEO files, robots.txt, feed.xml & sitemap.xml
+    for req_file in (".nojekyll", "llms.txt", "llms-full.txt", "feed.xml", "assets/favicon.svg", "assets/og-card.png"):
         if not (DIST / req_file).exists():
             errors.append(f"dist/ missing {req_file}")
+    if (DIST / "feed.xml").exists():
+        try:
+            feed_root = ET.fromstring((DIST / "feed.xml").read_text(encoding="utf-8"))
+            atom_ns = {"a": "http://www.w3.org/2005/Atom"}
+            entries = feed_root.findall("a:entry", atom_ns)
+            if len(entries) < 10:
+                errors.append(f"feed.xml too few entries: {len(entries)}")
+        except ET.ParseError as exc:
+            errors.append(f"feed.xml invalid XML: {exc}")
+    readme_path = Path(__file__).resolve().parent / "README.md"
+    if readme_path.exists():
+        readme_text = readme_path.read_text(encoding="utf-8")
+        for forbidden in FORBIDDEN_TOKENS:
+            if forbidden in readme_text:
+                errors.append(f"README.md leaked forbidden token {forbidden!r}")
+        if IPV4_RE.search(readme_text):
+            errors.append("README.md leaked IPv4 literal")
     key_src = Path(__file__).resolve().parent / "data" / "indexnow.key"
     if key_src.exists():
         key_val = key_src.read_text(encoding="utf-8").strip()
@@ -44,10 +61,16 @@ def main() -> int:
             errors.append(f"robots.txt missing {expected_sitemap!r}")
 
     sitemap_root = ET.fromstring((DIST / "sitemap.xml").read_text(encoding="utf-8"))
-    ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    ns = {
+        "sm": "http://www.sitemaps.org/schemas/sitemap/0.9",
+        "img": "http://www.google.com/schemas/sitemap-image/1.1",
+    }
     locs = [el.text for el in sitemap_root.findall("sm:url/sm:loc", ns) if el.text]
     if len(locs) < 20:
         errors.append(f"sitemap.xml too few URLs: {len(locs)}")
+    img_locs = [el.text for el in sitemap_root.findall("sm:url/img:image/img:loc", ns) if el.text]
+    if len(img_locs) < 10:
+        errors.append(f"sitemap.xml missing image entries: {len(img_locs)}")
 
     # 2. Validate every HTML page: JSON-LD, internal links, canonical, hreflang, leak checks, TC check
     for hf in html_files:
@@ -69,6 +92,10 @@ def main() -> int:
             errors.append(f"{rel}: missing hreflang alternates")
         if 'property="og:image"' not in text or '/assets/favicon.svg' not in text:
             errors.append(f"{rel}: missing og:image or favicon")
+        if (rel.startswith("p/") or rel.startswith("zh-tw/p/")) and 'property="og:type" content="product"' not in text:
+            errors.append(f"{rel}: product page missing og:type=product")
+        if (rel.startswith("guide/") or rel.startswith("zh-tw/guide/")) and 'property="og:type" content="article"' not in text:
+            errors.append(f"{rel}: guide page missing og:type=article")
 
         # Validate JSON-LD blocks parse cleanly
         for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', text, re.S):
