@@ -1627,9 +1627,47 @@ def render_product_page(
             "url": p["vipai_url"],
             "priceCurrency": "CNY",
             "price": f"{p['price_val']:.2f}",
+            "validFrom": updated_date,
             "priceValidUntil": valid_until,
             "availability": schema_avail,
             "seller": {"@type": "Organization", "name": t("AI 极速补给站（vipai.pro）", lang)},
+            # 数字商品：无实物配送，运费 0，付款后自动发货/按指引交付
+            "shippingDetails": {
+                "@type": "OfferShippingDetails",
+                "shippingRate": {"@type": "MonetaryAmount", "value": 0, "currency": "CNY"},
+                "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "CN"},
+                "deliveryTime": {
+                    "@type": "ShippingDeliveryTime",
+                    "handlingTime": {
+                        "@type": "QuantitativeValue",
+                        "minValue": 0,
+                        "maxValue": 1 if p["fulfill"] == "auto" else 3,
+                        "unitCode": "DAY",
+                    },
+                    "transitTime": {
+                        "@type": "QuantitativeValue",
+                        "minValue": 0,
+                        "maxValue": 0,
+                        "unitCode": "DAY",
+                    },
+                },
+            },
+            # 真实售后：质保期内掉订阅优先补订，无法补订按剩余天数处理；
+            # 具体以商品详情与售后说明页为准，不承诺无条件退款
+            "hasMerchantReturnPolicy": {
+                "@type": "MerchantReturnPolicy",
+                "applicableCountry": "CN",
+                "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+                "merchantReturnDays": 30,
+                "returnFees": "https://schema.org/FreeReturn",
+                "refundType": "https://schema.org/ExchangeRefund",
+                "url": AFTER_SALES_URL,
+                "description": t(
+                    "数字订阅商品，质保期内掉订阅优先补订，无法补订时按剩余天数处理；"
+                    "具体质保范围与处理方式以商品详情和售后说明为准。",
+                    lang,
+                ),
+            },
         },
     }
     full_img = ""
