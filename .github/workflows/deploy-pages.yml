@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -30,10 +30,28 @@ jobs:
 
       - name: Build static site
         run: |
-          python3 build_site.py --base-url https://www.acyg.cc || python3 build_site.py --offline --base-url https://www.acyg.cc
+          python3 build_site.py --update-readme --base-url https://www.acyg.cc || python3 build_site.py --offline --update-readme --base-url https://www.acyg.cc
 
       - name: Verify generated site
         run: python3 test_build.py
+
+      - name: Commit updated snapshot and README on scheduled sync
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          if [ -n "$(git status --porcelain data/snapshot.json data/images README.md)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/snapshot.json data/images README.md
+            git commit -m "chore: daily catalog snapshot & README sync [skip ci]"
+            git push
+          fi
+
+      - name: Upload IndexNow URL list
+        uses: actions/upload-artifact@v4
+        with:
+          name: indexnow-urls
+          path: dist/indexnow-urls.json
+          retention-days: 1
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -67,5 +85,11 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Download IndexNow URL list
+        uses: actions/download-artifact@v4
+        with:
+          name: indexnow-urls
+          path: dist
+
       - name: Ping IndexNow (Bing / Yandex / AI Search)
-        run: python3 build_site.py --ping-only --base-url https://www.acyg.cc
+        run: python3 build_site.py --ping-only --urls-file dist/indexnow-urls.json --base-url https://www.acyg.cc
