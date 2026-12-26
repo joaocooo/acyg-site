@@ -10,15 +10,15 @@
 | 商品规格 | 官方档位 | 参考价 | 库存状态 | 适用要点 | 详情与下单 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **ChatGPT Plus 月卡 · 菲区🇵🇭** | $20 / 月 | **¥136** | 现货充足 | 自动发货 / 菲区直充 / 支持续费 | [详情](https://www.acyg.cc/p/chatgpt-plus-ph/) · [下单](https://www.vipai.pro/products/chatgpt-plus?utm_source=acyg&utm_medium=referral&utm_campaign=gh_chatgpt-plus-ph) |
-| **ChatGPT plus iOS 礼品卡🇺🇸** | $20 / 月 | **¥150** | 现货充足 | 自动发货 / 美区 iOS 礼品卡 | [详情](https://www.acyg.cc/p/chatgpt-plus-us-ios/) · [下单](https://www.vipai.pro/products/chatgpt%20plus?utm_source=acyg&utm_medium=referral&utm_campaign=gh_chatgpt-plus-us-ios) |
-| **Chatgpt Pro 5x · 智利订阅🇨🇱** | $100 / 月 | **¥680** | 现货充足 | 自动发货 / 智利订阅 / 需 Free 无订阅号 | [详情](https://www.acyg.cc/p/chatgpt-pro-5x-chile/) · [下单](https://www.vipai.pro/products/chatgpt-pro-5x-chile?utm_source=acyg&utm_medium=referral&utm_campaign=gh_chatgpt-pro-5x-chile) |
-| **ChatGPT Pro 5x · iOS礼品卡美区🇺🇸** | $100 / 月 | **¥689** | 现货充足 | 自动发货 / 美区 iOS 礼品卡 | [详情](https://www.acyg.cc/p/chatgpt-pro-5x-us-ios/) · [下单](https://www.vipai.pro/products/chatgpt%205x%20pro?utm_source=acyg&utm_medium=referral&utm_campaign=gh_chatgpt-pro-5x-us-ios) |
+| **ChatGPT Plus iOS 礼品卡🇺🇸** | $20 / 月 | **¥150** | 现货充足 | 自动发货 / 美区 iOS 礼品卡 | [详情](https://www.acyg.cc/p/chatgpt-plus-us-ios/) · [下单](https://www.vipai.pro/products/chatgpt%20plus?utm_source=acyg&utm_medium=referral&utm_campaign=gh_chatgpt-plus-us-ios) |
+| **ChatGPT Pro 5x · 智利订阅🇨🇱** | $100 / 月 | **¥680** | 现货充足 | 自动发货 / 智利订阅 / 需 Free 无订阅号 | [详情](https://www.acyg.cc/p/chatgpt-pro-5x-chile/) · [下单](https://www.vipai.pro/products/chatgpt-pro-5x-chile?utm_source=acyg&utm_medium=referral&utm_campaign=gh_chatgpt-pro-5x-chile) |
+| **ChatGPT Pro 5x · iOS 礼品卡美区🇺🇸** | $100 / 月 | **¥689** | 现货充足 | 自动发货 / 美区 iOS 礼品卡 | [详情](https://www.acyg.cc/p/chatgpt-pro-5x-us-ios/) · [下单](https://www.vipai.pro/products/chatgpt%205x%20pro?utm_source=acyg&utm_medium=referral&utm_campaign=gh_chatgpt-pro-5x-us-ios) |
 | **ChatGPT Pro 20x · 菲区 / 新开 升级🇵🇭** | $200 / 月 | **¥1190** | 现货充足 | 自动发货 / 菲区直充 / 需 Free 无订阅号 | [详情](https://www.acyg.cc/p/chatgpt-pro-20x-ph-new/) · [下单](https://www.vipai.pro/products/chatgpt%20pro%2020x?utm_source=acyg&utm_medium=referral&utm_campaign=gh_chatgpt-pro-20x-ph-new) |
 | **Claude API 满血中转 100美元额度** | $100 API 额度 | **¥120** | 现货充足 | 自动发货 / API 中转额度 | [详情](https://www.acyg.cc/p/claude-api-100-relay/) · [下单](https://www.vipai.pro/products/Claude-100?utm_source=acyg&utm_medium=referral&utm_campaign=gh_claude-api-100-relay) |
 | **Codex 接码验证** | 按次自助接码 | **¥9.90** | 现货充足 | 自动发货 / 自助激活卡密 | [详情](https://www.acyg.cc/p/codex-us-sms-verify/) · [下单](https://www.vipai.pro/products/us-sms-verification?utm_source=acyg&utm_medium=referral&utm_campaign=gh_codex-us-sms-verify) |
 | **ChatGPT Pro 20x · 仅限菲区20x续费🇵🇭** | $200 / 月 | **¥1190** | 库存紧张 | 自动发货 / 菲区直充 / 仅限菲区20x续费 | [详情](https://www.acyg.cc/p/chatgpt-pro-20x-ph-renew/) · [下单](https://www.vipai.pro/products/chatgpt-pro-20x?utm_source=acyg&utm_medium=referral&utm_campaign=gh_chatgpt-pro-20x-ph-renew) |
-| **ChatGPT Pro 20x · iOS礼品卡美区🇺🇸** | $200 / 月 | **¥1390** | 库存紧张 | 自动发货 / 美区 iOS 礼品卡 | [详情](https://www.acyg.cc/p/chatgpt-pro-20x-us-ios/) · [下单](https://www.vipai.pro/products/chatgpt-pro-20x-us-ios-gift-card?utm_source=acyg&utm_medium=referral&utm_campaign=gh_chatgpt-pro-20x-us-ios) |
-| **Chatgpt Pro 50x · 智利订阅🇨🇱** | $500 / 月 | **¥3350** | 库存紧张 | 自动发货 / 智利订阅 / 需 Free 无订阅号 | [详情](https://www.acyg.cc/p/chatgpt-pro-50x-chile/) · [下单](https://www.vipai.pro/products/chatgpt-pro-50x-chile?utm_source=acyg&utm_medium=referral&utm_campaign=gh_chatgpt-pro-50x-chile) |
+| **ChatGPT Pro 20x · iOS 礼品卡美区🇺🇸** | $200 / 月 | **¥1390** | 库存紧张 | 自动发货 / 美区 iOS 礼品卡 | [详情](https://www.acyg.cc/p/chatgpt-pro-20x-us-ios/) · [下单](https://www.vipai.pro/products/chatgpt-pro-20x-us-ios-gift-card?utm_source=acyg&utm_medium=referral&utm_campaign=gh_chatgpt-pro-20x-us-ios) |
+| **ChatGPT Pro 50x · 智利订阅🇨🇱** | $500 / 月 | **¥3350** | 库存紧张 | 自动发货 / 智利订阅 / 需 Free 无订阅号 | [详情](https://www.acyg.cc/p/chatgpt-pro-50x-chile/) · [下单](https://www.vipai.pro/products/chatgpt-pro-50x-chile?utm_source=acyg&utm_medium=referral&utm_campaign=gh_chatgpt-pro-50x-chile) |
 | **Gemini Ultra 5x 礼品卡 质保订阅** | $99.99 / 月 | **¥799** | 暂时缺货 | 自动发货 / 美区 iOS 礼品卡 | [详情](https://www.acyg.cc/p/gemini-ultra-5x-ios/) · [下单](https://www.vipai.pro/products/gemini-ultra-5x-ios?utm_source=acyg&utm_medium=referral&utm_campaign=gh_gemini-ultra-5x-ios) |
 | **Gemini Ultra 20x 礼品卡 质保订阅** | $199.99 / 月 | **¥1599** | 暂时缺货 | 自动发货 / 美区 iOS 礼品卡 | [详情](https://www.acyg.cc/p/gemini-ultra-20x-ios/) · [下单](https://www.vipai.pro/products/gemini-ultra-20x-ios?utm_source=acyg&utm_medium=referral&utm_campaign=gh_gemini-ultra-20x-ios) |
 | **Codex 邀请好友送点数｜专属邀请邮箱** | 250–1000 活动点数 | **¥4.90** | 暂时缺货 | 自动发货 / 自助邀请点数 | [详情](https://www.acyg.cc/p/codex-invite-points/) · [下单](https://www.vipai.pro/products/codex-invite-points?utm_source=acyg&utm_medium=referral&utm_campaign=gh_codex-invite-points) |
@@ -29,7 +29,7 @@
 - [**Gemini Ultra 5x / 20x 专区**](https://www.acyg.cc/gemini/)：美区礼品卡质保订阅与地区限制排查
 - [**Claude API 满血中转专区**](https://www.acyg.cc/claude/)：免官方封号，$100 额度适配 Claude Code / Cursor / Windsurf
 - [**Codex 接码与点数专区**](https://www.acyg.cc/codex/)：美国手机号自助短信验证与邀请活动点数
-- [**12 个主流 AI Agent 官网导航**](https://www.acyg.cc/agents/)：ChatGPT、Claude、Gemini、Cursor、Windsurf、Copilot、Cline 等正版官方入口
+- [**12 个主流 AI Agent 官网导航**](https://www.acyg.cc/agents/)：OpenAI Codex / ChatGPT、Claude / Claude Code、Google Antigravity、Google Gemini、Cursor、Windsurf、GitHub Copilot、Trae 等正版官方入口与配套订阅
 - [**AI 省钱算账器 & 报错诊断台**](https://www.acyg.cc/tools/)：10 秒算清 Plus/Pro/API 真实差价，点选英文报错原话立即获取排障步骤
 
 ## 三、高频避坑与排障指南（共 16 篇）

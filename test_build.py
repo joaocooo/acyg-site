@@ -11,7 +11,7 @@ DIST = Path(__file__).resolve().parent / "dist"
 
 FORBIDDEN_TOKENS = ["/Users/", "/srv/"]
 IPV4_RE = re.compile(r"(?<![.\d])(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)(?![.\d])")
-SIMPLIFIED_LEAK_CHECK = ["充值", "账号", "下单", "续费", "质保", "礼品卡", "频道", "官网", "免费", "自动"]
+SIMPLIFIED_LEAK_CHECK = ["充值", "账号", "下单", "续费", "质保", "礼品卡", "频道", "官网", "免费", "自动", "面包屑", "浏", "衔", "发", "后"]
 
 
 def main() -> int:
@@ -30,6 +30,9 @@ def main() -> int:
         "llms.txt",
         "llms-full.txt",
         "feed.xml",
+        "indexnow-urls.json",
+        "agents/index.html",
+        "zh-tw/agents/index.html",
         "tools/index.html",
         "zh-tw/tools/index.html",
         "assets/favicon.svg",
@@ -37,11 +40,32 @@ def main() -> int:
     ):
         if not (DIST / req_file).exists():
             errors.append(f"dist/ missing {req_file}")
+    for af in ("agents/index.html", "zh-tw/agents/index.html"):
+        if (DIST / af).exists():
+            a_txt = (DIST / af).read_text(encoding="utf-8")
+            for marker in ("data-agent-card", "data-agent-filter", "agent-companion", '"@type":"FAQPage"'):
+                if marker not in a_txt:
+                    errors.append(f"{af}: missing {marker}")
+            if "Manus" in a_txt:
+                errors.append(f"{af}: mentions Manus which is not in the agent list")
+    for hf_name in ("index.html", "zh-tw/index.html"):
+        if (DIST / hf_name).exists():
+            h_txt = (DIST / hf_name).read_text(encoding="utf-8")
+            if re.search(r'id="reco-title">\s*</h3>', h_txt) or re.search(r'id="reco-reason">\s*</p>', h_txt):
+                errors.append(f"{hf_name}: recommender default content is empty for non-JS crawlers")
+            if '"@type":"SearchAction"' not in h_txt:
+                errors.append(f"{hf_name}: missing WebSite SearchAction JSON-LD")
+    if (DIST / "404.html").exists():
+        p404_txt = (DIST / "404.html").read_text(encoding="utf-8")
+        if "quick-nav-grid" not in p404_txt or "/agents/" not in p404_txt:
+            errors.append("404.html: missing quick-nav recovery links")
     for tf in ("tools/index.html", "zh-tw/tools/index.html"):
         if (DIST / tf).exists():
             t_txt = (DIST / tf).read_text(encoding="utf-8")
             if "window.__ACYG_CALC__" not in t_txt or "window.__ACYG_DIAG__" not in t_txt:
                 errors.append(f"{tf}: missing interactive calculator or diagnostic payload")
+            if re.search(r'id="diag-cause">\s*</span>', t_txt) or re.search(r'id="diag-steps">\s*</ul>', t_txt):
+                errors.append(f"{tf}: diagnostic default content is empty for non-JS crawlers")
     if (DIST / "feed.xml").exists():
         try:
             feed_root = ET.fromstring((DIST / "feed.xml").read_text(encoding="utf-8"))
@@ -100,27 +124,73 @@ def main() -> int:
 
         if "<title>" not in text or "<title></title>" in text:
             errors.append(f"{rel}: empty or missing <title>")
+        if len(re.findall(r"<h1\b", text)) != 1:
+            errors.append(f"{rel}: expected exactly 1 <h1>")
+        desc_m = re.search(r'<meta name="description" content="([^"]*)"', text)
+        if not desc_m or len(desc_m.group(1).strip()) < 20:
+            errors.append(f"{rel}: missing or too-short meta description")
+        if "AggregateRating" in text:
+            errors.append(f"{rel}: forbidden fabricated AggregateRating schema detected")
         if 'rel="canonical"' not in text:
             errors.append(f"{rel}: missing canonical")
         if 'hreflang="zh-Hant"' not in text or 'hreflang="zh-Hans"' not in text:
             errors.append(f"{rel}: missing hreflang alternates")
         if 'property="og:image"' not in text or '/assets/favicon.svg' not in text:
             errors.append(f"{rel}: missing og:image or favicon")
+        if 'property="og:locale"' not in text or 'name="twitter:title"' not in text:
+            errors.append(f"{rel}: missing og:locale or twitter:title")
+        if 'name="theme-color"' not in text:
+            errors.append(f"{rel}: missing theme-color meta tag")
+        if 'class="skip-link"' not in text or 'id="main-content"' not in text:
+            errors.append(f"{rel}: missing skip-link or main-content anchor")
+        if "Pro 25x" in text:
+            errors.append(f"{rel}: contains upstream typo 'Pro 25x'")
+        if "Chatgpt " in text:
+            errors.append(f"{rel}: contains unnormalized 'Chatgpt ' casing")
         if 'static.cloudflareinsights.com/beacon.min.js' not in text:
             errors.append(f"{rel}: missing Cloudflare Web Analytics beacon")
         if 'www.clarity.ms/tag/' not in text:
             errors.append(f"{rel}: missing Microsoft Clarity tag")
         if (rel.startswith("p/") or rel.startswith("zh-tw/p/")) and 'property="og:type" content="product"' not in text:
             errors.append(f"{rel}: product page missing og:type=product")
+        if rel.startswith("p/") or rel.startswith("zh-tw/p/"):
+            main_m = re.search(r"<main\b.*?</main>", text, re.S)
+            main_part = main_m.group(0) if main_m else ""
+            if "/guide/" not in main_part:
+                errors.append(f"{rel}: product page main missing related guide links")
+            if '"@type":"FAQPage"' not in text:
+                errors.append(f"{rel}: product page missing FAQPage JSON-LD")
+            if "<h4>" in main_part and "<h3>" not in main_part:
+                errors.append(f"{rel}: product page has h4 without h3")
         if (rel.startswith("guide/") or rel.startswith("zh-tw/guide/")) and 'property="og:type" content="article"' not in text:
             errors.append(f"{rel}: guide page missing og:type=article")
+        if rel.startswith("guide/") or rel.startswith("zh-tw/guide/"):
+            if 'class="article-meta"' not in text:
+                errors.append(f"{rel}: guide page missing article-meta update/read-time strip")
+            main_m = re.search(r"<main\b.*?</main>", text, re.S)
+            if not main_m or "/tools/" not in main_m.group(0):
+                errors.append(f"{rel}: guide page main missing /tools/ link")
+
+        if 'role="tablist"' in text and 'role="tab"' not in text:
+            errors.append(f"{rel}: role=tablist without role=tab children")
+        for tbl in re.finditer(r"<table\b[^>]*>", text):
+            if "cmp-table" not in tbl.group(0):
+                errors.append(f"{rel}: unstyled <table> missing cmp-table class")
 
         # Validate JSON-LD blocks parse cleanly
+        has_org_ld = False
         for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', text, re.S):
             try:
-                json.loads(m.group(1))
+                ld_obj = json.loads(m.group(1))
+                if ld_obj.get("@type") == "Organization" and ld_obj.get("sameAs"):
+                    has_org_ld = True
+                if (rel.startswith("guide/") or rel.startswith("zh-tw/guide/")) and ld_obj.get("@type") == "BreadcrumbList":
+                    if len(ld_obj.get("itemListElement") or []) < 3:
+                        errors.append(f"{rel}: guide BreadcrumbList should have 3 levels")
             except json.JSONDecodeError as exc:
                 errors.append(f"{rel}: invalid JSON-LD ({exc})")
+        if rel != "404.html" and not has_org_ld:
+            errors.append(f"{rel}: missing Organization JSON-LD with sameAs")
 
         # Validate internal links resolve to real files in dist/
         for href in re.findall(r'href="(/[^"#?]*)"', text):
