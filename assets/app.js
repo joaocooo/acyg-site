@@ -2,18 +2,39 @@
   "use strict";
 
   var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var finePointer = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  // 1. Liquid Glass Segmented Control + Catalog Filter
-  var segControl = document.querySelector(".seg-control");
-  var segBlob = document.querySelector(".seg-blob");
-  var filterTabs = document.querySelectorAll("[data-filter-cat]");
-  var searchInput = document.getElementById("catalog-search");
-  var productCards = document.querySelectorAll("[data-product-card]");
-  var emptyNotice = document.getElementById("catalog-empty");
-  var activeCat = "all";
+  // 0. Mobile Navigation Drawer Toggle
+  var mobileMenuBtn = document.getElementById("mobile-menu-btn");
+  var mobileDrawer = document.getElementById("mobile-nav-drawer");
+  if (mobileMenuBtn && mobileDrawer) {
+    function setDrawer(open) {
+      mobileDrawer.hidden = !open;
+      mobileMenuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    mobileMenuBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      setDrawer(mobileDrawer.hidden);
+    });
+    mobileDrawer.addEventListener("click", function (e) {
+      if (e.target && e.target.closest && e.target.closest("a[href]")) {
+        setDrawer(false);
+      }
+    });
+    document.addEventListener("click", function (e) {
+      if (!mobileDrawer.hidden && !mobileDrawer.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+        setDrawer(false);
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !mobileDrawer.hidden) {
+        setDrawer(false);
+        mobileMenuBtn.focus();
+      }
+    });
+  }
 
-  function moveSegBlob(targetBtn, animate) {
+  // 1. Liquid Glass Segmented Control Helper + Catalog Filter
+  function moveSegBlob(segBlob, targetBtn, animate) {
     if (!segBlob || !targetBtn) return;
     segBlob.style.left = targetBtn.offsetLeft + "px";
     segBlob.style.width = targetBtn.offsetWidth + "px";
@@ -24,6 +45,68 @@
     }
   }
 
+  function bindSegControl(controlEl, tabSelector, onSelect) {
+    if (!controlEl) return;
+    var segBlob = controlEl.querySelector(".seg-blob");
+    var tabs = controlEl.querySelectorAll(tabSelector);
+    if (!tabs.length) return;
+
+    function activateTab(tab, animate) {
+      tabs.forEach(function (t) {
+        var isOn = t === tab;
+        t.classList.toggle("active", isOn);
+        t.setAttribute("aria-selected", isOn ? "true" : "false");
+        t.setAttribute("tabindex", isOn ? "0" : "-1");
+      });
+      moveSegBlob(segBlob, tab, animate);
+      if (onSelect) onSelect(tab);
+    }
+
+    tabs.forEach(function (tab, idx) {
+      var isInit = tab.classList.contains("active");
+      tab.setAttribute("tabindex", isInit ? "0" : "-1");
+      tab.addEventListener("click", function () {
+        activateTab(tab, true);
+      });
+      tab.addEventListener("keydown", function (e) {
+        var nextIdx = -1;
+        if (e.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
+        else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + tabs.length) % tabs.length;
+        else if (e.key === "Home") nextIdx = 0;
+        else if (e.key === "End") nextIdx = tabs.length - 1;
+        if (nextIdx !== -1) {
+          e.preventDefault();
+          tabs[nextIdx].focus();
+          activateTab(tabs[nextIdx], true);
+        }
+      });
+    });
+
+    var initTab = controlEl.querySelector(tabSelector + ".active") || tabs[0];
+    requestAnimationFrame(function () {
+      moveSegBlob(segBlob, initTab, false);
+    });
+    window.addEventListener("resize", function () {
+      var cur = controlEl.querySelector(tabSelector + ".active") || tabs[0];
+      moveSegBlob(segBlob, cur, false);
+    });
+  }
+
+  var firstCatTab = document.querySelector("[data-filter-cat]");
+  var catalogSeg = firstCatTab ? firstCatTab.closest(".seg-control") : null;
+  var searchInput = document.getElementById("catalog-search");
+  var instockBtn = document.getElementById("catalog-instock-only");
+  var countEl = document.getElementById("catalog-count");
+  var helperCard = document.getElementById("catalog-helper");
+  var resetBtn = document.getElementById("catalog-reset-btn");
+  var catalogGrid = document.getElementById("catalog-grid");
+  var catalogTablePanel = document.getElementById("catalog-table-panel");
+  var viewSwitchBtns = document.querySelectorAll("[data-catalog-view]");
+  var productCards = document.querySelectorAll("[data-product-card]");
+  var emptyNotice = document.getElementById("catalog-empty");
+  var activeCat = "all";
+  var inStockOnly = false;
+
   function applyCatalogFilter() {
     if (!productCards.length) return;
     var q = (searchInput ? searchInput.value : "").trim().toLowerCase();
@@ -31,82 +114,194 @@
 
     productCards.forEach(function (card) {
       var cat = card.getAttribute("data-cat") || "";
+      var stock = card.getAttribute("data-stock") || "in_stock";
       var haystack = (card.getAttribute("data-search") || "").toLowerCase();
       var matchCat = activeCat === "all" || cat === activeCat;
+      var matchStock = !inStockOnly || stock !== "out_of_stock";
+      var matchQuery = !q || haystack.indexOf(q) !== -1;
+      var show = matchCat && matchStock && matchQuery;
+      card.style.display = show ? "" : "none";
+      if (show) visible += 1;
+    });
+
+    if (helperCard) {
+      helperCard.style.display = activeCat === "all" && !inStockOnly && !q ? "" : "none";
+    }
+    if (countEl) {
+      var tmpl = countEl.getAttribute("data-tmpl") || "共显示 {n} 款规格";
+      countEl.textContent = tmpl.replace("{n}", String(visible));
+    }
+    if (emptyNotice) {
+      emptyNotice.style.display = visible === 0 ? "" : "none";
+    }
+  }
+
+  if (catalogSeg) {
+    bindSegControl(catalogSeg, "[data-filter-cat]", function (tab) {
+      activeCat = tab.getAttribute("data-filter-cat") || "all";
+      applyCatalogFilter();
+    });
+  }
+
+  if (instockBtn) {
+    instockBtn.addEventListener("click", function () {
+      inStockOnly = !inStockOnly;
+      instockBtn.setAttribute("aria-pressed", inStockOnly ? "true" : "false");
+      applyCatalogFilter();
+    });
+  }
+
+  if (viewSwitchBtns.length && catalogGrid && catalogTablePanel) {
+    viewSwitchBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var mode = btn.getAttribute("data-catalog-view") || "cards";
+        var isTable = mode === "table";
+        viewSwitchBtns.forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        catalogGrid.hidden = isTable;
+        catalogTablePanel.hidden = !isTable;
+      });
+    });
+  }
+
+  if (resetBtn) {
+    resetBtn.addEventListener("click", function () {
+      if (searchInput) searchInput.value = "";
+      inStockOnly = false;
+      if (instockBtn) instockBtn.setAttribute("aria-pressed", "false");
+      if (catalogSeg) {
+        var allTab = catalogSeg.querySelector('[data-filter-cat="all"]');
+        if (allTab) allTab.click();
+      }
+      activeCat = "all";
+      applyCatalogFilter();
+    });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener("input", applyCatalogFilter);
+    searchInput.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && searchInput.value) {
+        searchInput.value = "";
+        applyCatalogFilter();
+      }
+    });
+  }
+
+  // Apply URL params (?cat=...&q=...) on home catalog
+  if (productCards.length && window.URLSearchParams) {
+    var homeParams = new URLSearchParams(window.location.search);
+    var pCat = (homeParams.get("cat") || "").trim().toLowerCase();
+    var pQ = (homeParams.get("q") || "").trim();
+    if (pCat && catalogSeg) {
+      var targetTab = catalogSeg.querySelector('[data-filter-cat="' + pCat.replace(/"/g, "") + '"]');
+      if (targetTab) targetTab.click();
+    }
+    if (pQ && searchInput) {
+      searchInput.value = pQ;
+      applyCatalogFilter();
+    }
+    if ((pCat || pQ) && !window.location.hash) {
+      var catSec = document.getElementById("catalog");
+      if (catSec) {
+        requestAnimationFrame(function () {
+          catSec.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+        });
+      }
+    }
+  }
+
+  // 1b. AI Agent Directory Filter + Search (/agents/)
+  var firstAgentTab = document.querySelector("[data-agent-filter]");
+  var agentSeg = firstAgentTab ? firstAgentTab.closest(".seg-control") : null;
+  var agentSearchInput = document.getElementById("agent-search");
+  var agentCards = document.querySelectorAll("[data-agent-card]");
+  var agentEmpty = document.getElementById("agent-empty");
+  var activeAgentCat = "all";
+
+  function applyAgentFilter() {
+    if (!agentCards.length) return;
+    var q = (agentSearchInput ? agentSearchInput.value : "").trim().toLowerCase();
+    var visible = 0;
+
+    agentCards.forEach(function (card) {
+      var cat = card.getAttribute("data-agent-cat") || "";
+      var haystack = (card.getAttribute("data-agent-search") || "").toLowerCase();
+      var matchCat = activeAgentCat === "all" || cat === activeAgentCat;
       var matchQuery = !q || haystack.indexOf(q) !== -1;
       var show = matchCat && matchQuery;
       card.style.display = show ? "" : "none";
       if (show) visible += 1;
     });
 
-    if (emptyNotice) {
-      emptyNotice.style.display = visible === 0 ? "" : "none";
+    if (agentEmpty) {
+      agentEmpty.style.display = visible === 0 ? "" : "none";
     }
   }
 
-  filterTabs.forEach(function (tab) {
-    tab.addEventListener("click", function () {
-      activeCat = tab.getAttribute("data-filter-cat") || "all";
-      filterTabs.forEach(function (t) {
-        var isOn = t === tab;
-        t.classList.toggle("active", isOn);
-        t.setAttribute("aria-pressed", isOn ? "true" : "false");
-      });
-      moveSegBlob(tab, true);
-      applyCatalogFilter();
-    });
-  });
-
-  if (segControl && filterTabs.length) {
-    var initTab = document.querySelector("[data-filter-cat].active") || filterTabs[0];
-    requestAnimationFrame(function () {
-      moveSegBlob(initTab, false);
-    });
-    window.addEventListener("resize", function () {
-      var cur = document.querySelector("[data-filter-cat].active") || filterTabs[0];
-      moveSegBlob(cur, false);
+  if (agentSeg) {
+    bindSegControl(agentSeg, "[data-agent-filter]", function (tab) {
+      activeAgentCat = tab.getAttribute("data-agent-filter") || "all";
+      applyAgentFilter();
     });
   }
 
-  if (searchInput) {
-    searchInput.addEventListener("input", applyCatalogFilter);
-  }
-
-  // 2. Subtle 3D Tilt + Cursor Specular Glare on Product Cards (desktop fine pointer only)
-  if (finePointer && !reducedMotion) {
-    productCards.forEach(function (card) {
-      card.addEventListener("mousemove", function (e) {
-        var rect = card.getBoundingClientRect();
-        var x = (e.clientX - rect.left) / rect.width;
-        var y = (e.clientY - rect.top) / rect.height;
-        var rx = (0.5 - y) * 6;
-        var ry = (x - 0.5) * 6;
-        card.style.transform =
-          "perspective(900px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg) translateY(-4px)";
-        card.style.setProperty("--gx", (x * 100).toFixed(1) + "%");
-        card.style.setProperty("--gy", (y * 100).toFixed(1) + "%");
-      });
-
-      card.addEventListener("mouseleave", function () {
-        card.style.transform = "";
-      });
+  if (agentSearchInput) {
+    agentSearchInput.addEventListener("input", applyAgentFilter);
+    agentSearchInput.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && agentSearchInput.value) {
+        agentSearchInput.value = "";
+        applyAgentFilter();
+      }
     });
   }
 
-  // 4. 3-Second Plan Recommender with Spring Pop
+  // Apply URL params (?cat=...&q=...) on /agents/
+  if (agentCards.length && window.URLSearchParams) {
+    var agParams = new URLSearchParams(window.location.search);
+    var aCat = (agParams.get("cat") || "").trim().toLowerCase();
+    var aQ = (agParams.get("q") || "").trim();
+    if (aCat && agentSeg) {
+      var aTab = agentSeg.querySelector('[data-agent-filter="' + aCat.replace(/"/g, "") + '"]');
+      if (aTab) aTab.click();
+    }
+    if (aQ && agentSearchInput) {
+      agentSearchInput.value = aQ;
+      applyAgentFilter();
+    }
+  }
+
+  // 2. 3-Second Plan Recommender with Smart Q2 State & Spring Pop
   var quizRoot = document.getElementById("plan-recommender");
   if (quizRoot && window.__ACYG_RECO__) {
     var data = window.__ACYG_RECO__;
     var state = { need: "daily", account: "free" };
+    var fixedNeeds = { gemini: true, api: true, codex: true };
 
     var resultBox = quizRoot.querySelector(".quiz-result");
+    var q2Group = document.getElementById("reco-q2-group");
+    var q2Hint = document.getElementById("reco-q2-hint");
+    var q2Btns = quizRoot.querySelectorAll("[data-quiz-account]");
     var titleEl = document.getElementById("reco-title");
     var reasonEl = document.getElementById("reco-reason");
     var priceEl = document.getElementById("reco-price");
     var buyEl = document.getElementById("reco-buy");
     var detailEl = document.getElementById("reco-detail");
 
+    function syncQ2Availability() {
+      var isFixed = !!fixedNeeds[state.need];
+      if (q2Group) q2Group.classList.toggle("is-disabled", isFixed);
+      if (q2Hint) q2Hint.hidden = !isFixed;
+      q2Btns.forEach(function (b) {
+        b.disabled = isFixed;
+      });
+    }
+
     function renderReco(animate) {
+      syncQ2Availability();
       var key = state.need + ":" + state.account;
       var pick = data[key] || data[state.need + ":any"] || data["daily:free"];
       if (!pick) return;
@@ -126,17 +321,22 @@
       btn.addEventListener("click", function () {
         state.need = btn.getAttribute("data-quiz-need");
         quizRoot.querySelectorAll("[data-quiz-need]").forEach(function (b) {
-          b.classList.toggle("selected", b === btn);
+          var on = b === btn;
+          b.classList.toggle("selected", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
         });
         renderReco(true);
       });
     });
 
-    quizRoot.querySelectorAll("[data-quiz-account]").forEach(function (btn) {
+    q2Btns.forEach(function (btn) {
       btn.addEventListener("click", function () {
+        if (btn.disabled) return;
         state.account = btn.getAttribute("data-quiz-account");
-        quizRoot.querySelectorAll("[data-quiz-account]").forEach(function (b) {
-          b.classList.toggle("selected", b === btn);
+        q2Btns.forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle("selected", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
         });
         renderReco(true);
       });
@@ -172,20 +372,46 @@
   var guideTabs = document.querySelectorAll("[data-guide-filter]");
   var guideCards = document.querySelectorAll("[data-guide-card]");
   if (guideTabs.length && guideCards.length) {
-    guideTabs.forEach(function (tab) {
+    function activateGuideTab(tab) {
+      var group = tab.getAttribute("data-guide-filter") || "all";
+      guideTabs.forEach(function (t) {
+        var on = t === tab;
+        t.classList.toggle("selected", on);
+        t.classList.toggle("active", on);
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.setAttribute("tabindex", on ? "0" : "-1");
+      });
+      guideCards.forEach(function (c) {
+        var g = c.getAttribute("data-guide-group") || "";
+        c.style.display = group === "all" || g === group ? "" : "none";
+      });
+    }
+    guideTabs.forEach(function (tab, idx) {
+      tab.setAttribute("tabindex", tab.classList.contains("selected") ? "0" : "-1");
       tab.addEventListener("click", function () {
-        var group = tab.getAttribute("data-guide-filter") || "all";
-        guideTabs.forEach(function (t) {
-          var on = t === tab;
-          t.classList.toggle("active", on);
-          t.setAttribute("aria-pressed", on ? "true" : "false");
-        });
-        guideCards.forEach(function (c) {
-          var g = c.getAttribute("data-guide-group") || "";
-          c.style.display = group === "all" || g === group ? "" : "none";
-        });
+        activateGuideTab(tab);
+      });
+      tab.addEventListener("keydown", function (e) {
+        var nextIdx = -1;
+        if (e.key === "ArrowRight") nextIdx = (idx + 1) % guideTabs.length;
+        else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + guideTabs.length) % guideTabs.length;
+        else if (e.key === "Home") nextIdx = 0;
+        else if (e.key === "End") nextIdx = guideTabs.length - 1;
+        if (nextIdx !== -1) {
+          e.preventDefault();
+          guideTabs[nextIdx].focus();
+          activateGuideTab(guideTabs[nextIdx]);
+        }
       });
     });
+
+    if (window.URLSearchParams) {
+      var gCat = (new URLSearchParams(window.location.search).get("cat") || "").trim().toLowerCase();
+      if (gCat) {
+        var gTab = document.querySelector('[data-guide-filter="' + gCat.replace(/"/g, "") + '"]');
+        if (gTab) activateGuideTab(gTab);
+      }
+    }
   }
 
   // 7. AI Cost Calculator (/tools/#cost-calc)
@@ -217,7 +443,9 @@
       btn.addEventListener("click", function () {
         calcState.level = btn.getAttribute("data-calc-level");
         calcRoot.querySelectorAll("[data-calc-level]").forEach(function (b) {
-          b.classList.toggle("selected", b === btn);
+          var on = b === btn;
+          b.classList.toggle("selected", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
         });
         renderCalc();
       });
@@ -227,7 +455,9 @@
       btn.addEventListener("click", function () {
         calcState.pref = btn.getAttribute("data-calc-pref");
         calcRoot.querySelectorAll("[data-calc-pref]").forEach(function (b) {
-          b.classList.toggle("selected", b === btn);
+          var on = b === btn;
+          b.classList.toggle("selected", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
         });
         renderCalc();
       });
@@ -271,7 +501,9 @@
       btn.addEventListener("click", function () {
         var key = btn.getAttribute("data-diag-key");
         diagBtns.forEach(function (b) {
-          b.classList.toggle("selected", b === btn);
+          var on = b === btn;
+          b.classList.toggle("selected", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
         });
         renderDiag(key);
       });
@@ -279,7 +511,15 @@
     renderDiag("card_declined");
   }
 
-  // 9. One-Click Share Link Copy on Guide Pages
+  // 9. One-Click Share Link Copy on Guide Pages + Clarity Funnel Events
+  function trackEvent(name) {
+    if (typeof window.clarity === "function") {
+      try {
+        window.clarity("event", name);
+      } catch (err) {}
+    }
+  }
+
   document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var url = window.location.href;
@@ -287,6 +527,7 @@
       btn.setAttribute("data-copy-orig", orig);
       var doneText = btn.getAttribute("data-copy-done") || "已复制链接";
       function markDone() {
+        trackEvent("copy_guide_link");
         btn.textContent = doneText;
         setTimeout(function () {
           btn.textContent = orig;
@@ -300,5 +541,22 @@
         window.prompt("复制链接：", url);
       }
     });
+  });
+
+  document.addEventListener("click", function (e) {
+    var link = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!link) return;
+    var href = link.getAttribute("href") || "";
+    if (link.classList.contains("agent-companion")) {
+      trackEvent("click_agent_companion");
+    } else if (link.closest(".agent-actions")) {
+      trackEvent(link.classList.contains("btn-primary") ? "click_agent_download" : "click_agent_site");
+    } else if (href.indexOf("vipai.pro/guest/orders") !== -1) {
+      trackEvent("click_guest_orders");
+    } else if (href.indexOf("vipai.pro/products") !== -1) {
+      trackEvent("click_buy_vipai");
+    } else if (href.indexOf("t.me/") !== -1) {
+      trackEvent("click_telegram");
+    }
   });
 })();
