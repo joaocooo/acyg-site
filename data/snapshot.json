@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-24T15:22:31+08:00",
+  "fetched_at": "2026-12-27T10:59:26+08:00",
   "categories": [
     {
       "id": 10,
@@ -212,7 +212,7 @@
       },
       "price_amount": "136.00",
       "images": [
-        "/uploads/reseller/362/2026/09/5c5c2162-a9bb-43bc-aa41-2646728a21e9.webp"
+        "/uploads/reseller/362/2026/12/412ece70-3cae-4705-977a-9d322c4fa553.webp"
       ],
       "tags": [],
       "purchase_type": "guest",
@@ -294,7 +294,7 @@
       },
       "price_amount": "680.00",
       "images": [
-        "/uploads/product/2026/12/f99f6a6d-47c9-4ab4-aaf8-d376545a2674.jpg"
+        "/uploads/reseller/362/2026/12/40b81348-2771-4bed-9640-670f790e53a2.webp"
       ],
       "tags": [],
       "purchase_type": "guest",
@@ -376,21 +376,21 @@
       },
       "price_amount": "150.00",
       "images": [
-        "/uploads/reseller/362/2026/11/1a962cc9-a4f1-4c83-a627-15f380cd31d3.jpg"
+        "/uploads/reseller/362/2026/12/7c99e715-74cc-4da1-9db5-20b829488747.webp"
       ],
       "tags": [],
       "purchase_type": "guest",
       "min_purchase_quantity": 0,
       "max_purchase_quantity": 0,
       "stock_display_mode": "status",
-      "stock_display": "in_stock",
+      "stock_display": "out_of_stock",
       "stock_quantity_hidden": true,
       "fulfillment_type": "auto",
       "manual_form_schema": {},
       "manual_stock_available": 0,
-      "auto_stock_available": 1,
-      "stock_status": "in_stock",
-      "is_sold_out": false,
+      "auto_stock_available": 0,
+      "stock_status": "out_of_stock",
+      "is_sold_out": true,
       "payment_channel_ids": [
         2,
         1
@@ -414,13 +414,13 @@
           "price_amount": "150.00",
           "manual_stock_total": 0,
           "manual_stock_sold": 0,
-          "auto_stock_available": 1,
+          "auto_stock_available": 0,
           "upstream_stock": 0,
-          "stock_status": "in_stock",
+          "stock_status": "out_of_stock",
           "stock_display_mode": "status",
-          "stock_display": "in_stock",
+          "stock_display": "out_of_stock",
           "stock_quantity_hidden": true,
-          "is_sold_out": false,
+          "is_sold_out": true,
           "is_active": true
         }
       ]
@@ -458,7 +458,7 @@
       },
       "price_amount": "689.00",
       "images": [
-        "/uploads/reseller/362/2026/09/3d627474-95e1-4035-9f56-42c3e58ebaea.webp"
+        "/uploads/reseller/362/2026/12/ee04fcea-b903-4c97-b16c-8405f1d15e29.webp"
       ],
       "tags": [],
       "purchase_type": "guest",
@@ -540,21 +540,21 @@
       },
       "price_amount": "1390.00",
       "images": [
-        "/uploads/reseller/362/2026/11/75c419bb-d40a-4494-a546-3bd075982009.jpg"
+        "/uploads/reseller/362/2026/12/a83680cc-ab63-4d56-8cb0-6777b0c6c4bd.webp"
       ],
       "tags": [],
       "purchase_type": "guest",
       "min_purchase_quantity": 0,
       "max_purchase_quantity": 0,
       "stock_display_mode": "status",
-      "stock_display": "low_stock",
+      "stock_display": "out_of_stock",
       "stock_quantity_hidden": true,
       "fulfillment_type": "auto",
       "manual_form_schema": {},
       "manual_stock_available": 0,
-      "auto_stock_available": 1,
-      "stock_status": "low_stock",
-      "is_sold_out": false,
+      "auto_stock_available": 0,
+      "stock_status": "out_of_stock",
+      "is_sold_out": true,
       "payment_channel_ids": [
         2,
         1
@@ -578,13 +578,13 @@
           "price_amount": "1390.00",
           "manual_stock_total": 0,
           "manual_stock_sold": 0,
-          "auto_stock_available": 1,
+          "auto_stock_available": 0,
           "upstream_stock": 0,
-          "stock_status": "low_stock",
+          "stock_status": "out_of_stock",
           "stock_display_mode": "status",
-          "stock_display": "low_stock",
+          "stock_display": "out_of_stock",
           "stock_quantity_hidden": true,
-          "is_sold_out": false,
+          "is_sold_out": true,
           "is_active": true
         }
       ]
@@ -622,20 +622,20 @@
       },
       "price_amount": "1190.00",
       "images": [
-        "/uploads/reseller/362/2026/09/c2904794-e264-4cc1-8ef7-d1b63455512d.webp"
+        "/uploads/reseller/362/2026/12/cb75d395-5a3e-4127-a831-8d4e4b66f81e.webp"
       ],
       "tags": [],
       "purchase_type": "guest",
       "min_purchase_quantity": 1,
       "max_purchase_quantity": 1,
       "stock_display_mode": "status",
-      "stock_display": "low_stock",
+      "stock_display": "in_stock",
       "stock_quantity_hidden": true,
       "fulfillment_type": "auto",
       "manual_form_schema": {},
       "manual_stock_available": 0,
       "auto_stock_available": 1,
-      "stock_status": "low_stock",
+      "stock_status": "in_stock",
       "is_sold_out": false,
       "payment_channel_ids": [
         2,
@@ -665,9 +665,9 @@
           "manual_stock_sold": 0,
           "auto_stock_available": 1,
           "upstream_stock": 0,
-          "stock_status": "low_stock",
+          "stock_status": "in_stock",
           "stock_display_mode": "status",
-          "stock_display": "low_stock",
+          "stock_display": "in_stock",
           "stock_quantity_hidden": true,
           "is_sold_out": false,
           "is_active": true
@@ -707,7 +707,7 @@
       },
       "price_amount": "1190.00",
       "images": [
-        "/uploads/reseller/362/2026/09/5e817f88-89db-40d6-931e-9a6c13882da6.webp"
+        "/uploads/reseller/362/2026/12/574dd4e2-c0f4-4a7a-acac-41644b24c6db.webp"
       ],
       "tags": [],
       "purchase_type": "guest",
@@ -789,7 +789,7 @@
       },
       "price_amount": "3350.00",
       "images": [
-        "/uploads/reseller/362/2026/10/4b6759c1-d0c9-4f7e-ad8d-cd267ef99886.jpg"
+        "/uploads/reseller/362/2026/12/bf0f328c-0ef0-46b8-9d83-fe21fe26e908.webp"
       ],
       "tags": [],
       "purchase_type": "guest",
@@ -871,7 +871,7 @@
       },
       "price_amount": "120.00",
       "images": [
-        "/uploads/reseller/362/2026/09/e11d6e0b-439f-418e-9a20-9e29527fbe39.webp"
+        "/uploads/reseller/362/2026/12/bed771da-410b-493c-8b21-58d7e77f247c.webp"
       ],
       "tags": [],
       "purchase_type": "guest",
@@ -953,21 +953,21 @@
       },
       "price_amount": "1599.00",
       "images": [
-        "/uploads/reseller/362/2026/11/ed87af48-6cd1-444d-8f93-dae392f53d23.jpg"
+        "/uploads/reseller/362/2026/12/0f18e398-a34a-436e-abfe-c57b197ba1f3.webp"
       ],
       "tags": [],
       "purchase_type": "guest",
       "min_purchase_quantity": 0,
       "max_purchase_quantity": 0,
       "stock_display_mode": "status",
-      "stock_display": "out_of_stock",
+      "stock_display": "low_stock",
       "stock_quantity_hidden": true,
       "fulfillment_type": "auto",
       "manual_form_schema": {},
       "manual_stock_available": 0,
-      "auto_stock_available": 0,
-      "stock_status": "out_of_stock",
-      "is_sold_out": true,
+      "auto_stock_available": 1,
+      "stock_status": "low_stock",
+      "is_sold_out": false,
       "payment_channel_ids": [
         2,
         1
@@ -991,13 +991,13 @@
           "price_amount": "1599.00",
           "manual_stock_total": 0,
           "manual_stock_sold": 0,
-          "auto_stock_available": 0,
+          "auto_stock_available": 1,
           "upstream_stock": 0,
-          "stock_status": "out_of_stock",
+          "stock_status": "low_stock",
           "stock_display_mode": "status",
-          "stock_display": "out_of_stock",
+          "stock_display": "low_stock",
           "stock_quantity_hidden": true,
-          "is_sold_out": true,
+          "is_sold_out": false,
           "is_active": true
         }
       ]
@@ -1035,21 +1035,21 @@
       },
       "price_amount": "799.00",
       "images": [
-        "/uploads/reseller/362/2026/11/b126205f-62a1-4871-9492-87e405431ef9.jpg"
+        "/uploads/reseller/362/2026/12/685e0abf-d4cc-433c-9e60-746a0e29dc61.webp"
       ],
       "tags": [],
       "purchase_type": "guest",
       "min_purchase_quantity": 0,
       "max_purchase_quantity": 0,
       "stock_display_mode": "status",
-      "stock_display": "out_of_stock",
+      "stock_display": "low_stock",
       "stock_quantity_hidden": true,
       "fulfillment_type": "auto",
       "manual_form_schema": {},
       "manual_stock_available": 0,
-      "auto_stock_available": 0,
-      "stock_status": "out_of_stock",
-      "is_sold_out": true,
+      "auto_stock_available": 1,
+      "stock_status": "low_stock",
+      "is_sold_out": false,
       "payment_channel_ids": [
         1,
         2
@@ -1073,13 +1073,13 @@
           "price_amount": "799.00",
           "manual_stock_total": 0,
           "manual_stock_sold": 0,
-          "auto_stock_available": 0,
+          "auto_stock_available": 1,
           "upstream_stock": 0,
-          "stock_status": "out_of_stock",
+          "stock_status": "low_stock",
           "stock_display_mode": "status",
-          "stock_display": "out_of_stock",
+          "stock_display": "low_stock",
           "stock_quantity_hidden": true,
-          "is_sold_out": true,
+          "is_sold_out": false,
           "is_active": true
         }
       ]
@@ -1117,20 +1117,20 @@
       },
       "price_amount": "9.90",
       "images": [
-        "/uploads/reseller/362/2026/09/23c83951-eeca-4d1a-979c-6162b69d5d3d.webp"
+        "/uploads/reseller/362/2026/12/6b0f59c8-a0dd-4aad-a3a1-f2b63a3f510b.webp"
       ],
       "tags": [],
       "purchase_type": "guest",
       "min_purchase_quantity": 1,
       "max_purchase_quantity": 0,
       "stock_display_mode": "status",
-      "stock_display": "in_stock",
+      "stock_display": "low_stock",
       "stock_quantity_hidden": true,
       "fulfillment_type": "auto",
       "manual_form_schema": {},
       "manual_stock_available": 0,
       "auto_stock_available": 1,
-      "stock_status": "in_stock",
+      "stock_status": "low_stock",
       "is_sold_out": false,
       "payment_channel_ids": [
         2,
@@ -1157,9 +1157,9 @@
           "manual_stock_sold": 0,
           "auto_stock_available": 1,
           "upstream_stock": 0,
-          "stock_status": "in_stock",
+          "stock_status": "low_stock",
           "stock_display_mode": "status",
-          "stock_display": "in_stock",
+          "stock_display": "low_stock",
           "stock_quantity_hidden": true,
           "is_sold_out": false,
           "is_active": true
@@ -1167,83 +1167,103 @@
       ]
     },
     {
-      "id": 13,
-      "category_id": 9,
-      "slug": "codex-invite-points",
+      "id": 9,
+      "category_id": 7,
+      "slug": "apple id",
       "seo_meta": {
         "description": {
           "en-US": "",
-          "zh-CN": "Codex 邀请好友赚点数服务，下单后根据指引自助获取专属邀请链接，分享给好友完成注册并使用后，符合平台条件即可获得点数奖励。流程清晰、操作便捷，具体奖励数量及到账时间以 Codex 平台规则为准。",
+          "zh-CN": "apple id\n",
           "zh-TW": ""
         },
         "keywords": {
           "en-US": "",
-          "zh-CN": "Codex邀请,Codex点数,Codex邀请码,Codex邀请好友,Codex推荐奖励,Codex积分,Codex点数获取,Codex专属邀请链接",
+          "zh-CN": "apple id ",
           "zh-TW": ""
         }
       },
       "title": {
         "en-US": "",
-        "zh-CN": "Codex 邀请好友送点数｜专属邀请邮箱",
+        "zh-CN": "美区/港区 Apple ID | 带密保 ｜独享耐用",
         "zh-TW": ""
       },
       "description": {
         "en-US": "",
-        "zh-CN": "Codex 邀请好友送点数｜专属邀请邮箱\n\n在线自助激活，点数秒到账\n\n奖励 250–1000 点，以账号实际奖励档位为准",
+        "zh-CN": "🇺🇸美区/港区 Apple ID\n\n✅ 带密保｜独享耐用",
         "zh-TW": ""
       },
       "content": {
         "en-US": "",
-        "zh-CN": "<h3>Codex 邀请好友赚点数</h3><p>通过专属邀请链接邀请好友加入并使用 Codex，完成平台规定的有效操作后，即可获得相应的点数奖励。购买后按照页面指引自助操作，流程简单，无需复杂设置。</p><p></p><p>⚡ <strong>流程清晰</strong>：购买后即可查看专属操作指引<br>🔗 <strong>自助激活</strong>：获取邀请链接后自行分享，无需提交账号密码<br>🎁 <strong>邀请有礼</strong>：好友完成注册并使用后，系统自动记录奖励<br>⏱️ <strong>在线到账</strong>：满足平台条件后自动发放，具体时间以系统为准<br>🛡️ <strong>安全省心</strong>：全程使用本人 Codex 账号及官方页面操作</p><h3>操作流程</h3><ol><li><p>选择商品并完成购买</p></li><li><p>根据订单说明获取专属邀请链接</p></li><li><p>将链接里面的邮箱复制进去codex 点击发送</p></li><li><p>然后回到网页点击我已发送&nbsp; 完成✅</p></li><li><p>平台审核有效后，点数自动发放至对应账号</p></li></ol>",
+        "zh-CN": "<h2>美区/港区 Apple ID｜带密保｜独享耐用</h2><p>适合需要下载美区/港区 App Store 应用、AI 工具及海外软件的用户。账号独立使用，配备密保信息，交付后可按说明登录使用，避免多人共享带来的频繁验证与异常风险。</p><p>✅ 独享账号，非多人共用<br>✅ 带完整密保信息，方便账号管理<br>✅ 可下载 ChatGPT、Claude、Grok、Gemini 等美区应用<br>✅ 适合长期使用，账号信息清晰<br>✅ 下单后自动发货，使用问题可联系客服</p><p><strong>温馨提示：</strong>仅用于 App Store 下载应用，请勿登录 iCloud、开启“查找”或存储个人隐私资料；建议首次登录后按照说明完善安全设置。</p>",
         "zh-TW": ""
       },
-      "price_amount": "4.90",
+      "price_amount": "29.90",
       "images": [
-        "/uploads/reseller/362/2026/09/a273a686-6738-4191-b654-749239bca727.webp"
+        "/uploads/reseller/362/2026/09/687b09da-478d-405a-bd87-38f31a478c52.webp"
       ],
       "tags": [],
       "purchase_type": "guest",
       "min_purchase_quantity": 0,
       "max_purchase_quantity": 0,
       "stock_display_mode": "status",
-      "stock_display": "out_of_stock",
+      "stock_display": "in_stock",
       "stock_quantity_hidden": true,
       "fulfillment_type": "auto",
       "manual_form_schema": {},
       "manual_stock_available": 0,
-      "auto_stock_available": 0,
-      "stock_status": "out_of_stock",
-      "is_sold_out": true,
+      "auto_stock_available": 1,
+      "stock_status": "in_stock",
+      "is_sold_out": false,
       "payment_channel_ids": [
         2,
         1
       ],
       "category": {
-        "id": 9,
+        "id": 7,
         "parent_id": 0,
-        "slug": "Codex",
+        "slug": "Apple id",
         "name": {
           "en-US": "",
-          "zh-CN": "🎟️ CODEX邀请点数",
+          "zh-CN": " Apple id",
           "zh-TW": ""
         },
         "sort_order": 0
       },
       "skus": [
         {
-          "id": 14,
-          "sku_code": "DEFAULT",
-          "spec_values": {},
-          "price_amount": "4.90",
+          "id": 9,
+          "sku_code": "美区ID",
+          "spec_values": {
+            "zh-CN": "美区"
+          },
+          "price_amount": "29.90",
           "manual_stock_total": 0,
           "manual_stock_sold": 0,
-          "auto_stock_available": 0,
+          "auto_stock_available": 1,
           "upstream_stock": 0,
-          "stock_status": "out_of_stock",
+          "stock_status": "in_stock",
           "stock_display_mode": "status",
-          "stock_display": "out_of_stock",
+          "stock_display": "in_stock",
           "stock_quantity_hidden": true,
-          "is_sold_out": true,
+          "is_sold_out": false,
+          "is_active": true
+        },
+        {
+          "id": 10,
+          "sku_code": "港区ID",
+          "spec_values": {
+            "zh-CN": "港区"
+          },
+          "price_amount": "29.90",
+          "manual_stock_total": 0,
+          "manual_stock_sold": 0,
+          "auto_stock_available": 1,
+          "upstream_stock": 0,
+          "stock_status": "in_stock",
+          "stock_display_mode": "status",
+          "stock_display": "in_stock",
+          "stock_quantity_hidden": true,
+          "is_sold_out": false,
           "is_active": true
         }
       ]
