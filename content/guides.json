@@ -117,7 +117,12 @@
       "color": "#10a37f",
       "category": "cli",
       "tag": "编程 Agent · 对话旗舰",
-      "platforms": ["macOS", "Win", "CLI", "Web"],
+      "platforms": [
+        "macOS",
+        "Win",
+        "CLI",
+        "Web"
+      ],
       "url": "https://chatgpt.com/",
       "download_url": "https://chatgpt.com/download/",
       "download_label": "官网下载",
@@ -134,7 +139,12 @@
       "color": "#d97757",
       "category": "cli",
       "tag": "代码推理 · 终端 Agent",
-      "platforms": ["macOS", "Win", "CLI", "Web"],
+      "platforms": [
+        "macOS",
+        "Win",
+        "CLI",
+        "Web"
+      ],
       "url": "https://claude.ai/",
       "download_url": "https://claude.ai/download",
       "download_label": "官网下载",
@@ -151,7 +161,11 @@
       "color": "#1d5cff",
       "category": "ide",
       "tag": "Google 智能体 IDE",
-      "platforms": ["macOS", "Win", "Linux"],
+      "platforms": [
+        "macOS",
+        "Win",
+        "Linux"
+      ],
       "url": "https://antigravity.google/",
       "download_url": "https://antigravity.google/download",
       "download_label": "官网下载",
@@ -168,7 +182,11 @@
       "color": "#2563eb",
       "category": "chat",
       "tag": "多模态 · 超长上下文",
-      "platforms": ["Web", "iOS", "Android"],
+      "platforms": [
+        "Web",
+        "iOS",
+        "Android"
+      ],
       "url": "https://gemini.google.com/",
       "download_url": "https://gemini.google.com/app",
       "download_label": "打开网页版",
@@ -185,7 +203,11 @@
       "color": "#1d1d1f",
       "category": "ide",
       "tag": "AI IDE 编程 Agent",
-      "platforms": ["macOS", "Win", "Linux"],
+      "platforms": [
+        "macOS",
+        "Win",
+        "Linux"
+      ],
       "url": "https://cursor.com/",
       "download_url": "https://cursor.com/download",
       "download_label": "官网下载",
@@ -202,7 +224,11 @@
       "color": "#0d9488",
       "category": "ide",
       "tag": "全流程编程 Agent",
-      "platforms": ["macOS", "Win", "Linux"],
+      "platforms": [
+        "macOS",
+        "Win",
+        "Linux"
+      ],
       "url": "https://windsurf.com/",
       "download_url": "https://windsurf.com/download",
       "download_label": "官网下载",
@@ -219,7 +245,11 @@
       "color": "#334155",
       "category": "ide",
       "tag": "VS Code 原生 Agent",
-      "platforms": ["VS Code", "JetBrains", "CLI"],
+      "platforms": [
+        "VS Code",
+        "JetBrains",
+        "CLI"
+      ],
       "url": "https://github.com/features/copilot",
       "download_url": "https://code.visualstudio.com/download",
       "download_label": "下载 VS Code",
@@ -236,7 +266,10 @@
       "color": "#e11d48",
       "category": "ide",
       "tag": "中文友好 AI IDE",
-      "platforms": ["macOS", "Win"],
+      "platforms": [
+        "macOS",
+        "Win"
+      ],
       "url": "https://www.trae.ai/",
       "download_url": "https://www.trae.ai/download",
       "download_label": "官网下载",
@@ -253,7 +286,11 @@
       "color": "#4f46e5",
       "category": "ide",
       "tag": "极速 Rust AI 编辑器",
-      "platforms": ["macOS", "Linux", "Win"],
+      "platforms": [
+        "macOS",
+        "Linux",
+        "Win"
+      ],
       "url": "https://zed.dev/",
       "download_url": "https://zed.dev/download",
       "download_label": "官网下载",
@@ -270,7 +307,11 @@
       "color": "#0284c7",
       "category": "cli",
       "tag": "AI 终端 Agent",
-      "platforms": ["macOS", "Win", "Linux"],
+      "platforms": [
+        "macOS",
+        "Win",
+        "Linux"
+      ],
       "url": "https://www.warp.dev/",
       "download_url": "https://www.warp.dev/download",
       "download_label": "官网下载",
@@ -287,7 +328,12 @@
       "color": "#0e7490",
       "category": "chat",
       "tag": "AI 搜索研究客户端",
-      "platforms": ["Web", "macOS", "Win", "App"],
+      "platforms": [
+        "Web",
+        "macOS",
+        "Win",
+        "App"
+      ],
       "url": "https://www.perplexity.ai/",
       "download_url": "https://www.perplexity.ai/download",
       "download_label": "官网下载",
@@ -304,7 +350,11 @@
       "color": "#0f172a",
       "category": "chat",
       "tag": "实时检索 · xAI",
-      "platforms": ["Web", "iOS", "Android"],
+      "platforms": [
+        "Web",
+        "iOS",
+        "Android"
+      ],
       "url": "https://grok.com/",
       "download_url": "https://grok.com/download",
       "download_label": "获取客户端",
@@ -317,6 +367,90 @@
     }
   ],
   "guides": [
+    {
+      "slug": "warranty-after-sales-guide",
+      "tag": "质保售后",
+      "title": "AI 订阅直充质保是什么意思？未到账、掉订阅怎么售后处理",
+      "meta_description": "买 ChatGPT Plus、Pro 直充时说的质保到底保什么？未到账、掉订阅、重复下单分别怎么处理、要准备什么凭证、哪些情况不在质保内，一篇讲清下单前该确认的售后规则。",
+      "summary": "质保不是一句口号：它保的是订阅在约定周期内正常到账和使用。未到账、掉订阅、自己操作失误，处理方式完全不同，下单前先分清。",
+      "quick_answer": "直充质保通常指：在你购买的订阅周期内，如果订阅没有成功开通到你的账号，或开通后非因你自身原因中途失效，商家负责补开、修复或按约定退款。质保不等于承诺账号永不被封，也不保你自己改邮箱、违反平台规则、重复下单造成的损失。遇到问题先保留订单号和付款凭证、截图账号订阅状态，再联系售后，不要重复付款。",
+      "related_group": "chatgpt",
+      "sections": [
+        {
+          "h2": "质保到底保什么：先看清三件事",
+          "paragraphs": [
+            "买直充时最容易误解的，就是把「全程质保」理解成「什么都保」。实际上质保的范围通常由三件事决定：保多久、保什么情况、怎么赔。保多久一般对应你买的订阅周期，例如买一个月 Plus，质保就覆盖这一个月内的开通与使用；到期后自然降回免费版，不属于质保问题。",
+            "保什么情况，核心是商家交付环节出的问题：付款后订阅没有开通到你填的账号、开通的档位或时长与下单不一致、订阅在周期内非因用户原因被撤销或失效。怎么赔则看商家规则，常见是优先补开或修复，修不好再按剩余天数或约定方式退款，具体以商品详情页和下单页说明为准。",
+            "本站合作店铺 vipai.pro 的商品页会标注质保与续费说明，例如菲区 Plus 目前 ¥136/月、标注全程质保支持次月续费（价格库存以商品页当天显示为准）。下单前把这几行看完，比事后扯皮重要得多。"
+          ]
+        },
+        {
+          "h2": "付款后未到账：先排查再找售后",
+          "list": [
+            "先确认账号对不对：直充是充到你下单时填的邮箱对应账号，登录时用错邮箱（例如平时用 Google 登录、下单填了另一个邮箱）是最常见的「未到账」假象。退出后用下单邮箱重新登录，再看订阅状态。",
+            "给系统一点时间：正常开通一般很快，但高峰或官方接口波动时可能延迟。先查订单状态是已完成还是处理中，处理中就等一等，不要重复下单付款。",
+            "截图留证：把订单号、付款凭证、账号订阅页截图（显示免费版或到期日）保存好。联系售后时一次发齐，处理速度会快很多。",
+            "不要自己反复尝试绑卡开通：未到账时自己再去官方绑卡订阅，可能造成双重订阅和重复扣费，后续退款更麻烦。"
+          ]
+        },
+        {
+          "h2": "用了一段时间掉订阅：分清原因",
+          "paragraphs": [
+            "掉订阅指的是周期没到、账号却变回免费版。先看官方订阅页的到期日和状态：如果到期日还没到但功能没了，截图保存，这是售后处理的主要依据。",
+            "常见原因有几类：一是上游订阅被官方撤销或退款，商家需要补开；二是账号被官方风控或封禁，这时订阅还在但账号用不了，处理方式和补开完全不同；三是用户自己在官方后台取消了订阅、换了账号登录，属于操作问题。分清原因，售后才能对症处理。",
+            "需要说明的是：任何渠道都不能承诺 100% 不封号，质保也不等于封号包赔。用自己账号直充的好处是账号归你，出现风控时能走官方找回和申诉；同时质保期内交付环节的问题有商家兜底补开或按约处理。"
+          ]
+        },
+        {
+          "h2": "哪些情况通常不在质保内",
+          "list": [
+            "自己违反平台规则导致的封号，例如滥用、批量注册、违规内容等，官方处罚不属于商家交付问题。",
+            "下单填错邮箱、充到另一个账号：订阅已经开通到你填的账号，无法转移，填之前务必核对。",
+            "未到期重复下单：已有订阅时又买一个月，可能覆盖或顺延以官方规则为准，重复购买前先问客服确认。",
+            "改邮箱、改密码后自己登不上，或把账号借给多人共用触发风控，这类账号管理问题不在质保范围。",
+            "到期后没续费自然降级：这是正常结束，不是掉订阅，原号续费即可。"
+          ]
+        },
+        {
+          "h2": "找售后时一次说清这四样",
+          "list": [
+            "订单号和下单时间、买的是哪个商品（例如菲区 Plus 月卡）。",
+            "下单填写的邮箱（就是要开通订阅的那个账号邮箱）。",
+            "问题截图：订阅状态页、到期日、报错提示，带上时间更好。",
+            "你已经试过什么：是否换邮箱登录确认过、等了多久，避免售后重复让你排查。",
+            "把这四样一次发齐，售后不用反复追问，补开或退款的判断也更快。切记不要把账号密码发给任何人，正规直充不需要你的密码。"
+          ]
+        },
+        {
+          "h2": "下单前检查表：把售后规则看在前面",
+          "list": [
+            "商品页是否写明质保时长和范围、是否支持原号续费。",
+            "自己的账号当前是免费版还是已有订阅，到期日是哪天，避免重复下单。",
+            "下单邮箱和平时登录邮箱是否一致，复制粘贴时有没有多空格。",
+            "价格是否对得上成本账：Plus 官方价每月 20 美元，远低于折算价的渠道，质保往往无从谈起。",
+            "保存好订单号和付款凭证，质保期内都用得上。"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "q": "直充质保是不是保证账号永不封号？",
+          "a": "不是。质保保的是商家交付的订阅在周期内正常开通和使用，未到账或非用户原因掉订阅由商家补开或按约处理；账号是否被官方风控还取决于使用环境和是否违反规则，任何渠道都不能承诺 100% 不封。"
+        },
+        {
+          "q": "付款后多久没到账可以找售后？",
+          "a": "先确认登录的是下单邮箱对应账号、订单状态已完成。高峰时开通可能延迟一段时间；超过商品页标注的到账时间还没开通，就带订单号和订阅页截图联系售后，不要重复付款。"
+        },
+        {
+          "q": "掉订阅了能退款吗？",
+          "a": "先分清原因：商家交付环节的问题优先补开修复，修不好按商家规则和剩余天数处理；自己取消订阅、填错邮箱、违反规则被封等情况通常不在退款范围。具体以商品详情页说明为准。"
+        },
+        {
+          "q": "售后会不会要我的账号密码？",
+          "a": "正规直充不需要密码，只需要下单邮箱和订单信息。任何索要密码、验证码的都要警惕，不要提供。"
+        }
+      ]
+    },
     {
       "slug": "direct-charge-vs-ready-account",
       "tag": "购前避坑",
