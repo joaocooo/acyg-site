@@ -1321,7 +1321,9 @@ def render_product_page(
         "name": t(p["title"], lang),
         "description": t(p["summary"], lang),
         "sku": f"vipai-{p['id']}",
-        "category": t(group_label(p["group"], lang), lang),
+        # No "category": own group labels (e.g. "ChatGPT 订阅") are not in
+        # Google's product taxonomy and GSC flags them as invalid values
+        # (2026-12-29). The field is optional; Google auto-categorizes.
         "brand": {"@type": "Brand", "name": t("AI 极速补给站", lang)},
         "offers": {
             "@type": "Offer",
