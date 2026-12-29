@@ -1,7 +1,7 @@
 # AI 极速补给站｜ChatGPT Plus / Pro · Gemini Ultra · Claude API · Codex 导购目录
 
 > 🌐 **在线目录与 3 秒选型器**：[https://www.acyg.cc/](https://www.acyg.cc/) ｜ **繁體中文版**：[https://www.acyg.cc/zh-tw/](https://www.acyg.cc/zh-tw/) ｜ **Telegram 补货频道**：[@vipaipro](https://t.me/vipaipro)
-> 📅 最近目录同步：`2026-12-28`（当前 **13/13** 款现货可拍，实时售价与库存以 [vipai.pro](https://www.vipai.pro/products?utm_source=acyg&utm_medium=referral&utm_campaign=github_readme) 结算页为准）
+> 📅 最近目录同步：`2026-12-29`（当前 **13/13** 款现货可拍，实时售价与库存以 [vipai.pro](https://www.vipai.pro/products?utm_source=acyg&utm_medium=referral&utm_campaign=github_readme) 结算页为准）
 
 免海外信用卡，集中对比 **ChatGPT Plus / Pro（5x·20x·50x）**、**Gemini Ultra（5x·20x）**、**Claude API 满血中转** 与 **Codex 美国接码** 的区服规则、续费条件与防封避坑方案。
 
@@ -32,8 +32,9 @@
 - [**12 个主流 AI Agent 官网导航**](https://www.acyg.cc/agents/)：OpenAI Codex / ChatGPT、Claude / Claude Code、Google Antigravity、Google Gemini、Cursor、Windsurf、GitHub Copilot、Trae 等正版官方入口与配套订阅
 - [**AI 省钱算账器 & 报错诊断台**](https://www.acyg.cc/tools/)：10 秒算清 Plus/Pro/API 真实差价，点选英文报错原话立即获取排障步骤
 
-## 三、高频避坑与排障指南（共 19 篇）
+## 三、高频避坑与排障指南（共 20 篇）
 
+- **[防封指南]** [Claude Desktop 设备检查被官方承认：多账号同机登录，风控要按更严算](https://www.acyg.cc/guide/claude-desktop-device-check-guide/) — 官方承认这是一次抓账号农场与转售的测试、已关闭，单账号正常使用不用做任何事；但多账号同机轮流登录桌面端的关联信号值得重视，风控按更严口径估。
 - **[购前避坑]** [美区 Apple ID 怎么下载 ChatGPT、Claude？只登 App Store 的避坑指南](https://www.acyg.cc/guide/us-apple-id-download-chatgpt-guide/) — 美区 Apple ID 是用来下载海外应用的工具号，不是你的主力账号。只在 App Store 登录、绝不登 iCloud，拿到先改密保，应用下好就可以切回自己的账号。
 - **[质保售后]** [AI 订阅直充质保是什么意思？未到账、掉订阅怎么售后处理](https://www.acyg.cc/guide/warranty-after-sales-guide/) — 质保不是一句口号：它保的是订阅在约定周期内正常到账和使用。未到账、掉订阅、自己操作失误，处理方式完全不同，下单前先分清。
 - **[购前避坑]** [ChatGPT Plus 直充、成品号、共享席位有什么区别？购前避坑对比](https://www.acyg.cc/guide/direct-charge-vs-ready-account/) — 同样写着 Plus 月卡，直充、成品号、共享席位是三种完全不同的东西：区别不在模型，而在账号归谁、数据安不安全、到期能不能续。
