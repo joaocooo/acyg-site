@@ -46,10 +46,15 @@ def render_errors_index_page(
     platforms = errors_cfg.get("platforms") or []
     errors_list = errors_cfg.get("errors") or []
 
+    plat_counts: dict[str, int] = {"all": len(errors_list)}
+    for err in errors_list:
+        pk = err.get("platform", "chatgpt")
+        plat_counts[pk] = plat_counts.get(pk, 0) + 1
+
     tabs_html = "".join(
-        f'<button type="button" class="seg-btn{" active" if idx == 0 else ""}" '
+        f'<button type="button" class="filter-tab{" active" if idx == 0 else ""}" '
         f'role="tab" aria-selected="{"true" if idx == 0 else "false"}" '
-        f'data-error-filter="{html.escape(pl["key"], quote=True)}">{esc(pl["label"], lang)}</button>'
+        f'data-error-filter="{html.escape(pl["key"], quote=True)}">{esc(pl["label"], lang)} ({plat_counts.get(pl["key"], 0)})</button>'
         for idx, pl in enumerate(platforms)
     )
 
@@ -142,18 +147,15 @@ def render_errors_index_page(
             <span class="seg-blob" aria-hidden="true"></span>
             {tabs_html}
           </div>
-          <div class="catalog-toolbar-right">
-            <label class="search-box" aria-label="{esc('搜索英文报错或错误码', lang)}">
-              <span class="search-ico">{UI_SVGS['search']}</span>
-              <input id="error-search" type="search" placeholder="{esc('粘贴报错原话，如 declined / 429 / disabled / 1020…', lang)}" autocomplete="off">
-            </label>
+          <div class="search-box">
+            <input id="error-search" type="search" placeholder="{esc('搜报错原话：declined / 429 / disabled…', lang)}" aria-label="{esc('搜索英文报错或错误码', lang)}" autocomplete="off">
           </div>
         </div>
 
         <div class="error-grid" id="error-grid">
           {cards_html}
         </div>
-        <div class="empty-notice" id="error-empty" style="display:none">
+        <div class="empty-state" id="error-empty" style="display:none">
           <p>{esc('没有找到完全匹配的报错词条。试试缩减关键词（如只搜 429、declined、phone 或 country），或前往免费诊断台排查。', lang)}</p>
           <a class="btn btn-outline btn-sm" href="{url_for('/tools/', lang)}#error-diag">{esc('打开 3 秒交互诊断台', lang)}</a>
         </div>
