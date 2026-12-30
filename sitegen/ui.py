@@ -421,12 +421,14 @@ def render_shell(
             <li><a href="{html.escape(with_utm(AFTER_SALES_URL, 'footer_nav'), quote=True)}" target="_blank" rel="noopener">{esc('售后说明与保障 ↗', lang)}</a></li>
             <li><a href="{TG_CHANNEL_URL}" target="_blank" rel="noopener">{esc('Telegram 每日上新频道 @vipaipro ↗', lang)}</a></li>
             <li><a href="{TG_SUPPORT_URL}" target="_blank" rel="noopener">{esc('Telegram 在线客服 ↗', lang)}</a></li>
+            <li><a href="{url_for('/links/', lang)}">{esc('友链与收录合作', lang)}</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
         <span>{esc(f'商品目录同步日期：{updated_date} · 实时售价与库存以 vipai.pro 结算页为准', lang)}</span>
         <span>
+          <a href="{url_for('/links/', lang)}">{esc('友链合作', lang)}</a> ·
           <a href="/feed.xml">RSS</a> ·
           <a href="/llms.txt">llms.txt</a> ·
           <a href="{html.escape(with_utm(TERMS_URL, 'footer_legal'), quote=True)}" target="_blank" rel="noopener">{esc('服务条款', lang)}</a> ·

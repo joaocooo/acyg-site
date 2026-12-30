@@ -1940,6 +1940,216 @@ def render_tools_page(
         extra_script=extra_js,
     )
 
+def render_links_page(
+    links_cfg: dict[str, Any],
+    products: list[dict[str, Any]],
+    lang: str,
+    base_url: str,
+    updated_date: str,
+) -> str:
+    rel_path = "/links/"
+    profile = links_cfg.get("site_profile") or {}
+    partners = links_cfg.get("partner_links") or []
+    rules = links_cfg.get("exchange_rules") or []
+
+    site_name = str(profile.get("name") or "AI 极速补给站")
+    site_url = str(profile.get("url") or base_url.rstrip("/") + "/")
+    tools_url = str(profile.get("tools_url") or base_url.rstrip("/") + "/tools/")
+    agents_url = str(profile.get("agents_url") or base_url.rstrip("/") + "/agents/")
+    logo_url = str(profile.get("logo") or base_url.rstrip("/") + "/assets/favicon.svg")
+    og_url = str(profile.get("og_image") or base_url.rstrip("/") + "/assets/og-card.png")
+    short_desc = str(profile.get("short_desc") or "")
+    tools_desc_zh = str(profile.get("tools_desc_zh") or "")
+    tools_desc_en = str(profile.get("tools_desc_en") or "")
+    backlink_html = str(profile.get("backlink_html") or "")
+
+    partner_cards_parts: list[str] = []
+    for item in partners:
+        host = item["url"].split("//", 1)[-1].split("/", 1)[0].split("?", 1)[0]
+        partner_cards_parts.append(
+            f"""<article class="link-card">
+              <div class="link-card-head">
+                <span class="guide-tag">{esc(item.get('tag', '合作站点'), lang)}</span>
+                <span class="agent-domain notranslate" translate="no">{html.escape(host)}</span>
+              </div>
+              <h3><a href="{html.escape(item['url'], quote=True)}" target="_blank" rel="noopener">{esc(item['name'], lang)}</a></h3>
+              <p>{esc(item['desc'], lang)}</p>
+              <a class="link-card-foot" href="{html.escape(item['url'], quote=True)}" target="_blank" rel="noopener">{esc('访问站点 ↗', lang)}</a>
+            </article>"""
+        )
+
+    partner_cards_parts.append(
+        f"""<article class="link-card link-card-cta">
+          <div class="link-card-head">
+            <span class="guide-tag">{esc('虚位以待', lang)}</span>
+            <span class="agent-domain">{esc('开放互换', lang)}</span>
+          </div>
+          <h3>{esc('申请互换友链 / 导航收录', lang)}</h3>
+          <p>{esc('欢迎 AI 工具导航、开发者博客、效率社区与合规发卡比价站联系互换，核验连通后同步上线。', lang)}</p>
+          <a class="btn btn-primary btn-sm" href="{TG_SUPPORT_URL}" target="_blank" rel="noopener">{esc('Telegram 联系站长 ↗', lang)}</a>
+        </article>"""
+    )
+    partner_cards_html = "".join(partner_cards_parts)
+
+    def _kit_row(label: str, value: str, *, is_code: bool = False, copy_val: str | None = None, lang_fix: bool = True) -> str:
+        raw_copy = value if copy_val is None else copy_val
+        val_display = html.escape(t(value, lang) if lang_fix else value)
+        val_cls = "kit-value kit-code notranslate" if is_code else "kit-value"
+        translate_attr = ' translate="no"' if (is_code or not lang_fix) else ""
+        return (
+            f'<div class="kit-row">'
+            f'<div class="kit-label">{esc(label, lang)}</div>'
+            f'<div class="kit-content">'
+            f'<div class="{val_cls}"{translate_attr}>{val_display}</div>'
+            f'<button type="button" class="btn btn-soft btn-sm copy-inline-btn" '
+            f'data-copy-text="{html.escape(t(raw_copy, lang) if lang_fix else raw_copy, quote=True)}" '
+            f'data-copy-done="{esc("已复制", lang)}">{esc("复制", lang)}</button>'
+            f'</div>'
+            f'</div>'
+        )
+
+    main_kit_html = "".join(
+        [
+            _kit_row("网站名称", site_name, lang_fix=True),
+            _kit_row("主站链接", site_url, is_code=True, lang_fix=False),
+            _kit_row("站点图标", logo_url, is_code=True, lang_fix=False),
+            _kit_row("横版封面", og_url, is_code=True, lang_fix=False),
+            _kit_row("中文简介", short_desc, lang_fix=True),
+            _kit_row("友链 HTML 代码", backlink_html, is_code=True, lang_fix=False),
+        ]
+    )
+
+    tools_kit_html = "".join(
+        [
+            _kit_row("工具页链接", tools_url, is_code=True, lang_fix=False),
+            _kit_row("导航页链接", agents_url, is_code=True, lang_fix=False),
+            _kit_row("中文简介（推工具页）", tools_desc_zh, lang_fix=True),
+            _kit_row("英文简介（海外目录）", tools_desc_en, is_code=True, lang_fix=False),
+        ]
+    )
+
+    rules_html = "".join(f"<li>{esc(r, lang)}</li>" for r in rules)
+
+    body = f"""
+    <div class="container">
+      <nav class="breadcrumb" aria-label="{esc('面包屑导航', lang)}">
+        <a href="{url_for('/', lang)}">{esc('首页', lang)}</a> /
+        <span>{esc('友链与收录合作', lang)}</span>
+      </nav>
+    </div>
+
+    <section class="hero" style="padding-top:10px">
+      <div class="container">
+        <div class="hero-card" style="grid-template-columns:1fr">
+          <div>
+            <div class="hero-badge"><span class="dot-live"></span><span>{esc('开放友链互换 · 欢迎导航站收录合作', lang)}</span></div>
+            <h1>{esc('友情链接与网站收录合作', lang)}</h1>
+            <p class="hero-desc">{esc('欢迎各类 AI 工具导航、开发者博客、发卡/比价导航与技术社区互换友链或收录本站免费工具页。下方已备好全套收录信息与回链代码，一键复制即可提交。', lang)}</p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="{TG_SUPPORT_URL}" target="_blank" rel="noopener">{esc('申请换链 / 收录合作 ↗', lang)}</a>
+              <a class="btn btn-soft" href="#site-kit">{esc('复制本站收录资料', lang)}</a>
+              <a class="btn btn-outline" href="{url_for('/tools/', lang)}">{esc('查看免费工具页', lang)}</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="partners">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>{esc('合作站点与官方通道', lang)}</h2>
+            <p>{esc('当前仅展示已核验的真实合作入口与官方频道，优质第三方友链持续开放申请中。', lang)}</p>
+          </div>
+        </div>
+        <div class="links-grid">{partner_cards_html}</div>
+      </div>
+    </section>
+
+    <section class="section" id="site-kit">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>{esc('本站收录资料（一键复制）', lang)}</h2>
+            <p>{esc('投发卡/比价导航请用左侧主站资料；投国内外 AI 工具导航或 GitHub Awesome 列表建议用右侧免费工具页资料，过审率更高。', lang)}</p>
+          </div>
+        </div>
+        <div class="kit-grid">
+          <div class="kit-card">
+            <h3>{esc('发卡导航 / AI 导购目录收录资料', lang)}</h3>
+            <p class="kit-sub">{esc('适合垂直发卡导航、AI 订阅比价平台及同行博客友链互换。', lang)}</p>
+            {main_kit_html}
+          </div>
+          <div class="kit-card">
+            <h3>{esc('海外 / 开发者 AI 工具导航收录资料', lang)}</h3>
+            <p class="kit-sub">{esc('主推免费免登录省钱算账器与报错诊断台（/tools/），减少审核阻力。', lang)}</p>
+            {tools_kit_html}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="exchange-rules">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>{esc('友链互换与收录说明', lang)}</h2>
+            <p>{esc('遵循对等、透明、长期稳定的互链原则，保证双方站点收录质量。', lang)}</p>
+          </div>
+        </div>
+        <div class="kit-grid">
+          <div class="kit-card">
+            <h3>{esc('收录与换链要求', lang)}</h3>
+            <ul class="rules-list">{rules_html}</ul>
+          </div>
+          <div class="kit-card">
+            <h3>{esc('3 步完成申请', lang)}</h3>
+            <ol class="rules-list">
+              <li>{esc('先在贵站挂上上方本站链接，或完成目录收录页面准备。', lang)}</li>
+              <li>{esc('通过 Telegram 联系站长，发送贵站名称、网址、简介与友链页面地址。', lang)}</li>
+              <li>{esc('核验连通性与内容合规后，将在下一次目录同步时把贵站更新至本页。', lang)}</li>
+            </ol>
+            <div style="margin-top:16px">
+              <a class="btn btn-tg btn-sm" href="{TG_SUPPORT_URL}" target="_blank" rel="noopener">{esc('Telegram 联系申请 ↗', lang)}</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {render_channel_banner(lang)}
+    """
+
+    page_url = base_url.rstrip("/") + url_for(rel_path, lang)
+    web_ld = {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": t("友情链接与网站收录合作", lang),
+        "description": t("AI 极速补给站（acyg.cc）官方友链互换、收录元信息与回链代码页面。", lang),
+        "url": page_url,
+    }
+    crumb_ld = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": t("首页", lang), "item": base_url.rstrip("/") + url_for("/", lang)},
+            {"@type": "ListItem", "position": 2, "name": t("友链与收录合作", lang), "item": page_url},
+        ],
+    }
+
+    return render_shell(
+        lang=lang,
+        rel_path=rel_path,
+        title="友链与收录合作｜AI 极速补给站 acyg.cc",
+        meta_desc="AI 极速补给站（www.acyg.cc）友情链接互换、导航收录资料一键复制与回链代码，欢迎 AI 工具导航、发卡比价站与技术博客合作。",
+        base_url=base_url,
+        active_nav="links",
+        body_html=body,
+        json_lds=[web_ld, crumb_ld],
+        updated_date=updated_date,
+    )
+
 def render_404_page(base_url: str, updated_date: str) -> str:
     body = f"""
     <section class="section">

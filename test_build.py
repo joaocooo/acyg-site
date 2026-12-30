@@ -35,6 +35,8 @@ def main() -> int:
         "zh-tw/agents/index.html",
         "tools/index.html",
         "zh-tw/tools/index.html",
+        "links/index.html",
+        "zh-tw/links/index.html",
         "assets/favicon.svg",
         "assets/og-card.png",
     ):
@@ -66,6 +68,11 @@ def main() -> int:
                 errors.append(f"{tf}: missing interactive calculator or diagnostic payload")
             if re.search(r'id="diag-cause">\s*</span>', t_txt) or re.search(r'id="diag-steps">\s*</ul>', t_txt):
                 errors.append(f"{tf}: diagnostic default content is empty for non-JS crawlers")
+    for lf in ("links/index.html", "zh-tw/links/index.html"):
+        if (DIST / lf).exists():
+            l_txt = (DIST / lf).read_text(encoding="utf-8")
+            if "data-copy-text" not in l_txt or 'id="site-kit"' not in l_txt:
+                errors.append(f"{lf}: missing data-copy-text or site-kit section")
     if (DIST / "feed.xml").exists():
         try:
             feed_root = ET.fromstring((DIST / "feed.xml").read_text(encoding="utf-8"))

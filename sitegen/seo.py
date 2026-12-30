@@ -245,6 +245,7 @@ def build_llms_txt(
         f"- [主流 AI Agent 官网导航]({b}/agents/): 收录 {len(guides_cfg.get('agents', []))} 个主流编程与通用 AI Agent 正版官网、下载页与站内配套订阅入口",
         f"- [免费省钱算账与报错诊断台]({b}/tools/): 在线对比 ChatGPT/Claude/Gemini 官方价与渠道差价，交互排查拒付、接码、封号与降智问题",
         f"- [避坑指南中心]({b}/guides/): 银行卡被拒排查、原号续费、档位对比、防封与游客查单实操教程",
+        f"- [友链与收录合作]({b}/links/): 站点收录元信息、回链代码与友链互换合作入口",
     ]
     for hub in guides_cfg["hubs"]:
         lines.append(f"- [{hub['nav_label']} 专区]({b}/{hub['slug']}/): {hub['meta_description']}")

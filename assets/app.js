@@ -543,10 +543,84 @@
     });
   });
 
+  // 9b. One-Click Copy for arbitrary partner/submission snippets (/links/)
+  document.querySelectorAll("[data-copy-text]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var text = btn.getAttribute("data-copy-text") || "";
+      if (!text) return;
+      var orig = btn.getAttribute("data-copy-orig") || btn.textContent;
+      btn.setAttribute("data-copy-orig", orig);
+      var doneText = btn.getAttribute("data-copy-done") || "已复制";
+      function markDone() {
+        trackEvent("copy_partner_snippet");
+        btn.textContent = doneText;
+        setTimeout(function () {
+          btn.textContent = orig;
+        }, 2000);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(markDone, function () {
+          window.prompt("复制内容：", text);
+        });
+      } else {
+        window.prompt("复制内容：", text);
+      }
+    });
+  });
+
+  // 10. Inbound Referral Channel Capture & Outbound vipai.pro Attribution
+  var refSrc = "";
+  try {
+    if (window.URLSearchParams) {
+      var refParams = new URLSearchParams(window.location.search);
+      var rawRef = (refParams.get("utm_source") || refParams.get("ref") || "").trim().toLowerCase();
+      if (/^[a-z0-9_-]{1,32}$/.test(rawRef) && rawRef !== "acyg") {
+        refSrc = rawRef;
+        window.sessionStorage.setItem("acyg_ref_src", refSrc);
+      } else {
+        var savedRef = (window.sessionStorage.getItem("acyg_ref_src") || "").trim().toLowerCase();
+        if (/^[a-z0-9_-]{1,32}$/.test(savedRef) && savedRef !== "acyg") {
+          refSrc = savedRef;
+        }
+      }
+    }
+  } catch (err) {}
+
+  function decorateVipaiUrl(rawHref, src) {
+    if (!src || !rawHref || rawHref.indexOf("https://www.vipai.pro/") !== 0) return rawHref;
+    try {
+      var parsed = new URL(rawHref);
+      if (!parsed.searchParams.has("utm_content")) {
+        parsed.searchParams.set("utm_content", "in_" + src);
+        return parsed.toString();
+      }
+    } catch (err) {}
+    return rawHref;
+  }
+
+  if (refSrc) {
+    if (typeof window.clarity === "function") {
+      try {
+        window.clarity("set", "inbound_channel", refSrc);
+      } catch (err) {}
+    }
+    document.querySelectorAll('a[href*="vipai.pro/"]').forEach(function (a) {
+      var nextHref = decorateVipaiUrl(a.getAttribute("href") || "", refSrc);
+      if (nextHref) a.setAttribute("href", nextHref);
+    });
+  }
+
   document.addEventListener("click", function (e) {
     var link = e.target && e.target.closest ? e.target.closest("a[href]") : null;
     if (!link) return;
     var href = link.getAttribute("href") || "";
+    if (refSrc && href.indexOf("https://www.vipai.pro/") === 0) {
+      var nextHref = decorateVipaiUrl(href, refSrc);
+      if (nextHref !== href) {
+        link.setAttribute("href", nextHref);
+        href = nextHref;
+      }
+    }
     if (link.classList.contains("agent-companion")) {
       trackEvent("click_agent_companion");
     } else if (link.closest(".agent-actions")) {

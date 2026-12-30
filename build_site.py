@@ -21,7 +21,7 @@ from pathlib import Path
 from typing import Any
 
 from sitegen.catalog import load_catalog, normalize_products
-from sitegen.config import ASSETS_DIR, DEFAULT_DIST, GUIDES_PATH, IMAGE_CACHE_DIR, ROOT
+from sitegen.config import ASSETS_DIR, DEFAULT_DIST, GUIDES_PATH, IMAGE_CACHE_DIR, LINKS_PATH, ROOT
 from sitegen.pages import (
     render_404_page,
     render_agents_page,
@@ -29,6 +29,7 @@ from sitegen.pages import (
     render_guides_index_page,
     render_home_page,
     render_hub_page,
+    render_links_page,
     render_product_page,
     render_tools_page,
 )
@@ -60,9 +61,10 @@ def build_site(
         raise RuntimeError("过滤后有效商品为 0，已中止覆盖 dist/")
 
     guides_cfg = json.loads(GUIDES_PATH.read_text(encoding="utf-8"))
+    links_cfg = json.loads(LINKS_PATH.read_text(encoding="utf-8"))
     updated_date = str(snapshot.get("fetched_at") or "")[:10] or dt.date.today().isoformat()
 
-    rel_paths: list[str] = ["/", "/agents/", "/tools/", "/guides/"]
+    rel_paths: list[str] = ["/", "/agents/", "/tools/", "/guides/", "/links/"]
     for hub in guides_cfg["hubs"]:
         rel_paths.append(f"/{hub['slug']}/")
     for p in products:
@@ -100,6 +102,11 @@ def build_site(
                 tmp_dir,
                 url_for("/guides/", lang),
                 render_guides_index_page(guides_cfg, products, lang, base_url, updated_date),
+            )
+            write_page(
+                tmp_dir,
+                url_for("/links/", lang),
+                render_links_page(links_cfg, products, lang, base_url, updated_date),
             )
             for hub in guides_cfg["hubs"]:
                 write_page(
@@ -199,7 +206,7 @@ def main() -> int:
             snapshot = load_catalog(offline=True)
             products = normalize_products(snapshot, offline=True)
             guides_cfg = json.loads(GUIDES_PATH.read_text(encoding="utf-8"))
-            rel_paths = ["/", "/agents/", "/tools/", "/guides/"]
+            rel_paths = ["/", "/agents/", "/tools/", "/guides/", "/links/"]
             rel_paths.extend(f"/{h['slug']}/" for h in guides_cfg["hubs"])
             rel_paths.extend(f"/p/{p['clean_slug']}/" for p in products)
             rel_paths.extend(f"/guide/{g['slug']}/" for g in guides_cfg["guides"])
