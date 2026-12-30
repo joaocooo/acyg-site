@@ -93,3 +93,27 @@ jobs:
 
       - name: Ping IndexNow (Bing / Yandex / AI Search)
         run: python3 build_site.py --ping-only --urls-file dist/indexnow-urls.json --base-url https://www.acyg.cc
+
+  notify-telegram:
+    runs-on: ubuntu-latest
+    needs: deploy
+    if: github.event_name == 'push'
+    continue-on-error: true
+    steps:
+      - name: Checkout with history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Notify Telegram channel on new guides
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          BEFORE_SHA: ${{ github.event.before }}
+          BASE_URL: https://www.acyg.cc
+        run: python3 scripts/notify_telegram_guides.py
