@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-29T12:11:00+08:00",
+  "fetched_at": "2026-12-30T11:01:57+08:00",
   "categories": [
     {
       "id": 10,
@@ -714,13 +714,13 @@
       "min_purchase_quantity": 0,
       "max_purchase_quantity": 0,
       "stock_display_mode": "status",
-      "stock_display": "in_stock",
+      "stock_display": "low_stock",
       "stock_quantity_hidden": true,
       "fulfillment_type": "auto",
       "manual_form_schema": {},
       "manual_stock_available": 0,
       "auto_stock_available": 1,
-      "stock_status": "in_stock",
+      "stock_status": "low_stock",
       "is_sold_out": false,
       "payment_channel_ids": [
         2,
@@ -747,9 +747,9 @@
           "manual_stock_sold": 0,
           "auto_stock_available": 1,
           "upstream_stock": 0,
-          "stock_status": "in_stock",
+          "stock_status": "low_stock",
           "stock_display_mode": "status",
-          "stock_display": "in_stock",
+          "stock_display": "low_stock",
           "stock_quantity_hidden": true,
           "is_sold_out": false,
           "is_active": true
@@ -1080,6 +1080,90 @@
           "stock_display": "low_stock",
           "stock_quantity_hidden": true,
           "is_sold_out": false,
+          "is_active": true
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "category_id": 15,
+      "slug": "muse-ai-account",
+      "seo_meta": {
+        "description": {
+          "en-US": "",
+          "zh-CN": "Muse AI成品账号，体验网页操作、云端任务、跨应用协作与个性化记忆，让AI帮助处理日常事务。提供账号交付及使用说明",
+          "zh-TW": ""
+        },
+        "keywords": {
+          "en-US": "",
+          "zh-CN": "Muse,Muse AI,Muse成品号,Meta Muse,AI任务助手,AI代办,云端任务,跨应用协作",
+          "zh-TW": ""
+        }
+      },
+      "title": {
+        "en-US": "",
+        "zh-CN": "Muse AI 成品账号内含 10亿 Token 质保首登",
+        "zh-TW": ""
+      },
+      "description": {
+        "en-US": "",
+        "zh-CN": "Muse 成品号\n\n内含10亿Token，质保首登",
+        "zh-TW": ""
+      },
+      "content": {
+        "en-US": "",
+        "zh-CN": "<h2>Muse 成品号｜含 10 亿 Token</h2><p><strong>把琐事交给 AI，把时间留给自己。</strong></p><p>Muse 是一款能够帮你实际执行任务的 AI 智能助手。从资料收集、网页操作到文件整理、跨应用协作，只需告诉它你的需求，就能帮你分担日常繁琐的工作。</p><h3>✨ 核心功能</h3><ul><li><p><strong>AI 代办执行</strong>　自动处理网页操作、信息搜集、资料整理等任务。</p></li><li><p><strong>云端持续工作</strong>　任务在云端运行，无需一直守在电脑前。</p></li><li><p><strong>跨应用协作</strong>　连接不同应用，协助完成多步骤工作流程。</p></li><li><p><strong>个性化记忆</strong>　记住你的使用习惯与偏好，让后续协作更加高效。</p></li><li><p><strong>10 亿 Token 额度</strong>　充足的使用额度，满足日常办公、学习及复杂任务需求。</p></li></ul><h3>📦 商品说明</h3><ul><li><p>交付 Muse 成品账号，无需自行注册。</p></li><li><p>本规格包含 <strong>10 亿 Token 使用额度</strong>。</p></li><li><p>账号交付内容、会员状态及附带额度以所选商品规格为准。</p></li></ul><p><strong>让 AI 替你处理重复的工作，让你专注于更有价值的事情。</strong></p>",
+        "zh-TW": ""
+      },
+      "price_amount": "30.00",
+      "images": [
+        "/uploads/reseller/362/2026/10/0b424f82-4a3e-44e8-a6ff-538ac8fd40d4.jpg"
+      ],
+      "tags": [],
+      "purchase_type": "guest",
+      "min_purchase_quantity": 0,
+      "max_purchase_quantity": 0,
+      "stock_display_mode": "status",
+      "stock_display": "out_of_stock",
+      "stock_quantity_hidden": true,
+      "fulfillment_type": "auto",
+      "manual_form_schema": {},
+      "manual_stock_available": 0,
+      "auto_stock_available": 0,
+      "stock_status": "out_of_stock",
+      "is_sold_out": true,
+      "payment_channel_ids": [
+        2,
+        1
+      ],
+      "category": {
+        "id": 15,
+        "parent_id": 0,
+        "slug": "muse-1",
+        "name": {
+          "en-US": "",
+          "zh-CN": "MUSE",
+          "zh-TW": ""
+        },
+        "sort_order": 0
+      },
+      "skus": [
+        {
+          "id": 25,
+          "sku_code": "310亿",
+          "spec_values": {
+            "zh-CN": "内含310亿Token"
+          },
+          "price_amount": "30.00",
+          "manual_stock_total": 0,
+          "manual_stock_sold": 0,
+          "auto_stock_available": 0,
+          "upstream_stock": 0,
+          "stock_status": "out_of_stock",
+          "stock_display_mode": "status",
+          "stock_display": "out_of_stock",
+          "stock_quantity_hidden": true,
+          "is_sold_out": true,
           "is_active": true
         }
       ]
