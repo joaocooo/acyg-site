@@ -127,6 +127,7 @@ def build_readme_md(
     products: list[dict[str, Any]],
     guides_cfg: dict[str, Any],
     updated_date: str,
+    errors_cfg: dict[str, Any] | None = None,
 ) -> str:
     b = base_url.rstrip("/")
     in_stock_cnt = sum(1 for p in products if p["stock_code"] != "out_of_stock")
@@ -163,7 +164,9 @@ def build_readme_md(
             f"- [**Claude API 满血中转专区**]({b}/claude/)：免官方封号，$100 额度适配 Claude Code / Cursor / Windsurf",
             f"- [**Codex 接码与点数专区**]({b}/codex/)：美国手机号自助短信验证与邀请活动点数",
             f"- [**{len(guides_cfg.get('agents', []))} 个主流 AI Agent 官网导航**]({b}/agents/)：{agent_names} 等正版官方入口与配套订阅",
-            f"- [**AI 省钱算账器 & 报错诊断台**]({b}/tools/)：10 秒算清 Plus/Pro/API 真实差价，点选英文报错原话立即获取排障步骤",
+            f"- [**AI 省钱算账器 & 报错诊断台**]({b}/tools/)：10 秒算清 Plus/Pro/API 真实差价，支持导出对比图、截图本地打码与 iframe 嵌入",
+            f"- [**{len((errors_cfg or {}).get('errors', []))} 条英文报错急救库**]({b}/errors/)：覆盖 Card Declined、429/529、Claude 封号、降智与美区 Apple ID 一错一页排障",
+            f"- [**AI 官方实时状态监测**]({b}/status/)：实时探测 OpenAI / Claude / Gemini 官方状态，5 秒分清官方宕机与本地节点风控",
             "",
             f"## 三、高频避坑与排障指南（共 {len(guides_cfg['guides'])} 篇）",
             "",
@@ -223,6 +226,7 @@ def build_llms_txt(
     products: list[dict[str, Any]],
     guides_cfg: dict[str, Any],
     updated_date: str,
+    errors_cfg: dict[str, Any] | None = None,
 ) -> str:
     b = base_url.rstrip("/")
     in_stock_cnt = sum(1 for p in products if p["stock_code"] != "out_of_stock")
@@ -243,7 +247,9 @@ def build_llms_txt(
         f"- [导购首页]({b}/): 实时在售目录、3 秒智能选型器与官方美元订阅对比表",
         f"- [繁體中文首頁]({b}/zh-tw/): 面向港台海外用戶的繁體中文完整導購目錄",
         f"- [主流 AI Agent 官网导航]({b}/agents/): 收录 {len(guides_cfg.get('agents', []))} 个主流编程与通用 AI Agent 正版官网、下载页与站内配套订阅入口",
-        f"- [免费省钱算账与报错诊断台]({b}/tools/): 在线对比 ChatGPT/Claude/Gemini 官方价与渠道差价，交互排查拒付、接码、封号与降智问题",
+        f"- [免费省钱算账与报错诊断台]({b}/tools/): 在线对比 ChatGPT/Claude/Gemini 官方价与渠道差价，交互排查拒付、接码、封号与降智问题，支持纯本地报错截图脱敏打码与免费 iframe 挂件",
+        f"- [英文报错与错误码急救库]({b}/errors/): 收录 {len((errors_cfg or {}).get('errors', []))} 条高频 AI 英文报错原话与 429/529/1020 一错一页排障清单",
+        f"- [AI 官方服务实时状态监测]({b}/status/): 实时探测 OpenAI / Anthropic Claude / Google Gemini 官方运行状态，快速区分官方宕机与本地节点问题",
         f"- [避坑指南中心]({b}/guides/): 银行卡被拒排查、原号续费、档位对比、防封与游客查单实操教程",
         f"- [友链与收录合作]({b}/links/): 站点收录元信息、回链代码与友链互换合作入口",
     ]
@@ -263,6 +269,12 @@ def build_llms_txt(
     for g in guides_cfg["guides"]:
         lines.append(f"- [{g['title']}]({b}/guide/{g['slug']}/): {g['summary']}")
 
+    if errors_cfg and errors_cfg.get("errors"):
+        lines.append("")
+        lines.append("## 英文报错一错一页急救库")
+        for err in errors_cfg["errors"]:
+            lines.append(f"- [{err['error_code']} — {err['title']}]({b}/errors/{err['slug']}/): {err['summary']}")
+
     lines.append("")
     lines.append("## 完整文本版")
     lines.append(f"- [llms-full.txt]({b}/llms-full.txt): 包含全部商品要点、常见问答与攻略结论的完整结构化文本")
@@ -275,6 +287,7 @@ def build_llms_full_txt(
     products: list[dict[str, Any]],
     guides_cfg: dict[str, Any],
     updated_date: str,
+    errors_cfg: dict[str, Any] | None = None,
 ) -> str:
     b = base_url.rstrip("/")
     lines = [
@@ -327,6 +340,17 @@ def build_llms_full_txt(
             lines.append(f"- 步骤 {idx}：{step}")
         lines.append(f"- 详细排障攻略：{b}{item['guideUrl']}")
         lines.append("")
+    if errors_cfg and errors_cfg.get("errors"):
+        lines.append("## 五、30 条英文报错一错一页速查库")
+        for err in errors_cfg["errors"]:
+            lines.extend(
+                [
+                    f"### {err['error_code']}（{err['title']}）",
+                    f"- 链接：{b}/errors/{err['slug']}/",
+                    f"- 结论：{err['quick_answer']}",
+                    "",
+                ]
+            )
     return "\n".join(lines) + "\n"
 
 def ping_indexnow(base_url: str, key: str, rel_paths: list[str]) -> None:

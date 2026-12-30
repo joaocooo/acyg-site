@@ -21,7 +21,13 @@ from pathlib import Path
 from typing import Any
 
 from sitegen.catalog import load_catalog, normalize_products
-from sitegen.config import ASSETS_DIR, DEFAULT_DIST, GUIDES_PATH, IMAGE_CACHE_DIR, LINKS_PATH, ROOT
+from sitegen.config import ASSETS_DIR, DEFAULT_DIST, ERRORS_PATH, GUIDES_PATH, IMAGE_CACHE_DIR, LINKS_PATH, ROOT
+from sitegen.growth_pages import (
+    render_embed_page,
+    render_error_detail_page,
+    render_errors_index_page,
+    render_status_page,
+)
 from sitegen.pages import (
     render_404_page,
     render_agents_page,
@@ -62,15 +68,18 @@ def build_site(
 
     guides_cfg = json.loads(GUIDES_PATH.read_text(encoding="utf-8"))
     links_cfg = json.loads(LINKS_PATH.read_text(encoding="utf-8"))
+    errors_cfg = json.loads(ERRORS_PATH.read_text(encoding="utf-8")) if ERRORS_PATH.exists() else {"platforms": [], "errors": []}
     updated_date = str(snapshot.get("fetched_at") or "")[:10] or dt.date.today().isoformat()
 
-    rel_paths: list[str] = ["/", "/agents/", "/tools/", "/guides/", "/links/"]
+    rel_paths: list[str] = ["/", "/agents/", "/tools/", "/errors/", "/status/", "/guides/", "/links/"]
     for hub in guides_cfg["hubs"]:
         rel_paths.append(f"/{hub['slug']}/")
     for p in products:
         rel_paths.append(f"/p/{p['clean_slug']}/")
     for g in guides_cfg["guides"]:
         rel_paths.append(f"/guide/{g['slug']}/")
+    for err in errors_cfg.get("errors", []):
+        rel_paths.append(f"/errors/{err['slug']}/")
 
     # Atomic stage build inside sibling temp directory
     dist_dir.parent.mkdir(parents=True, exist_ok=True)
@@ -108,6 +117,27 @@ def build_site(
                 url_for("/links/", lang),
                 render_links_page(links_cfg, products, lang, base_url, updated_date),
             )
+            write_page(
+                tmp_dir,
+                url_for("/errors/", lang),
+                render_errors_index_page(errors_cfg, products, guides_cfg, lang, base_url, updated_date),
+            )
+            write_page(
+                tmp_dir,
+                url_for("/status/", lang),
+                render_status_page(products, errors_cfg, lang, base_url, updated_date),
+            )
+            write_page(
+                tmp_dir,
+                url_for("/embed/", lang),
+                render_embed_page(products, errors_cfg, lang, base_url, updated_date),
+            )
+            for err in errors_cfg.get("errors", []):
+                write_page(
+                    tmp_dir,
+                    url_for(f"/errors/{err['slug']}/", lang),
+                    render_error_detail_page(err, errors_cfg.get("errors", []), products, guides_cfg, lang, base_url, updated_date),
+                )
             for hub in guides_cfg["hubs"]:
                 write_page(
                     tmp_dir,
@@ -140,8 +170,8 @@ def build_site(
         (tmp_dir / "robots.txt").write_text(build_robots(base_url), encoding="utf-8")
         (tmp_dir / "sitemap.xml").write_text(build_sitemap(base_url, rel_paths, updated_date, page_images), encoding="utf-8")
         (tmp_dir / "feed.xml").write_text(build_feed_xml(base_url, products, guides_cfg, updated_date), encoding="utf-8")
-        (tmp_dir / "llms.txt").write_text(build_llms_txt(base_url, products, guides_cfg, updated_date), encoding="utf-8")
-        (tmp_dir / "llms-full.txt").write_text(build_llms_full_txt(base_url, products, guides_cfg, updated_date), encoding="utf-8")
+        (tmp_dir / "llms.txt").write_text(build_llms_txt(base_url, products, guides_cfg, updated_date, errors_cfg), encoding="utf-8")
+        (tmp_dir / "llms-full.txt").write_text(build_llms_full_txt(base_url, products, guides_cfg, updated_date, errors_cfg), encoding="utf-8")
         (tmp_dir / ".nojekyll").write_text("", encoding="utf-8")
         host = urllib.parse.urlparse(base_url).hostname or ""
         if host and host not in {"localhost", "127.0.0.1"}:
@@ -170,7 +200,7 @@ def build_site(
         raise
 
     if update_readme:
-        (ROOT / "README.md").write_text(build_readme_md(base_url, products, guides_cfg, updated_date), encoding="utf-8")
+        (ROOT / "README.md").write_text(build_readme_md(base_url, products, guides_cfg, updated_date, errors_cfg), encoding="utf-8")
 
     if do_ping_indexnow:
         if not effective_key:
@@ -182,7 +212,8 @@ def build_site(
         "products": len(products),
         "hubs": len(guides_cfg["hubs"]),
         "guides": len(guides_cfg["guides"]),
-        "total_pages": len(rel_paths) * 2 + 1,
+        "errors": len(errors_cfg.get("errors", [])),
+        "total_pages": len(rel_paths) * 2 + 3,
         "dist": str(dist_dir),
     }
 
@@ -206,10 +237,12 @@ def main() -> int:
             snapshot = load_catalog(offline=True)
             products = normalize_products(snapshot, offline=True)
             guides_cfg = json.loads(GUIDES_PATH.read_text(encoding="utf-8"))
-            rel_paths = ["/", "/agents/", "/tools/", "/guides/", "/links/"]
+            errors_cfg = json.loads(ERRORS_PATH.read_text(encoding="utf-8")) if ERRORS_PATH.exists() else {"errors": []}
+            rel_paths = ["/", "/agents/", "/tools/", "/errors/", "/status/", "/guides/", "/links/"]
             rel_paths.extend(f"/{h['slug']}/" for h in guides_cfg["hubs"])
             rel_paths.extend(f"/p/{p['clean_slug']}/" for p in products)
             rel_paths.extend(f"/guide/{g['slug']}/" for g in guides_cfg["guides"])
+            rel_paths.extend(f"/errors/{e['slug']}/" for e in errors_cfg.get("errors", []))
         key = load_indexnow_key(args.indexnow_key)
         if not key:
             raise RuntimeError("Missing IndexNow key")

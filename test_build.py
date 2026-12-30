@@ -35,6 +35,12 @@ def main() -> int:
         "zh-tw/agents/index.html",
         "tools/index.html",
         "zh-tw/tools/index.html",
+        "errors/index.html",
+        "zh-tw/errors/index.html",
+        "status/index.html",
+        "zh-tw/status/index.html",
+        "embed/index.html",
+        "zh-tw/embed/index.html",
         "links/index.html",
         "zh-tw/links/index.html",
         "assets/favicon.svg",
@@ -68,6 +74,18 @@ def main() -> int:
                 errors.append(f"{tf}: missing interactive calculator or diagnostic payload")
             if re.search(r'id="diag-cause">\s*</span>', t_txt) or re.search(r'id="diag-steps">\s*</ul>', t_txt):
                 errors.append(f"{tf}: diagnostic default content is empty for non-JS crawlers")
+            if 'id="redact-canvas"' not in t_txt or 'id="calc-export-png"' not in t_txt:
+                errors.append(f"{tf}: missing screenshot redactor or PNG compare exporter")
+    for ef in ("errors/index.html", "zh-tw/errors/index.html"):
+        if (DIST / ef).exists():
+            e_txt = (DIST / ef).read_text(encoding="utf-8")
+            if e_txt.count("data-error-card") < 30:
+                errors.append(f"{ef}: expected >= 30 error cards")
+    for sf in ("status/index.html", "zh-tw/status/index.html"):
+        if (DIST / sf).exists():
+            s_txt = (DIST / sf).read_text(encoding="utf-8")
+            if 'data-status-provider="openai"' not in s_txt or 'data-status-provider="claude"' not in s_txt or 'data-status-provider="gemini"' not in s_txt:
+                errors.append(f"{sf}: missing official status provider cards")
     for lf in ("links/index.html", "zh-tw/links/index.html"):
         if (DIST / lf).exists():
             l_txt = (DIST / lf).read_text(encoding="utf-8")

@@ -1762,7 +1762,9 @@ def render_tools_page(
             <div class="hero-cta">
               <a class="btn btn-primary" href="#cost-calc">{esc('打开省钱算账器', lang)}</a>
               <a class="btn btn-outline" href="#error-diag">{esc('打开报错诊断台', lang)}</a>
-              <a class="btn btn-soft" href="#price-diff">{esc('看官方差价速查表', lang)}</a>
+              <a class="btn btn-soft" href="#screenshot-redact">{esc('报错截图本地打码', lang)}</a>
+              <a class="btn btn-soft" href="{url_for('/errors/', lang)}">{esc('30 条英文报错库', lang)}</a>
+              <a class="btn btn-soft" href="{url_for('/status/', lang)}">{esc('官方实时状态', lang)}</a>
             </div>
           </div>
         </div>
@@ -1819,6 +1821,10 @@ def render_tools_page(
               <a id="calc-buy" class="btn btn-primary" href="{html.escape(calc_default['buyUrl'], quote=True)}" target="_blank" rel="noopener">{esc('直达下单站核验实时价 →', lang)}</a>
               <a id="calc-detail" class="btn btn-outline" href="{html.escape(calc_default['detailUrl'], quote=True)}">{esc('看规格与适用条件', lang)}</a>
             </div>
+            <div class="tool-share-row">
+              <button type="button" class="btn btn-soft btn-sm" id="calc-export-png" data-done="{esc('已保存对比图 PNG', lang)}">{esc('生成对比图 PNG（发群/知乎）', lang)}</button>
+              <button type="button" class="btn btn-soft btn-sm" id="calc-copy-share" data-done="{esc('已复制组合分享链接', lang)}">{esc('复制当前组合链接', lang)}</button>
+            </div>
           </div>
         </div>
       </div>
@@ -1851,6 +1857,8 @@ def render_tools_page(
             <div class="hero-cta">
               <a id="diag-guide" class="btn btn-outline" href="{html.escape(diag_default['guideUrl'], quote=True)}">{esc('阅读完整图文排障攻略', lang)}</a>
               <a id="diag-buy" class="btn btn-primary" href="{html.escape(diag_default['buyUrl'], quote=True)}" target="_blank" rel="noopener">{html.escape(diag_default['buyLabel'])}</a>
+              <a class="btn btn-soft" href="{url_for('/errors/', lang)}">{esc('查看全部 30 条英文报错库 →', lang)}</a>
+              <a class="btn btn-soft" href="{url_for('/status/', lang)}">{esc('查官方是否宕机 →', lang)}</a>
             </div>
           </div>
         </div>
@@ -1879,6 +1887,65 @@ def render_tools_page(
             </thead>
             <tbody>{''.join(rows_html)}</tbody>
           </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="screenshot-redact">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>{esc('工具 4：AI 报错 / 账单截图纯本地打码脱敏器', lang)}</h2>
+            <p>{esc('发 V2EX、Linux.do、小红书或 TG 群求助前，3 秒遮住邮箱、银行卡后四位与订单号；100% 浏览器本地 Canvas 处理，图片绝不上传服务器。', lang)}</p>
+          </div>
+        </div>
+        <div class="tool-panel redact-panel">
+          <div class="redact-toolbar">
+            <label class="btn btn-primary btn-sm" for="redact-file-input">{esc('选择截图（或直接 Ctrl/Cmd+V 粘贴）', lang)}</label>
+            <input id="redact-file-input" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+            <div class="redact-mode-group" role="group" aria-label="{esc('打码样式', lang)}">
+              <button type="button" class="btn btn-soft btn-sm active" data-redact-mode="pixel" aria-pressed="true">{esc('马赛克模糊', lang)}</button>
+              <button type="button" class="btn btn-soft btn-sm" data-redact-mode="solid" aria-pressed="false">{esc('深色实心遮挡', lang)}</button>
+            </div>
+            <button type="button" class="btn btn-soft btn-sm" id="redact-undo" disabled>{esc('撤销上一步', lang)}</button>
+            <button type="button" class="btn btn-soft btn-sm" id="redact-clear" disabled>{esc('还原原图', lang)}</button>
+            <button type="button" class="btn btn-outline btn-sm" id="redact-download" disabled>{esc('导出脱敏 PNG', lang)}</button>
+          </div>
+          <div class="redact-stage" id="redact-stage">
+            <p class="redact-placeholder" id="redact-placeholder">{esc('点击上方按钮选图、拖入截图，或直接按 Ctrl/Cmd + V 粘贴剪贴板截图；在图上按住拖动框选即可打码。', lang)}</p>
+            <canvas id="redact-canvas" hidden></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="embed-widget">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>{esc('工具 5：免费嵌入小组件（欢迎博客、教程站与导航站引用）', lang)}</h2>
+            <p>{esc('一行 iframe 代码把「AI 订阅算账 & 高频报错速查」嵌进你的文章或侧边栏，零依赖、响应式自适应且免登录。', lang)}</p>
+          </div>
+        </div>
+        <div class="kit-grid">
+          <div class="kit-card">
+            <h3>{esc('一键复制嵌入代码', lang)}</h3>
+            <p class="kit-sub">{esc('支持 Markdown / WordPress / Ghost / Astro / 任意静态博客直接粘贴。', lang)}</p>
+            <div class="kit-row">
+              <div class="kit-label">{esc('iframe 代码', lang)}</div>
+              <div class="kit-content">
+                <div class="kit-value kit-code notranslate" translate="no">&lt;iframe src=&quot;{html.escape(base_url.rstrip('/') + url_for('/embed/', lang), quote=True)}&quot; width=&quot;100%&quot; height=&quot;440&quot; style=&quot;border:0;border-radius:18px;max-width:560px&quot; loading=&quot;lazy&quot; title=&quot;AI Subscription Calculator &amp; Error Lookup&quot;&gt;&lt;/iframe&gt;</div>
+                <button type="button" class="btn btn-soft btn-sm copy-inline-btn" data-copy-text="&lt;iframe src=&quot;{html.escape(base_url.rstrip('/') + url_for('/embed/', lang), quote=True)}&quot; width=&quot;100%&quot; height=&quot;440&quot; style=&quot;border:0;border-radius:18px;max-width:560px&quot; loading=&quot;lazy&quot; title=&quot;AI Subscription Calculator &amp; Error Lookup&quot;&gt;&lt;/iframe&gt;" data-copy-done="{esc('已复制嵌入代码', lang)}">{esc('复制', lang)}</button>
+              </div>
+            </div>
+            <div class="hero-cta" style="margin-top:14px">
+              <a class="btn btn-soft btn-sm" href="{url_for('/embed/', lang)}" target="_blank" rel="noopener">{esc('新窗口打开小组件预览 ↗', lang)}</a>
+              <a class="btn btn-outline btn-sm" href="{url_for('/links/', lang)}">{esc('申请友链互换 →', lang)}</a>
+            </div>
+          </div>
+          <div class="kit-card embed-preview-card">
+            <iframe src="{url_for('/embed/', lang)}" width="100%" height="420" style="border:0;border-radius:16px;display:block" loading="lazy" title="{esc('AI 订阅算账与报错速查嵌入组件预览', lang)}"></iframe>
+          </div>
         </div>
       </div>
     </section>
@@ -2167,7 +2234,9 @@ def render_404_page(base_url: str, updated_date: str) -> str:
             <a class="quick-nav-card" href="/gemini/"><strong>Gemini Ultra 专区</strong><span>5x / 20x 美区礼品卡质保订阅</span></a>
             <a class="quick-nav-card" href="/codex/"><strong>Codex 接码与点数</strong><span>美国手机号自助短信验证</span></a>
             <a class="quick-nav-card" href="/agents/"><strong>主流 AI Agent 官网导航</strong><span>12 个官方正版入口与下载页</span></a>
-            <a class="quick-nav-card" href="/tools/"><strong>省钱算账 & 报错诊断台</strong><span>10 秒比差价 · 点选报错拿解法</span></a>
+            <a class="quick-nav-card" href="/tools/"><strong>省钱算账 & 报错诊断台</strong><span>10 秒比差价 · 截图本地打码</span></a>
+            <a class="quick-nav-card" href="/errors/"><strong>30 条英文报错急救库</strong><span>拒付 / 接码 / 封号 / 429 一错一页</span></a>
+            <a class="quick-nav-card" href="/status/"><strong>AI 官方实时状态监测</strong><span>5 秒看 OpenAI / Claude / Gemini 挂没挂</span></a>
           </div>
         </article>
       </div>

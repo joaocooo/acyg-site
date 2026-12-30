@@ -1,0 +1,1093 @@
+{
+  "platforms": [
+    { "key": "all", "label": "全部报错" },
+    { "key": "chatgpt", "label": "ChatGPT / OpenAI" },
+    { "key": "claude", "label": "Claude / Anthropic" },
+    { "key": "gemini", "label": "Gemini / Google" },
+    { "key": "codex", "label": "Codex / IDE" },
+    { "key": "apple", "label": "美区 Apple ID" }
+  ],
+  "errors": [
+    {
+      "slug": "your-card-was-declined",
+      "platform": "chatgpt",
+      "category_label": "支付与拒付",
+      "error_code": "Your card was declined",
+      "title": "ChatGPT 提示 Your card was declined 怎么解决？银行卡拒付排障清单",
+      "severity": "high",
+      "summary": "付款页面提示 Your card was declined 或银行卡被拒：拆解 Stripe BIN 风控、账单地冲突与免绑卡直充平替路线。",
+      "quick_answer": "出现 Your card was declined 绝大多数不是余额不足，而是 OpenAI 的 Stripe 风控拦截了国内双币卡 BIN、被拉黑的公共虚拟卡段，或代理 IP 与账单邮编地区不匹配。连续重试超过 3 次会触发 24 小时付款冷却；最省心做法是停止刷卡，改走菲区月卡直充或美区 iOS 礼品卡内购通道。",
+      "causes": [
+        "使用国内发行 Visa/Mastercard 或已被 OpenAI 标记的高风险公共虚拟卡 BIN 段。",
+        "当前代理节点所在国家与填写的账单地址（Billing Address）或发卡行属地冲突。",
+        "短时间内多次提交失败触发 Stripe Radar 临时风控锁定，换卡仍连续秒拒。"
+      ],
+      "steps": [
+        "立刻停止反复点击 Subscribe，至少冷却 6–24 小时避免账号风险分继续飙升。",
+        "如坚持自刷真外币卡：切换至发卡行同国低共享节点，打开全新浏览器无痕窗口，账单地址改为免税州真实格式。",
+        "若手里只有国内卡或停服/高损耗虚拟卡：直接改用免绑卡直充（菲区直充）或美区 App Store 礼品卡内购。",
+        "下单代充或礼品卡前，先确认账号当前处于 Free 无订阅状态，避免跨区叠加冲突。"
+      ],
+      "avoid": [
+        "不要在同一浏览器连续换 4–5 张虚拟卡硬试，可能直接把账号刷进支付黑名单。",
+        "不要轻信小作坊高开卡费虚拟卡，风控升级后同样秒拒且余额难提现。"
+      ],
+      "faqs": [
+        {
+          "q": "卡里明明有美元余额，为什么还是显示 Your card was declined？",
+          "a": "OpenAI 结账走 Stripe Radar 综合评分，发卡行地区、BIN 历史拒付率和代理出口 IP 都会触发风控拦截，与卡内余额无关。"
+        },
+        {
+          "q": "拒付后直接换美区 iOS 礼品卡订阅还能保住原号聊天记录吗？",
+          "a": "可以。只要在 iOS ChatGPT App 登录同一个 OpenAI 账号并走 Apple 内购，历史对话和自定义 GPTs 全部完整保留。"
+        }
+      ],
+      "related_guide": "card-declined",
+      "recommended_sku_id": 1
+    },
+    {
+      "slug": "card-does-not-support-this-type-of-purchase",
+      "platform": "chatgpt",
+      "category_label": "支付与拒付",
+      "error_code": "Your card does not support this type of purchase",
+      "title": "提示 Your card does not support this type of purchase 怎么办？订阅扣款受限解决",
+      "severity": "high",
+      "summary": "绑卡开通 ChatGPT Plus/Pro 时提示不支持此类交易，说明卡片禁用海外经常性扣款或预付卡限制。",
+      "quick_answer": "这条报错代表发卡行或卡段明确拒绝「跨境订阅周期扣款（Recurring Payment）」，常见于借记卡、银联单标卡、部分仅支持单次消费的预付虚拟卡。改地址或换 IP 都无法绕开卡片本身限制，必须更换支持周期扣款的真实海外信用卡，或改走苹果礼品卡 / 菲区直充。",
+      "causes": [
+        "卡片属于一次性预付卡或仅开放普通电商单次消费，关闭了循环代扣权限。",
+        "国内银行对跨境 AI 订阅商户（MCC 5734 / OpenAI）默认开启阻断。",
+        "虚拟卡后台开启了单笔限额或未开通美国/国际线上商户授权。"
+      ],
+      "steps": [
+        "先登录发卡行 App 检查是否关闭了「境外无卡交易」或「自动循环扣款」开关。",
+        "如果用的是预付类/单次卡，直接放弃该卡，不要重复提交浪费风控额度。",
+        "手机端有 iPhone/iPad 可切换美区 Apple ID 充值礼品卡走 Apple 订阅通道，彻底绕过银行卡限制。",
+        "不想折腾苹果账户与汇率，直接按需选用菲区月卡直充或美区礼品卡代开。"
+      ],
+      "avoid": [
+        "不要把账单地址乱填成中国大陆去强行匹配国内借记卡，Stripe 仍会直接拦截。"
+      ],
+      "faqs": [
+        {
+          "q": "给发卡行客服打电话能解除 Your card does not support this type of purchase 吗？",
+          "a": "部分实体全币种信用卡可临时放行境外无卡交易，但大部分国内借记卡与预付虚拟卡受卡组织规则限制，客服也无法开通周期扣款。"
+        },
+        {
+          "q": "买 API 充值和买 Plus 会员对卡的要求一样吗？",
+          "a": "不完全一样，但 OpenAI 对两者同样拦截高风险虚拟卡段；若主要写代码，直接用现成直充或 API 中转更省事。"
+        }
+      ],
+      "related_guide": "virtual-card-alternative",
+      "recommended_sku_id": 10
+    },
+    {
+      "slug": "unable-to-authenticate-payment-method",
+      "platform": "chatgpt",
+      "category_label": "支付与拒付",
+      "error_code": "We are unable to authenticate your payment method",
+      "title": "ChatGPT 提示 We are unable to authenticate your payment method 排查步骤",
+      "severity": "high",
+      "summary": "付款触发 3DS 银行二次验证失败或浏览器拦截弹窗导致无法验证支付方式，按 4 步快速定位。",
+      "quick_answer": "We are unable to authenticate your payment method 通常卡在 3D Secure（3DS）二次身份校验环节：要么浏览器广告拦截插件挡住了验证弹窗，要么出口节点与卡片归属地反差过大被银行拒绝验证。先关插件换纯净无痕窗口测试一次，失败则直接换免绑卡路线。",
+      "causes": [
+        "浏览器装了拦截弹窗、防追踪或隐私屏蔽插件，导致 Stripe 3DS 验证 iframe 无法弹出。",
+        "发卡行短信/App 确认超时，或代理网络丢包导致验证回调断开。",
+        "卡片本身不支持 3DS 2.0，或风控系统直接跳过验证判定高风险。"
+      ],
+      "steps": [
+        "临时关闭 AdBlock / uBlock / 隐私保护扩展，改用 Chrome 或 Safari 无痕模式重新进入结账页。",
+        "确保代理走全局稳定线路（勿在中途切换节点），在 60 秒内完成银行 App 授权或短信确认。",
+        "核对填写的姓名拼写与账单邮编格式是否与发卡行预留一致。",
+        "如无弹窗且直接报无法验证，说明已被风控静默拒单，改走免卡直充或美区礼品卡方案。"
+      ],
+      "avoid": [
+        "不要在开启多个分流规则的半透明代理下反复触发 3DS，验证域名走直连与主站走代理混跑极易校验失败。"
+      ],
+      "faqs": [
+        {
+          "q": "为什么根本没弹出银行验证码窗口就直接报 unable to authenticate？",
+          "a": "说明 Stripe 或发卡行在 3DS 无感风控阶段就直接拒掉了交易，通常是虚拟卡段或高风险代理 IP 触发了自动拦截。"
+        },
+        {
+          "q": "换成 Apple Pay 或 Google Pay 付款能解决吗？",
+          "a": "若绑定的仍是同一张被风控的国内卡，网页端 Apple Pay 仍可能失败；改走美区 App Store 礼品卡余额扣款成功率最高。"
+        }
+      ],
+      "related_guide": "card-declined",
+      "recommended_sku_id": 1
+    },
+    {
+      "slug": "payment-failed-try-different-card",
+      "platform": "chatgpt",
+      "category_label": "支付与拒付",
+      "error_code": "Your payment could not be processed",
+      "title": "OpenAI 提示 Your payment could not be processed 怎么处理？结账阻断修复",
+      "severity": "medium",
+      "summary": "结账提交后提示无法处理付款或请尝试其他支付方式，区分浏览器会话过期、账号风控与渠道平替。",
+      "quick_answer": "Your payment could not be processed 属于结账链路层报错，常见于结账页停留过久会话失效、当前 IP 被 Stripe 临时限流，或账号刚刚连续失败进入风控冷却。清空站内 Cookie 重登后仅测试 1 次；若依旧报错，直接改用美区礼品卡或直充通道更省时间。",
+      "causes": [
+        "打开 Stripe 结账页停留超过 15 分钟未付款，支付令牌过期。",
+        "当前共享代理节点短时间有大量用户提交付款，IP 段被 Stripe 限流。",
+        "卡内预授权金额不足（除订阅费外部分银行会额外冻结 $1–$2 验证款）。"
+      ],
+      "steps": [
+        "确认卡片可用余额比订阅价多留至少 $3–$5 以覆盖预授权和汇率波动。",
+        "彻底退出账号、清理 chatgpt.com 与 stripe.com 的 Cookie，切换低共享海外节点后重新发起结账。",
+        "若使用公司网络或校园网，换手机热点配合干净代理再试一次。",
+        "仍然无法处理时停止重复提交，直接改走菲区直充或美区 iOS 礼品卡通道。"
+      ],
+      "avoid": [
+        "不要连续刷新结账页重复提交，可能出现单笔扣款预授权挂账但订阅未生效。"
+      ],
+      "faqs": [
+        {
+          "q": "报错后银行发了扣款短信但会员没开通，钱会退吗？",
+          "a": "通常是未入账的预授权冻结，发卡行一般在 3–14 个工作日自动撤销释放，无需重复提交。"
+        },
+        {
+          "q": "换新号注册再绑同一张卡能绕过吗？",
+          "a": "如果是卡片 BIN 或 IP 被拦截，换新号绑同张卡照样失败，反而增加多号连坐风险。"
+        }
+      ],
+      "related_guide": "chatgpt-plus-china-guide",
+      "recommended_sku_id": 1
+    },
+    {
+      "slug": "already-have-active-subscription",
+      "platform": "chatgpt",
+      "category_label": "续费与账单",
+      "error_code": "You already have an active subscription",
+      "title": "ChatGPT 提示 You already have an active subscription 怎么办？跨区续费冲突排查",
+      "severity": "medium",
+      "summary": "想原号续费或升级 Pro 却提示已有有效订阅，讲清网页端、Apple/Google 渠道锁定与正确退回 Free 时机。",
+      "quick_answer": "提示 You already have an active subscription 说明该账号当前仍在订阅有效期内，或旧订阅绑定在 Apple App Store / Google Play 端，网页端无法直接覆写。原号跨区续费或换通道升级，必须先取消自动续订并等当期彻底到期恢复 Free 状态后再操作。",
+      "causes": [
+        "此前通过 iOS App Store 或 Google Play 开通，订阅管理权锁定在应用商店，网页端不可直接改单。",
+        "虽然已经点过取消续费，但当前计费周期尚未结束，账号仍处于有效订阅状态。",
+        "之前买过其他区服直充尚未完全过期，直接拍不同区服新开规格触发冲突。"
+      ],
+      "steps": [
+        "打开 ChatGPT 设置 → Subscription（订阅管理），查看当前显示的是 Stripe 网页管理、Apple 还是 Google Play。",
+        "若来源是 Apple/Google，必须进入对应手机账号的「订阅」列表先关闭自动续费。",
+        "耐心等待至到期日之后，确认页面顶部图标恢复为 Free（免费版）且无有效订阅提示。",
+        "若是菲区 Pro 20x 老号到期前 3 天内续费，直接选专用菲区续费规格；其他跨区升级统一等变 Free 后下单。"
+      ],
+      "avoid": [
+        "不要在还没恢复 Free 状态时强行拍「仅限 Free 无订阅号」的跨区直充规格，会导致订单卡住需人工退换。"
+      ],
+      "faqs": [
+        {
+          "q": "等会员过期变回 Free 状态，我的历史对话和 GPTs 会被清空吗？",
+          "a": "不会。到期变回 Free 只会暂时收紧模型额度，历史对话、项目文件和自定义 GPTs 都会保留，重新开通后立刻恢复。"
+        },
+        {
+          "q": "怎么确认账号已经彻底没有活跃订阅了？",
+          "a": "刷新 chatgpt.com 网页，左下角不再显示 Plus/Pro 徽章且点击 Upgrade 能正常弹出套餐选择页，即表示已恢复 Free 状态。"
+        }
+      ],
+      "related_guide": "chatgpt-plus-renew",
+      "recommended_sku_id": 4
+    },
+    {
+      "slug": "apple-in-app-purchase-unavailable",
+      "platform": "apple",
+      "category_label": "支付与拒付",
+      "error_code": "Your purchase could not be completed",
+      "title": "美区 iOS 订阅 ChatGPT 提示 Your purchase could not be completed 解决方法",
+      "severity": "high",
+      "summary": "在 iPhone 用美区 Apple ID 余额订阅 ChatGPT Plus/Pro 时苹果风控拒付，教你怎么排查余额、税费与账号风控。",
+      "quick_answer": "iOS 内购提示 Your purchase could not be completed 通常是美区 Apple ID 触发了苹果反欺诈风控、账单州有消费税导致余额差几毛钱，或购买了来路不明的黑卡礼品卡。先检查账单地址是否为美国免税州且余额充足；若账号被软锁需联系苹果支持解封或改用干净独享美区 ID。",
+      "causes": [
+        "美区 Apple ID 账单地址填了收税州（如加州/纽约），$20 订阅叠加消费税后余额不足。",
+        "刚注册的全新美区 Apple ID 立刻大额充礼品卡买高价订阅，触发苹果自动风控暂停消费。",
+        "登录了公开共享美区 ID 或曾兑换过黑卡/拒付礼品卡，导致账户支付权限被锁。"
+      ],
+      "steps": [
+        "进入 iPhone 设置 → Apple 账户 → 付款与配送，把账单地址改为免税州（如 Oregon 俄勒冈 / Delaware 特拉华 / Alaska 阿拉斯加）。",
+        "核对账户余额是否覆盖目标订阅金额（Plus 需 $20，Pro 需 $100/$200），预留 $1 余量更稳。",
+        "如果是新号刚充礼品卡就报错，先用账号免费下载几个常用美区 App、静置 24 小时后再发起内购。",
+        "仍提示无法完成需联系 Apple Support 在线英文客服核验恢复；不想折腾自养美区号可直接选现成美区礼品卡质保订阅。"
+      ],
+      "avoid": [
+        "千万不要在 iPhone 的「iCloud 主设置」里登录买来的或共享的美区 ID，只允许在 App Store 媒体与购买项目里切换登录。"
+      ],
+      "faqs": [
+        {
+          "q": "联系苹果客服解锁美区 ID 时会因为我在国内被拒吗？",
+          "a": "不要主动提虚拟卡或代充，只需说明自己正常购买礼品卡用于 App 内订阅即可，多数非黑卡误杀会在 24–48 小时内放行。"
+        },
+        {
+          "q": "美区 ID 余额卡在里面退不出来怎么办？",
+          "a": "解锁后仍可用于 App Store 其他付费应用或下次续订，切勿频繁切区（有余额时苹果不允许更改国家/地区）。"
+        }
+      ],
+      "related_guide": "us-apple-id-download-chatgpt-guide",
+      "recommended_sku_id": 10
+    },
+    {
+      "slug": "chatgpt-plus-deducted-still-free",
+      "platform": "chatgpt",
+      "category_label": "续费与账单",
+      "error_code": "Payment succeeded but still on Free plan",
+      "title": "ChatGPT 扣款成功但账号仍显示 Free 未到账怎么处理？4 步核验与恢复",
+      "severity": "medium",
+      "summary": "付款成功或苹果内购已扣费，但网页和 App 仍显示免费版？快速排查串号登录、恢复购买与账单凭证申诉。",
+      "quick_answer": "扣款成功但显示 Free，80% 是登录方式串号（例如用 Google 快捷登录买了会员，刷新时却用邮箱密码进了另一个空号），其次是 iOS 内购回调延迟。先在 iOS 点「Restore Purchases（恢复购买）」并核对账单收据上的准确邮箱，再凭订单号联系对应渠道售后处理。",
+      "causes": [
+        "同一邮箱分别用「邮箱+密码」「Google 登录」「Apple 隐藏邮箱」创建了独立账号，登错了号。",
+        "iOS App Store 扣款回调到 OpenAI 服务器有 5–15 分钟延迟，未触发状态刷新。",
+        "通过苹果内购时系统自动用了 Apple 隐藏中继邮箱，与你常用的主邮箱不一致。"
+      ],
+      "steps": [
+        "打开扣款邮件或银行/苹果收据，逐字核对上面显示的绑定邮箱或订阅账户名。",
+        "在 ChatGPT 网页端彻底退出登录（Log out），按收据对应的登录方式重新登录，勿混用快捷登录。",
+        "若是 iOS 内购，在 ChatGPT App 设置里点击「Restore Purchases（恢复购买）」并强制杀后台重开。",
+        "若通过合作发卡/直充站下单，在游客查单页核对卡密交付状态，带订单号联系在线客服 1 分钟核查补发。"
+      ],
+      "avoid": [
+        "发现没到账时不要立刻重新再付一次钱，极易造成重复扣费或把第二笔钱充进错号。"
+      ],
+      "faqs": [
+        {
+          "q": "苹果内购已经扣款且超过 2 小时仍没恢复 Plus 怎么办？",
+          "a": "可前往 reportaproblem.apple.com 选择该笔订阅申请退款，同时核对是不是登错了 OpenAI 账号。"
+        },
+        {
+          "q": "直充订单验收时怎么确认真的到账了？",
+          "a": "网页端刷新后查看左下角徽章、设置页 Subscription 到期日期，以及对话框顶部是否能正常切选对应高阶模型。"
+        }
+      ],
+      "related_guide": "warranty-after-sales-guide",
+      "recommended_sku_id": 1
+    },
+    {
+      "slug": "openai-api-insufficient-quota-429",
+      "platform": "codex",
+      "category_label": "API 与 IDE 报错",
+      "error_code": "Error 429: You exceeded your current quota",
+      "title": "OpenAI API 报错 429 You exceeded your current quota 怎么解决？看懂会员与 API 区别",
+      "severity": "medium",
+      "summary": "调 OpenAI API、Codex CLI 或第三方客户端报 429 insufficient_quota，核心原因是 API 独立计费余额为 0。",
+      "quick_answer": "Error 429 insufficient_quota 并非网络限流，而是你的 OpenAI Platform（API 后台）预付余额为 0 或免费试用金已过期。特别注意：ChatGPT Plus ($20/月) 网页会员完全不包含 API 额度！要么去 Platform 单独预充美元，要么改用支持订阅登录的 Codex CLI（配合 ChatGPT Plus/Pro）或直接使用 Claude API 满血中转。",
+      "causes": [
+        "误以为开了 ChatGPT Plus 网页会员就能直接调用 OpenAI API Key，实际两者账单完全独立。",
+        "OpenAI API 已全面改为预付费（Prepaid Credits），未在 platform.openai.com 充值至少 $5 即会直接报 429。",
+        "后台设置了较低的 Monthly Usage Limit（月消费上限），虽然还有余额但已触发软上限。"
+      ],
+      "steps": [
+        "登录 platform.openai.com/settings/organization/billing/overview 查看 Credit balance 是否大于 $0。",
+        "顺手检查 Usage limits 里的 Hard limit / Soft limit 是否被设得过低。",
+        "如果你只想在终端跑 Codex 写代码，不必单独买高价 API：用新版 Codex CLI 选择「Sign in with ChatGPT」即可直接使用 Plus 或 Pro 5x/20x 订阅额度。",
+        "若客户端（如 Cursor / 沉浸式翻译 / 自定义脚本）必须填 API Key 又不想折腾海外绑卡，可考虑按量中转方案。"
+      ],
+      "avoid": [
+        "不要反复重新生成新的 API Key 测试，同一个 Organization 下所有 Key 共享余额，换 Key 不会多出额度。"
+      ],
+      "faqs": [
+        {
+          "q": "新注册的 OpenAI 账号现在还有免费 $5 API 体验金吗？",
+          "a": "OpenAI 早已取消大部分新号默认免费 $5 体验金，必须充值预付费额度或用订阅制登录 Codex 才能调用。"
+        },
+        {
+          "q": "怎么区分 429 是「没钱了」还是「发太快限流了」？",
+          "a": "看错误体里的 code 字段：insufficient_quota 表示余额/额度不足；rate_limit_exceeded 才是每分钟请求或 Token 超速。"
+        }
+      ],
+      "related_guide": "codex-vs-plus-vs-api",
+      "recommended_sku_id": 15
+    },
+    {
+      "slug": "openai-unable-to-verify-phone",
+      "platform": "codex",
+      "category_label": "接码与验证",
+      "error_code": "We couldn't verify your phone number",
+      "title": "OpenAI / Codex 提示 We couldn't verify your phone number 怎么解决？接码一次过攻略",
+      "severity": "high",
+      "summary": "注册 OpenAI API、激活 Codex 或二次风控验证卡在无法验证手机号，避开 VoIP 黑名单号段与冷却陷阱。",
+      "quick_answer": "提示 We couldn't verify your phone number 90% 是用了被 OpenAI 拉黑的 VoIP 虚拟号（Google Voice、TextNow、公开免费接码网）或当前出口 IP 风险分过高。切勿狂点 Send code；静置 20 分钟后换干净美国/海外节点开无痕窗口，用专享实体段一次性接码通常 1 次即可过。",
+      "causes": [
+        "使用了 Google Voice、TextNow、Skype 或公开网页免费接码平台的 VoIP/滥用号段。",
+        "当前代理节点 IP 过于脏（万人共享机房节点），OpenAI 直接在发码前拦截请求。",
+        "短时间连续试了 3 个以上号码触发了该账号的 30 分钟–24 小时短信冷却。"
+      ],
+      "steps": [
+        "如果刚才连续点过多次发送验证码，先关闭页面静置至少 15–30 分钟解除风控冷却。",
+        "切换到低共享美国/日本/新加坡纯净节点（优先家宽或小众节点），开启全新无痕窗口登录。",
+        "选择专享实体段美国接码卡密，下拉框选好 +1 United States 后输入框只填 10 位纯数字号码（不要重复输入 +1 或空格）。",
+        "收到 6 位验证码后 2 分钟内填入完成绑定；如单号超时未收码，按接码平台规则免费换号重试一次即可。"
+      ],
+      "avoid": [
+        "千万别去搜「免费美国接码网站」贴公共号码，这些号早被注册过上百次，不仅过不了还会直接拉高你账号风控等级。"
+      ],
+      "faqs": [
+        {
+          "q": "我之前买的接码号已经绑定过一次，还能给第二个账号用吗？",
+          "a": "OpenAI 对单个手机号的绑定次数有严格上限（通常 1–2 个账号），重用老号极易直接报 verify failed。"
+        },
+        {
+          "q": "验证通过之后以后每次登录都需要再收短信吗？",
+          "a": "通常激活验证只需过这一次；后续保持稳定节点登录、不随意清除设备授权，一般不会反复要短信。"
+        }
+      ],
+      "related_guide": "openai-phone-verify-failed",
+      "recommended_sku_id": 14
+    },
+    {
+      "slug": "openai-unsupported-country",
+      "platform": "chatgpt",
+      "category_label": "地区与登录",
+      "error_code": "OpenAI's services are not available in your country",
+      "title": "ChatGPT 提示 OpenAI's services are not available in your country 怎么解决？",
+      "severity": "high",
+      "summary": "打开 ChatGPT 或登录 API 后台提示所在国家/地区暂不支持，排查香港节点、分流漏网与浏览器缓存。",
+      "quick_answer": "出现 OpenAI's services are not available in your country 说明访问 OpenAI 认证域名的流量落入了非支持地区（最常见是误选了香港、澳门、俄罗斯节点，或代理规则只代理了 chatgpt.com 却漏掉了 auth.openai.com）。把所有 openai.com / chatgpt.com / oaistatic.com 固定分流到美/日/新/台节点并清缓存重登即可恢复。",
+      "causes": [
+        "代理节点选成了香港（HK）、俄罗斯或部分受限中转落地 IP（香港不在 OpenAI 官方支持区）。",
+        "代理工具的分流规则过旧，只代理了 chat.openai.com，漏掉了新域名 chatgpt.com 和 auth.openai.com。",
+        "浏览器缓存了之前直连/错区时返回的拦截页面或 Cookie，切完节点不刷新缓存依然报错。"
+      ],
+      "steps": [
+        "把代理节点明确切到美国、日本、新加坡或台湾（不要用香港节点，也不要开自动按延迟乱跳的负载均衡组）。",
+        "检查代理分流规则，确保 chatgpt.com、openai.com、oaiusercontent.com、oaistatic.com 全走同一个支持区节点。",
+        "清除浏览器中关于 openai.com 和 chatgpt.com 的全部 Cookie 与站点数据，或直接开无痕窗口访问。",
+        "手机 App 端若仍报错，彻底划掉 App 后台并开启代理的全局/TUN 模式后重新打开。"
+      ],
+      "avoid": [
+        "不要开启「每条请求自动选最快节点」的自动测速组，香港和日本节点来回横跳最容易触发锁区甚至封号。"
+      ],
+      "faqs": [
+        {
+          "q": "节点明明显示日本，为什么还是提示 not available in your country？",
+          "a": "很多机场的日本/新加坡入口实际落地 IP 被 IP 库识别成香港或中国广播段，且如果开了 IPv6 泄露也会暴露真实地区，建议关闭代理的 IPv6 或换一家原生落地节点。"
+        },
+        {
+          "q": "出现地区不支持报错意味着我的账号被封了吗？",
+          "a": "不是封号，只是当前出口 IP 地理位置不合规；换干净支持区节点清缓存后即可正常使用。"
+        }
+      ],
+      "related_guide": "chatgpt-downgrade-check-fix",
+      "recommended_sku_id": 1
+    },
+    {
+      "slug": "chatgpt-unusual-activity-detected",
+      "platform": "chatgpt",
+      "category_label": "封号与风控",
+      "error_code": "Unusual activity has been detected",
+      "title": "ChatGPT 提示 Unusual activity has been detected 怎么恢复？风控自检 4 步法",
+      "severity": "high",
+      "summary": "发消息时反复弹出检测到异常活动并中断回答，定位共享代理 IP 连坐、浏览器自动化插件与恢复步骤。",
+      "quick_answer": "Unusual activity has been detected 是 OpenAI Sentinel 反滥用系统对当前出口 IP 或浏览器指纹打出了高风险分，通常由低纯净度万人共享机场节点、频繁切国家、或装了自动刷接口的第三方插件触发。立即停用第三方插件、切干净单一节点开无痕窗口测试，绝大多数可当场恢复。",
+      "causes": [
+        "使用的共享机场节点被大量脚本/逆向工具同时刷接口，整个 IP 段进入 OpenAI 灰名单。",
+        "浏览器安装了旧版 ChatGPT 增强脚本、自动翻译/抢号/导出插件，异常高频调用后端接口。",
+        "短时间内在多个国家 IP 间频繁切换，或多人同时共用同一个 Plus/Pro 账号。"
+      ],
+      "steps": [
+        "先在浏览器打开无痕模式（自动禁用全部扩展），仅登录 chatgpt.com 发一句普通测试词，判断是否是插件惹的祸。",
+        "如果无痕模式依然报错，立即切换到一个低共享、冷门地区（如美西原生、新加坡或台湾干净节点），勿用默认热门免费节点。",
+        "检查电脑/手机系统时间是否开启自动校时（本地时间偏差超过 2 分钟也会让 Sentinel 校验失败）。",
+        "若同时使用第三方共享席位/拼车号，强烈建议迁移回独享原号直充，避免同车陌生人拖累风控。"
+      ],
+      "avoid": [
+        "报错期间不要用脚本循环重试发送消息，这会被系统坐实为自动化攻击直接升级为封号。"
+      ],
+      "faqs": [
+        {
+          "q": "手机端 ChatGPT App 同样提示 Unusual activity 怎么办？",
+          "a": "App 端比网页端对干净 IP 更敏感，除了换原生纯净节点，建议先退出账号、卸载重装或清除 App 缓存后再登。"
+        },
+        {
+          "q": "怎么提前判断节点会不会触发异常活动？",
+          "a": "可先查出口 IP 是否为高风险机房/代理 ASN，或用本地 PoW 难度检测观察 Sentinel 返回的难度前导零数量。"
+        }
+      ],
+      "related_guide": "chatgpt-downgrade-check-fix",
+      "recommended_sku_id": 1
+    },
+    {
+      "slug": "chatgpt-silent-downgrade-pow",
+      "platform": "chatgpt",
+      "category_label": "降智与限流",
+      "error_code": "ChatGPT PoW difficulty high / Silent Downgrade",
+      "title": "ChatGPT 静默降智怎么自检与恢复？PoW 难度异常、变笨不调工具排障",
+      "severity": "medium",
+      "summary": "买了 Plus/Pro 却感觉回复敷衍、拒绝联网搜索、不调用代码解释器？一文看懂 PoW 风险降智检测与恢复法。",
+      "quick_answer": "ChatGPT 降智不是玄学，而是出口 IP 风险分过高时，OpenAI 后台把会话静默路由到轻量模型并关闭联网/代码/深度思考工具。看两个实测信号：一是 Sentinel 返回的 PoW 难度前导零变少（风险升高），二是联网搜索与 Python 工具失灵；换干净低共享节点 + 无痕新开会话即可立刻恢复满血。",
+      "causes": [
+        "机场节点出口被大量逆向 API / 爬虫复用，触发 OpenAI Sentinel 提高 PoW 难度并静默降级模型能力。",
+        "开启了自动测速切节点，导致对话中途 IP 漂移引发安全降级。",
+        "单条长对话上下文已经塞满或触发 Plus 3 小时隐性配额上限，被平滑切到轻量备用模型。"
+      ],
+      "steps": [
+        "实测验证：新开一条空白对话，要求 ChatGPT 联网查今天某条具体新闻并运行一段 Python 计算，看是否真实调用搜索与代码环境。",
+        "如不调工具或明显敷衍，立刻更换低共享干净节点（美/日/新/台原生住宅或小众节点），并在代理规则中锁定固定单一节点。",
+        "清空 chatgpt.com 站点缓存或新开无痕窗口重新登录，避免沿用旧的高风险会话 Token。",
+        "如果是高频写代码或长上下文撞上 Plus 配额天花板导致的合法降级，按强度评估升级 Pro 5x 或 20x 档位。"
+      ],
+      "avoid": [
+        "不要靠问「你现在是 GPT-4o 还是 GPT-5」来测降智，模型经常胡说自己的版本号，必须用实际工具调用和 PoW 难度判断。"
+      ],
+      "faqs": [
+        {
+          "q": "账号一旦降智，是不是这个号就废了、必须换新号？",
+          "a": "不是。90% 以上的降智绑定的是当前高风险出口 IP 和会话环境，换干净节点重开无痕窗口通常立刻恢复，无需弃号。"
+        },
+        {
+          "q": "买 Pro 20x 还会因为脏节点触发降智吗？",
+          "a": "会的。Pro 解决的是配额天花板和算力上限，节点纯净度依然决定是否触发 Sentinel 风控降级，两者都要兼顾。"
+        }
+      ],
+      "related_guide": "chatgpt-downgrade-check-fix",
+      "recommended_sku_id": 12
+    },
+    {
+      "slug": "chatgpt-access-denied-1020",
+      "platform": "chatgpt",
+      "category_label": "地区与登录",
+      "error_code": "Error 1020 / Access Denied (Cloudflare)",
+      "title": "访问 ChatGPT 提示 Error 1020 Access Denied 怎么解决？Cloudflare 拦截排障",
+      "severity": "medium",
+      "summary": "打开 chatgpt.com 直接被 Cloudflare 拦截页挡在门外或无限转圈验证，快速排查机房 IP 与浏览器指纹。",
+      "quick_answer": "Error 1020 / Access Denied 是 Cloudflare 防火墙规则在到达 OpenAI 服务器之前就把当前请求拦下了，几乎 100% 是代理出口 IP 属于被拉黑的廉价 VPS 机房段，或浏览器禁用了 JS/Cookie。换非黑名单出口节点（或加一层 Warp 落地）+ 正常主流浏览器即可秒解。",
+      "causes": [
+        "自建 VPS 或廉价机场节点使用的是已知高滥用数据中心 IP 段，被 Cloudflare 直接封禁。",
+        "浏览器开启了极端防指纹模式、禁用 Cookie 或伪造了异常 User-Agent。",
+        "系统时间偏差较大导致 Cloudflare Turnstile 令牌签名校验循环失败。"
+      ],
+      "steps": [
+        "优先切换不同机房/不同地区的代理节点，避开被过度滥用的廉价公有云段。",
+        "如果是自建 VPS 节点，可为 OpenAI 相关域名配置 Cloudflare WARP 出站分流作为出口缓冲。",
+        "换用未魔改的 Chrome / Safari / Edge 浏览器，关闭强干扰隐私扩展，确认允许第三方必要 Cookie。",
+        "检查电脑系统日期与时区是否已启用自动校准，刷新页面重试。"
+      ],
+      "avoid": [
+        "不要在被拦截后用无头脚本或命令行循环抓取页面，只会让当前 IP 封禁时间延长。"
+      ],
+      "faqs": [
+        {
+          "q": "为什么换节点后还是卡在 Cloudflare 勾选框无限循环转圈？",
+          "a": "通常是浏览器插件拦截了验证脚本，或代理工具未开启 UDP/HTTPS 完整转发，建议用干净无痕窗口 + 关闭分流冲突插件重试。"
+        },
+        {
+          "q": "先检查官方状态页有帮助吗？",
+          "a": "有帮助。偶尔 Cloudflare 全球边缘节点故障也会大面积触发 1020/5xx，可先打开本站 /status/ 确认 OpenAI 官方是否正常。"
+        }
+      ],
+      "related_guide": "chatgpt-downgrade-check-fix",
+      "recommended_sku_id": 1
+    },
+    {
+      "slug": "chatgpt-something-went-wrong-generate",
+      "platform": "chatgpt",
+      "category_label": "降智与限流",
+      "error_code": "Something went wrong. If this issue persists please contact us",
+      "title": "ChatGPT 报 Something went wrong 无法生成回复怎么办？5 步快速定位",
+      "severity": "medium",
+      "summary": "输入问题后直接红字报 Something went wrong，教你快速区分官方宕机、超长对话卡死、插件冲突和代理断流。",
+      "quick_answer": "Something went wrong 是 ChatGPT 前端最常见的兜底报错，常见原因排前三：① 官方局部接口波动；② 单条对话过长或上传附件解析异常导致会话卡死；③ 代理长连接（SSE 流式输出）中途断开或翻译/润色插件破坏页面 DOM。先开新对话试一句短提问，再查官方状态页与无痕窗口。",
+      "causes": [
+        "OpenAI 后端局部服务波动或特定模型队列超时。",
+        "当前单条对话积累了过多轮次、图片或大文件，服务端上下文加载超时。",
+        "浏览器装了实时双语翻译插件（修改页面正文节点）或代理断流导致流式响应（SSE）中断。"
+      ],
+      "steps": [
+        "第一步先看本站 /status/ 官方状态页，排除 OpenAI 正在大面积宕机（官方挂了只需等待，别折腾账号）。",
+        "点击左上角「新聊天（New Chat）」发一句简单纯文本提问；如果新对话正常，说明旧对话已损坏或超长，切回新会话继续即可。",
+        "若新对话照样红字，把网页翻译扩展（如沉浸式翻译等）临时对 chatgpt.com 停用，硬刷新页面（Ctrl/Cmd + Shift + R）。",
+        "仍报红字则切换稳定低丢包节点，或彻底退出账号重登刷新会话 Token。"
+      ],
+      "avoid": [
+        "不要在同一条已经卡死的超长对话里连点十几次 Regenerate，既浪费配额也无法修复坏会话。"
+      ],
+      "faqs": [
+        {
+          "q": "只有上传 PDF/图片时才报 Something went wrong 是什么原因？",
+          "a": "多为文件解析沙箱超时或单文件体积/页数过大，先拆分文件或转纯文本后再发，并确保代理连接稳定不丢包。"
+        },
+        {
+          "q": "网页端报错但手机 App 正常，问题出在哪？",
+          "a": "100% 是电脑浏览器缓存、Cookie 或第三方浏览器插件冲突，开无痕窗口或清站内缓存即可解决。"
+        }
+      ],
+      "related_guide": "chatgpt-downgrade-check-fix",
+      "recommended_sku_id": 12
+    },
+    {
+      "slug": "chatgpt-too-many-requests-1h",
+      "platform": "chatgpt",
+      "category_label": "降智与限流",
+      "error_code": "Too many requests in 1 hour. Try again later",
+      "title": "ChatGPT 提示 Too many requests in 1 hour 怎么办？每小时限流解除指南",
+      "severity": "medium",
+      "summary": "没发几条消息就报 1 小时请求过多，拆解共享 IP 连坐限流与真实提问撞限两种场景的解法。",
+      "quick_answer": "提示 Too many requests in 1 hour 有两种可能：一是你用的是免费版或高频连发撞到了官方速率墙；二是你根本没发几条，但所用共享代理 IP 上别人狂发请求触发了 IP 级限流。先换低共享节点刷新验证；如属自身高频开发撞限，则建议升级更高配额订阅档位。",
+      "causes": [
+        "免费版或普通 Plus 账号在 1–3 小时内高密度发起长对话、多图生成或深度思考任务。",
+        "多个用户共享同一公共节点 IP 或多人合租同一个共享席位号，额度被他人消耗殆尽。",
+        "浏览器多标签页同时打开并触发异常自动重连，短时间打出大量重复请求。"
+      ],
+      "steps": [
+        "关闭多余的 ChatGPT 浏览器标签页，只保留 1 个窗口。",
+        "如果你自己刚才几乎没发消息，立刻切换低共享干净节点并刷新页面，排除 IP 级连坐限流。",
+        "若用的是多人共享/拼车号，额度本就所有人共抢，建议换成个人独享直充号。",
+        "若是个人独享号重度写代码频繁撞限，按工作强度升级 Pro 5x 或 Pro 20x 档位，或把长任务分流到 Claude API。"
+      ],
+      "avoid": [
+        "限流提示出现后不要装自动重试脚本硬顶，反而可能把普通限流升级成异常活动风控。"
+      ],
+      "faqs": [
+        {
+          "q": "Too many requests in 1 hour 真要等满 1 小时才能用吗？",
+          "a": "OpenAI 采用滑动时间窗口计费，通常等待 20–60 分钟会逐步释放配额；若是共享 IP 误杀，换干净节点马上就能用。"
+        },
+        {
+          "q": "切换轻量模型能不能继续用？",
+          "a": "在部分套餐下，主力旗舰模型撞限后可以临时切到轻量模型应急，不会完全中断普通问答。"
+        }
+      ],
+      "related_guide": "chatgpt-pro-5x-20x-50x-compare",
+      "recommended_sku_id": 15
+    },
+    {
+      "slug": "chatgpt-usage-cap-reached",
+      "platform": "chatgpt",
+      "category_label": "降智与限流",
+      "error_code": "You've reached the current usage cap",
+      "title": "ChatGPT / Codex 提示 You've reached the current usage cap 怎么破？额度对比与扩容",
+      "severity": "low",
+      "summary": "写代码或跑 Codex Agent 频繁弹到达当前使用上限，讲清 Plus 与 Pro 5x/20x/50x 真实额度差距与省钱分流。",
+      "quick_answer": "You've reached the current usage cap 说明你当前档位的窗口配额已经用满，系统会自动给出下一次重置时间。临时救急可以把多个小追问合并成一次清晰提问，或切备用模型；如果每天写代码、跑 Codex 都频繁撞限，说明 Plus 已不够用，按强度升级 Pro 5x/20x 或叠加 Claude API 中转更划算。",
+      "causes": [
+        "ChatGPT Plus ($20) 的深度推理、图像生成与 Codex 并发任务窗口配额相对紧凑，高频开发者很容易 1–2 小时打满。",
+        "在单条超长上下文对话里反复追问，每次发消息都会重新消耗大量上下文算力权重。",
+        "在 Codex / Agent 模式下开启多任务并行，消耗速度比普通聊天快数倍。"
+      ],
+      "steps": [
+        "看清提示里给出的具体重置时间（例如 Resets at XX:XX），重置前不必反复重登或清缓存，那不会增加额度。",
+        "优化用法习惯：把零碎修改合并为一次完整指令，长任务拆成新的干净对话减少无效上下文负担。",
+        "重度编程/AI Agent 用户对照日常消耗：轻中度选 Pro 5x（智利/美区），全天高并发跑 Codex 选 Pro 20x（菲区主力）。",
+        "也可用「Plus 日常问答 + Claude API $100 满血中转写代码」双轨分流，避免单平台撞限卡住工作流。"
+      ],
+      "avoid": [
+        "不要为了绕过额度限制频繁在同一节点注册一堆免费小号轮流切，极易触发设备/IP 关联封禁。"
+      ],
+      "faqs": [
+        {
+          "q": "升级到 Pro 5x 或 20x 后原有对话会跟着升级吗？",
+          "a": "原号升级后全部历史对话与项目完整保留，且额度窗口立刻按新档位生效。"
+        },
+        {
+          "q": "Pro 5x、20x、50x 应该怎么选才不浪费钱？",
+          "a": "单人日常写代码选 5x 足够甜点；全职全栈+跑多 Agent 选 20x；只有重度多任务极限并发团队/极客才需要 50x。"
+        }
+      ],
+      "related_guide": "chatgpt-pro-5x-20x-50x-compare",
+      "recommended_sku_id": 12
+    },
+    {
+      "slug": "claude-account-disabled",
+      "platform": "claude",
+      "category_label": "封号与风控",
+      "error_code": "Your account has been disabled after an automatic review",
+      "title": "Claude 提示 Your account has been disabled 怎么申诉？防连坐与零封号平替方案",
+      "severity": "high",
+      "summary": "刚注册或刚付完费就弹 Your account has been disabled，讲清 Anthropic 封号主因、申诉成功率与不封号路线。",
+      "quick_answer": "Claude 弹出 Your account has been disabled 表示触发了 Anthropic 极严的自动化反滥用风控（最常见于共享机场 IP 连坐、频繁跨区跳节点、虚拟卡异常或批量注册）。可以先通过邮件链接如实申诉 1 次（约 3–7 天回复，但人工放行率不高）；**切忌在同 IP 同设备立刻重买官网号**，写代码或日常重用直接改接 Claude API 满血中转最稳。",
+      "causes": [
+        "使用了多人共享的低纯净度代理节点，同 IP 上存在违规脚本或已被封账号导致连坐。",
+        "注册、登录、付款三个环节的 IP 国家不一致，或中途开自动测速频繁跳区。",
+        "绑定高风险虚拟卡、公开接码手机号，或在同浏览器指纹下注册多个 Claude 账号。"
+      ],
+      "steps": [
+        "检查注册邮箱收件箱与垃圾箱，找到 Anthropic 发来的 Account Disabled 邮件，查看是否附带官方申诉表单链接。",
+        "按真实个人合法用途（如个人编程学习、日常文档撰写）简短客观提交 1 次英文申诉；若是刚付费被封，确认官方是否已自动退回当月费用。",
+        "绝对不要在同一电脑浏览器、同一代理节点下立刻重新注册新号再绑同张卡，90% 会在几小时内秒封。",
+        "如果你核心用途是 Claude Code、Cursor、Windsurf 或第三方客户端写代码：直接切换「Claude API 满血中转 $100 额度」，无需养号、彻底告别官方封号。"
+      ],
+      "avoid": [
+        "不要花高价买所谓「防封玄学教学」或用同一张虚拟卡连开 3 个号，Anthropic 的风控强度远高于 OpenAI。"
+      ],
+      "faqs": [
+        {
+          "q": "Claude Pro 刚付完 $20 就被封号，钱能退回来吗？",
+          "a": "大部分官方自动风控秒封会在 3–10 个工作日原路退回付款卡（或可通过苹果内购申请退款），记得保留扣款凭证。"
+        },
+        {
+          "q": "用 Claude API 满血中转和官方网页版模型一样吗？",
+          "a": "正规满血中转直连官方同款旗舰 Claude 模型，按 Token 实耗计费，既能接入 Claude Code / IDE 也不用担心个人账号被封。"
+        }
+      ],
+      "related_guide": "claude-account-disabled-fix",
+      "recommended_sku_id": 16
+    },
+    {
+      "slug": "claude-organization-disabled",
+      "platform": "claude",
+      "category_label": "封号与风控",
+      "error_code": "This organization has been disabled",
+      "title": "Claude API / Console 报 This organization has been disabled 怎么处理？",
+      "severity": "high",
+      "summary": "调 Anthropic API 或登录 Console 后台提示组织已被禁用，快速止损与无缝迁移 Claude Code 配置。",
+      "quick_answer": "This organization has been disabled 意味着你在 Anthropic Console 的 API 组织账户已被封停，名下所有 API Key 全部失效且余额会被冻结等待官方清算退款。先按官方邮件指引提单确认余额退款，同时为避免中断开发进度，把 Claude Code / IDE 的 Base URL 与 Key 切到稳定满血中转即可 2 分钟恢复开工。",
+      "causes": [
+        "在非支持地区 IP 下直接调用官方 API，或服务器中转 IP 被识别为多人分发代理。",
+        "预充值使用的虚拟卡/海外卡触发拒付或风控审查，牵连整个 Organization 被禁。",
+        "短时间内并发突增、异常提示词触发 Anthropic 安全策略审查。"
+      ],
+      "steps": [
+        "立即暂停所有定时任务或脚本对该失效 Key 的重试调用，避免日志刷爆。",
+        "前往绑定邮箱查找 Anthropic Trust & Safety 通知邮件，确认未用完的预付余额退款进度或提交申诉工单。",
+        "为不耽误写代码，将本地 Claude Code（ANTHROPIC_BASE_URL / ANTHROPIC_API_KEY）或 Cursor/Cline 配置切换到满血 API 中转。",
+        "切换后发一条简单测试指令确认模型版本号与上下文长度正常，再恢复项目工作。"
+      ],
+      "avoid": [
+        "不要用同一张信用卡和同一个邮箱域名马上去开新 Console 组织，Anthropic 会直接关联封停。"
+      ],
+      "faqs": [
+        {
+          "q": "组织被封后 Console 里没用完的预付余额会退吗？",
+          "a": "若非恶意盗刷或违禁滥用，通常可发工单申请核对退回未消耗预付余额，处理周期一般为 1–2 周。"
+        },
+        {
+          "q": "Claude Code 切到中转 API 需要重装软件吗？",
+          "a": "不需要。只需修改环境变量 ANTHROPIC_BASE_URL 和 ANTHROPIC_AUTH_TOKEN（或 ANTHROPIC_API_KEY）重启终端即可生效。"
+        }
+      ],
+      "related_guide": "claude-code-api-relay-guide",
+      "recommended_sku_id": 16
+    },
+    {
+      "slug": "claude-429-rate-limit-exceeded",
+      "platform": "claude",
+      "category_label": "API 与 IDE 报错",
+      "error_code": "Error 429: rate_limit_error",
+      "title": "Claude Code / API 报 429 rate_limit_error 怎么解决？并发与 Token 限流优化",
+      "severity": "medium",
+      "summary": "跑 Claude Code 或调用 Anthropic API 频繁弹出 429 rate_limit_error，拆解 Tier 速率墙与上下文瘦身技巧。",
+      "quick_answer": "Claude 429 rate_limit_error 表示触发了每分钟请求数（RPM）或输入 Token 速率上限（ITPM），在新注册的 Tier 1 官方 API 账号上极其常见（跑两轮长代码仓库上下文就满）。立即清理长会话（在 Claude Code 执行 /compact 或 /clear）降低单次输入体积；长期高强度开发建议切高并发中转池或提升账号 Tier。",
+      "causes": [
+        "Anthropic 官方新号处于 Tier 1，每分钟输入 Token 上限极低，Claude Code 一次塞入几十个文件即瞬间爆表。",
+        "多个终端或 IDE 窗口同时并发发起 Agent 任务，叠加触发 RPM 限制。",
+        "未开启 Prompt Caching 或单次对话持续几十轮不压缩，每次提问重复发送巨量历史 Token。"
+      ],
+      "steps": [
+        "先在报错返回头查看 retry-after 秒数，暂停 30–60 秒不要盲目连点重试。",
+        "在 Claude Code 中使用 /compact 压缩历史上下文，或开新任务前直接执行 /clear，并通过 .claudeignore 排除 node_modules、dist 等无关大目录。",
+        "减少同时并行的子代理数量，非复杂推理任务可临时切换轻量模型分担速率。",
+        "如果官方 Tier 1 速率实在卡脖子又不想先充大额升级官方 Tier，可直接使用高并发满血中转 API 池。"
+      ],
+      "avoid": [
+        "不要把整个未忽略构建产物的大仓一股脑喂给单轮对话，既秒撞 429 又白烧大量 Token 费。"
+      ],
+      "faqs": [
+        {
+          "q": "429 rate_limit_error 是不是代表我额度用光了？",
+          "a": "不是。429 rate_limit_error 是「单分钟速度太快」，等几十秒自动恢复；余额不足通常会报 credit balance is too low。"
+        },
+        {
+          "q": "为什么刚发第一条消息就 429 了？",
+          "a": "如果单条提示词携带了超大文件或长上下文（例如超过 3–5 万 Token），单次请求就能直接打穿 Tier 1 的单分钟 ITPM 限额。"
+        }
+      ],
+      "related_guide": "claude-code-api-relay-guide",
+      "recommended_sku_id": 16
+    },
+    {
+      "slug": "claude-529-overloaded-error",
+      "platform": "claude",
+      "category_label": "API 与 IDE 报错",
+      "error_code": "Error 529: overloaded_error",
+      "title": "Claude 报 529 overloaded_error 怎么处理？区分官方算力拥堵与本地故障",
+      "severity": "low",
+      "summary": "调用 Claude API 或网页端弹出 529 overloaded_error，这是 Anthropic 服务器瞬时过载而非账号问题。",
+      "quick_answer": "529 overloaded_error 是 Anthropic 官方专属的服务器过载状态码，说明当前全球请求高峰挤爆了该模型集群（常见于工作日美东白天或新模型刚发布期），**你的账号和代理完全没坏**。先看本站 /status/ 确认官方拥堵状态，等待 1–3 分钟退避重试，或临时切同系备用模型即可。",
+      "causes": [
+        "欧美工作高峰时段（北京时间晚 9 点至次日凌晨 4 点）全球开发者集中调用导致官方集群过载。",
+        "Anthropic 新模型刚上线或发生区域性算力调度异常。",
+        "上游单一渠道节点拥堵，短时间无可用计算槽位。"
+      ],
+      "steps": [
+        "打开本站 /status/ 官方状态页查看 Claude 实时状态栏是否已标记 Degraded / Elevated Errors。",
+        "不要修改 Key、不要注销重登或换节点（换节点对 529 基本无效），开启客户端自动指数退避重试，隔 30–120 秒再试。",
+        "急着干活时临时切换另一个可用模型版本（例如旗舰与主力模型互换，或临时切 Codex/ChatGPT 应急）。",
+        "如持续超过 15 分钟，排查你使用的中转服务商是否有备用高可用线路可切换。"
+      ],
+      "avoid": [
+        "遇到 529 千万别反复折腾账号重新绑卡或频繁切代理地区，反而平白给自己制造风控风险。"
+      ],
+      "faqs": [
+        {
+          "q": "报 529 overloaded_error 会扣我的 API 费用吗？",
+          "a": "不会。529 属于服务端拒绝处理请求，正常不会产生输出计费。"
+        },
+        {
+          "q": "为什么晚上国内 10 点以后特别容易遇到 529？",
+          "a": "正好撞上美国东海岸上午办公写代码高峰，全球 Claude Code 与企业 API 流量叠加最密集。"
+        }
+      ],
+      "related_guide": "claude-code-api-relay-guide",
+      "recommended_sku_id": 16
+    },
+    {
+      "slug": "claude-app-unavailable-region",
+      "platform": "claude",
+      "category_label": "地区与登录",
+      "error_code": "Claude is currently unavailable in your region",
+      "title": "Claude 提示 unavailable in your region 怎么解决？地区封锁排查清单",
+      "severity": "high",
+      "summary": "打开 claude.ai 直接提示当前地区不可用，排查香港落地、DNS/WebRTC 泄露与浏览器环境。",
+      "quick_answer": "Claude 对地区校验比 ChatGPT 严格得多，不仅封中国大陆与香港/澳门节点，还会检查 IP 广播库归属地与浏览器缓存。必须固定使用美国、日本、新加坡或欧洲等官方明确支持地区的纯净原生节点，清空 claude.ai Cookie 后开无痕窗口打开；如只为写代码，直接接 API 中转完全不受网页地区弹窗折磨。",
+      "causes": [
+        "节点出口位于香港、澳门或被识别为非支持地区的广播 IP 段。",
+        "代理规则漏掉了 claude.ai / anthropic.com 的鉴权与 CDN 子域名，导致部分请求走直连暴露地区。",
+        "之前误用不支持地区访问后，浏览器缓存了地区拒绝状态。"
+      ],
+      "steps": [
+        "将代理切至美国、日本或新加坡原生节点（严禁香港节点，且关闭自动按延迟乱切的策略组）。",
+        "检查代理规则把 claude.ai、anthropic.com、statsigapi.net 统一走同一支持地区出口。",
+        "清理浏览器关于 claude.ai 的 Cookie/本地存储，用无痕窗口重新打开核验。",
+        "如果多次换节点仍被网页拦，直接改用 Claude API 满血中转接入本地客户端或 IDE，省去网页环境折腾。"
+      ],
+      "avoid": [
+        "不要在刚出现地区拦截时立刻换 5 个国家节点连续登录，极易在登进去后直接触发封号。"
+      ],
+      "faqs": [
+        {
+          "q": "台湾或新加坡节点支持 Claude 吗？",
+          "a": "新加坡、日本、美国、台湾都在官方支持列表内，但前提是出口 IP 本身未被数据库误判为香港或高风险代理。"
+        },
+        {
+          "q": "手机端 Claude App 同样提示地区不可用怎么处理？",
+          "a": "先切好全局/TUN 支持区节点，彻底杀掉 App 进程后重开；部分情况还需检查手机定位服务权限是否给到了 App。"
+        }
+      ],
+      "related_guide": "claude-ban-check-prevent",
+      "recommended_sku_id": 16
+    },
+    {
+      "slug": "claude-phone-verification-failed",
+      "platform": "claude",
+      "category_label": "接码与验证",
+      "error_code": "Unable to send verification code (Claude)",
+      "title": "Claude 注册收不到短信 / 提示 Unable to send verification code 怎么解决？",
+      "severity": "high",
+      "summary": "注册 Claude 账号卡在海外手机号发码失败或号段被拒，讲清号码要求与零折腾替代方案。",
+      "quick_answer": "Claude 注册对手机号要求极其苛刻，几乎屏蔽了所有 VoIP 虚拟号、低价公共接码段以及不支持地区号段，且出口 IP 所在国家与手机号归属地跨度过大也会直接拒绝发码。若没有干净实体海外号码，与其花钱买号后大概率几天被风控封掉，不如直接用免注册养号的 Claude API 满血中转。",
+      "causes": [
+        "填入的号码属于 VoIP 虚拟号段（Google Voice、TextNow 等）或已被高频滥用的接码池号码。",
+        "当前代理节点国家与手机号国家不一致，或者节点 IP 本身已进入 Anthropic 风控灰名单。",
+        "短时间多次点击发送验证码触发发码频率锁死。"
+      ],
+      "steps": [
+        "先确认选用的国家区号在 Anthropic 官方支持清单内（美国、英国、日本、新加坡等实体卡段）。",
+        "将代理节点固定到与手机号一致或同大区的纯净线路，开全新无痕窗口静置 20 分钟后再试 1 次。",
+        "检查邮箱本身信誉（优先用使用多年的 Gmail / Outlook 个人主邮，避开临时一次性邮箱）。",
+        "如果核心需求是写代码（Claude Code / Cursor）或长文处理，直接采用满血 API 中转跳过注册养号全流程。"
+      ],
+      "avoid": [
+        "不要连续花钱买 5–10 个廉价接码号硬怼，即便侥幸收到码，同 IP 连刷的账号通常撑不过 48 小时就会被封。"
+      ],
+      "faqs": [
+        {
+          "q": "用国外亲友的实体手机号帮收一次验证码安全吗？",
+          "a": "注册通过率高很多，但后续若日常使用节点依然是万人共享机场，依然可能触发封号，需配合固定纯净 IP。"
+        },
+        {
+          "q": "为什么收到了验证码输入后还是直接弹出 Account Disabled？",
+          "a": "说明短信本身过了，但后台综合评估节点 IP、浏览器指纹或邮箱风险后直接触发了注册即封策略。"
+        }
+      ],
+      "related_guide": "claude-ban-check-prevent",
+      "recommended_sku_id": 16
+    },
+    {
+      "slug": "claude-desktop-device-check-failed",
+      "platform": "claude",
+      "category_label": "API 与 IDE 报错",
+      "error_code": "Claude Desktop / Claude Code login loop or device check failed",
+      "title": "Claude Desktop / Claude Code 登录循环、设备校验失败或连不上怎么修？",
+      "severity": "medium",
+      "summary": "桌面端登录点完授权回跳空白、终端 Claude Code 报连接超时或设备校验异常，3 分钟搞定代理与环境变量。",
+      "quick_answer": "Claude Desktop 登录循环或 Claude Code 终端连不上，80% 是因为桌面客户端和命令行默认不走浏览器的局部代理（只开了浏览器插件没开 TUN/系统代理或没配终端 HTTP_PROXY），其次是账号风控或旧凭据损坏。开启代理 TUN 模式、给终端 export 代理变量，或直接为 Claude Code 配置中转 API 变量即可秒通。",
+      "causes": [
+        "仅给浏览器配了代理扩展，macOS/Windows 桌面 App 与命令行终端走了直连导致 OAuth 回调超时。",
+        "本地 ~/.claude 或 Claude Desktop 缓存了过期/被封账号的旧会话凭证，引发无限回跳登录页。",
+        "开启了企业安全软件/SSL 抓包工具干扰了客户端 TLS 证书校验。"
+      ],
+      "steps": [
+        "先在代理客户端开启「TUN / 增强模式」，确保系统级进程和终端流量全部经由干净支持区节点出站。",
+        "终端使用 Claude Code 时检查是否设置了 HTTP_PROXY / HTTPS_PROXY，并用 curl 测试能否直达目标 API 端点。",
+        "遇到桌面端无限登录回跳：彻底退出 Claude Desktop，清理应用缓存目录并把默认浏览器临时切换为无插件的 Chrome/Safari 重试授权。",
+        "若使用满血 API 中转跑 Claude Code，直接配置 ANTHROPIC_BASE_URL 与 ANTHROPIC_AUTH_TOKEN，彻底绕开官网 OAuth 登录弹窗。"
+      ],
+      "avoid": [
+        "不要在终端同时混配多套冲突的代理变量与旧版 API Key，先用 env | grep -iE 'proxy|anthropic' 查干净。"
+      ],
+      "faqs": [
+        {
+          "q": "浏览器打开 claude.ai 正常，为什么命令行跑 claude 就报 fetch failed？",
+          "a": "因为 Node.js/CLI 默认不会读取 macOS/Windows 系统 PAC 代理，必须开代理软件 TUN 模式或在终端显式设置 HTTPS_PROXY。"
+        },
+        {
+          "q": "切换成满血中转 API 后还能用 Claude Code 的 MCP 和多文件编辑功能吗？",
+          "a": "只要中转支持标准 Anthropic Messages 接口与 Tool Use，Claude Code 全部核心编程、多文件编辑与 MCP 工具都能正常用。"
+        }
+      ],
+      "related_guide": "claude-desktop-device-check-guide",
+      "recommended_sku_id": 16
+    },
+    {
+      "slug": "gemini-not-available-in-country",
+      "platform": "gemini",
+      "category_label": "地区与登录",
+      "error_code": "Gemini isn't currently supported in your country",
+      "title": "Gemini 提示 isn't currently supported in your country 怎么解决？账号归属与节点双修",
+      "severity": "high",
+      "summary": "换了美国节点打开 Gemini 依然提示地区暂不支持？核心在于 Google 账号底层国家归属与付款资料未对齐。",
+      "quick_answer": "打开 Gemini 提示所在地区暂不支持，很多时候**不是代理没生效，而是你的 Google 账号底层关联地区（Account Country）被锁定在了香港或中国大陆**。必须同时满足「支持区纯净节点（美/日/新/台）+ Google 账号关联地区在支持区 + 清理不合规旧付款资料」三件事才能彻底放行。",
+      "causes": [
+        "Google 账号历史上绑过中国大陆/香港手机号或付款资料，底层关联国家被锁在非支持区。",
+        "代理规则只走了 gemini.google.com，漏掉了 googleapis.com 或 accounts.google.com，被识别出真实出口。",
+        "开启了浏览器定位或 IPv6 直连泄露，导致 Google 判定实际位置在受限区域。"
+      ],
+      "steps": [
+        "访问 policies.google.com/terms 查看页面底部显示的「您的账号关联国家/地区」，若显示香港/中国，说明账号本身被锁区。",
+        "进入 pay.google.com 检查付款资料，关闭旧的非支持区付款资料（操作前确认无未结余额/订阅），或另启一个干净美区 Google 账号。",
+        "将代理固定到美国或日本原生节点并开启完整分流（含 google.com、googleapis.com、gstatic.com），关闭 IPv6 泄露。",
+        "开通高阶模型与长上下文需求，可直接选用美区 iOS 礼品卡质保订阅的 Gemini Ultra 5x/20x，免自备美卡。"
+      ],
+      "avoid": [
+        "不要刚改完 Google 账号地区就立刻去绑国内卡硬冲付费，容易把新美区付款资料直接触发风控停用。"
+      ],
+      "faqs": [
+        {
+          "q": "怎么向 Google 申请把账号关联国家改到美国？",
+          "a": "可在 Google 官方「请求更改关联地区」表单提交申请（需先稳定使用目标区 IP 一段时间），但审核较慢，急用建议另建干净美区号。"
+        },
+        {
+          "q": "手机端 Gemini App 搜不到或打不开怎么办？",
+          "a": "iOS 需使用美区 Apple ID 在 App Store 下载，Android 需美区 Play 商店且打开代理 TUN 模式。"
+        }
+      ],
+      "related_guide": "gemini-region-fix",
+      "recommended_sku_id": 26
+    },
+    {
+      "slug": "google-one-payment-country-mismatch",
+      "platform": "gemini",
+      "category_label": "支付与拒付",
+      "error_code": "Couldn't complete your purchase. Check that you have the correct country",
+      "title": "订阅 Gemini / Google One 提示 Check that you have the correct country 怎么解决？",
+      "severity": "high",
+      "summary": "在 Google Play 或 Google One 升级 Gemini 会员时被锁区拦下，讲清跨区锁卡机制与美区 iOS 礼品卡绕过法。",
+      "quick_answer": "Google 报错 Check that you have the correct country 说明系统检测到你的真实网络位置、Google Play 国家设置与支付卡发卡地三者不一致（跨区低价锁卡）。Google 对网页/Play 跨区锁死极严，换卡往往照样失败；最稳的免卡解法是通过美区 iOS App Store 礼品卡质保通道订阅 Gemini Ultra。",
+      "causes": [
+        "Google Play 账号地区设在土耳其/尼日利亚/美国等区域，但付款卡发卡行或出口 IP 不在对应国家。",
+        "Google 账号下并存多个不同国家的付款资料（Payment Profiles），结账时冲突触发风控。",
+        "频繁切换 VPN 国家后立刻在 Google Pay 发起订阅，触发地域异常拦截。"
+      ],
+      "steps": [
+        "打开 pay.google.com → 设置，检查名下是否存在多个不同国家的付款资料，只保留单一目标国家资料。",
+        "确认当前代理 IP 与付款资料国家严格一致，且关闭定位与浏览器多地区切换。",
+        "如果目的是跨区低价强买 Google One，Google 现行风控极难用国内卡或虚拟卡绕过，切勿反复提交导致 Google 支付账户被封（OR-HDT-01 / OR-CCSEH-05）。",
+        "需要稳定用上 Gemini Ultra 5x/20x 与 Nano Banana Pro 影像创作，优先走美区 iOS 礼品卡质保订阅。"
+      ],
+      "avoid": [
+        "千万不要在连续被拒后疯狂上传假地址账单去申诉 Google Payments，一旦付款账号被永久暂停很难恢复。"
+      ],
+      "faqs": [
+        {
+          "q": "Google Play 余额已经充进去了却提示国家不对花不出去怎么办？",
+          "a": "Google Play 锁区极严，只有在目标国家真实本土网络环境下才容易消费，所以现在不建议自己买美区 Play 礼品卡冒险，iOS 礼品卡更稳。"
+        },
+        {
+          "q": "走美区 iOS 礼品卡开通的 Gemini Ultra 能在电脑网页端用吗？",
+          "a": "可以。订阅生效后与同一个 Google 账号同步，电脑浏览器登 gemini.google.com 同样享有权益。"
+        }
+      ],
+      "related_guide": "gemini-region-fix",
+      "recommended_sku_id": 26
+    },
+    {
+      "slug": "gemini-workspace-admin-disabled",
+      "platform": "gemini",
+      "category_label": "地区与登录",
+      "error_code": "You don't have access to Gemini",
+      "title": "Gemini 提示 You don't have access to Gemini 怎么处理？教育号/企业号与年龄限制排查",
+      "severity": "medium",
+      "summary": "登录 Gemini 提示无权访问，常见于学校教育邮箱、公司 Workspace 账号未开权限或未满 18 岁年龄校验。",
+      "quick_answer": "提示 You don't have access to Gemini 绝大多数不是网络问题，而是你登录了企业/学校管理的 Google Workspace 账号（管理员关闭了早期访问或 AI 服务），或是个人账号出生日期未满 18 岁、被纳入受监护家庭组。直接切回普通个人 @gmail.com 成年人账号登录即可立刻恢复。",
+      "causes": [
+        "浏览器默认登录了学校 .edu 邮箱或公司企业 Workspace 账号，管理员未开启 Gemini 开关。",
+        "个人 Google 账号生日信息填写小于 18 岁，或尚未通过 Google 年龄验证。",
+        "账号曾加入其他人的家庭组（Family Group），受家庭组地区或订阅归属冲突影响无法单独开会员。"
+      ],
+      "steps": [
+        "点击右上角 Google 头像，确认当前激活的是个人 @gmail.com 账号，而不是公司/学校后缀账号。",
+        "前往 myaccount.google.com/personal-info 核对出生日期是否已满 18 周岁。",
+        "若需要使用企业/教育账号，联系对应 IT 管理员在 Google Admin 控制台开启 Gemini 与早期访问应用开关。",
+        "计划开通 Gemini Ultra 5x/20x 个人会员前，检查并退出异常跨区家庭组，确保个人号状态干净。"
+      ],
+      "avoid": [
+        "不要用随时可能回收毕业注销的学校教育邮箱去买长期付费订阅或存重要项目资料。"
+      ],
+      "faqs": [
+        {
+          "q": "个人 Gmail 生日改成年满 18 岁后需要验证身份证吗？",
+          "a": "部分地区/老号改生日可能会触发年龄验证提示，若嫌麻烦直接另注册一个资料干净的美区个人 Gmail 更快。"
+        },
+        {
+          "q": "一个浏览器登了多个 Gmail 账号总自动跳回公司号怎么办？",
+          "a": "建议用 Chrome 独立 Profile（多用户配置）把个人 AI 专用 Gmail 与工作邮箱彻底隔离，既防串号又减少风控。"
+        }
+      ],
+      "related_guide": "gemini-region-fix",
+      "recommended_sku_id": 26
+    },
+    {
+      "slug": "gemini-429-resource-exhausted",
+      "platform": "gemini",
+      "category_label": "API 与 IDE 报错",
+      "error_code": "429 RESOURCE_EXHAUSTED (Gemini API)",
+      "title": "Gemini API / AI Studio 报 429 RESOURCE_EXHAUSTED 怎么解决？配额与订阅边界说明",
+      "severity": "medium",
+      "summary": "调用 Gemini API 出现 429 RESOURCE_EXHAUSTED，分清免费层每分钟限流、日限额用尽与会员权益区别。",
+      "quick_answer": "429 RESOURCE_EXHAUSTED 是 Google Gemini API 配额耗尽报错：免费层（Free Tier）对每分钟请求数（RPM）、每分钟 Token（TPM）与每日请求（RPD）都有较紧上限，尤其长上下文调用几轮就满。先在 AI Studio 查具体撞的是分钟限额还是日限额；日常重度对话/多模态创作直接用 Gemini Ultra 会员更省心，API 刚需则需绑账单切付费层或分流。",
+      "causes": [
+        "Google AI Studio 免费层并发或每日请求配额用尽，特别是调旗舰 Pro 模型时免费额度更紧凑。",
+        "单次请求塞入超长文档、视频或代码库，瞬间打穿单分钟 TPM 上限。",
+        "误以为开了网页端 Gemini 会员，AI Studio 的 API Key 也会同步变无限额（两者分开计费）。"
+      ],
+      "steps": [
+        "登录 Google AI Studio → Rate Limits 面板，核对当前到底是 RPM/TPM（等 1 分钟恢复）还是 RPD（需等太平洋时间午夜重置）。",
+        "脚本与第三方客户端里加入 429 指数退避重试，并把大上下文拆分或切用 Flash 轻量模型分担高频请求。",
+        "若你是为了写代码或深度科研，日常对话/文档分析直接走 Gemini Ultra 5x/20x 网页订阅，代码 IDE 接入可配合 Claude API 满血中转。",
+        "必须用官方 Gemini API 付费层时，需在 Google Cloud Billing 绑定合规外币卡并留意单日预算告警。"
+      ],
+      "avoid": [
+        "不要为白嫖免费额度批量注册十几个 Google 小号轮询 Key，极易触发整个关联设备风控。"
+      ],
+      "faqs": [
+        {
+          "q": "买了 Gemini Ultra 订阅，AI Studio 里的 API 还会报 429 吗？",
+          "a": "会的。Gemini Ultra 是消费端应用订阅（网页/App/多模态套件），AI Studio / Vertex API 走独立的 Google Cloud 计费体系。"
+        },
+        {
+          "q": "免费层 429 每天几点刷新配额？",
+          "a": "通常按美国太平洋时间（PT）午夜 00:00 重置，对应北京时间下午 15:00（夏令时）或 16:00（冬令时）。"
+        }
+      ],
+      "related_guide": "chatgpt-vs-claude-vs-gemini",
+      "recommended_sku_id": 26
+    },
+    {
+      "slug": "codex-sms-code-not-received",
+      "platform": "codex",
+      "category_label": "接码与验证",
+      "error_code": "Codex / OpenAI SMS code not received or expired",
+      "title": "Codex / OpenAI 短信验证码收不到或提示过期怎么办？自助接码避坑步骤",
+      "severity": "medium",
+      "summary": "输入美国手机号后迟迟收不到 OpenAI 短信验证码或填入报已过期，排查格式错误、冷却锁与换号节奏。",
+      "quick_answer": "Codex / OpenAI 短信收不到，常见三个细节失误：① 输入框里重复填了 +1 或带横杠空格；② 页面停留过久验证码过期；③ 选到了被运营商延迟或拦截的号码。先核对纯 10 位号码格式，超过 90 秒没收到立刻在自助平台释放换新号（别死等），若连续失败 3 次先停 20 分钟解冷却。",
+      "causes": [
+        "选好美国区号 +1 后，输入框里又多贴了一个 1 或 +1，导致发到了错误号码。",
+        "国际短信通道偶发延迟超过 2 分钟，收到时验证码已失效。",
+        "同一账号短时间反复点 Resend code，触发 OpenAI 静默停止下发短信。"
+      ],
+      "steps": [
+        "核对格式：国家选 United States (+1)，输入框只填 10 位纯数字（如 2135550199），去掉括号、空格和横杠。",
+        "发起短信后盯住接码面板 60–90 秒；若超时无短信，按卡密规则直接释放当前号码换取新号码，不要一直对同一个号点重发。",
+        "确认浏览器与终端走干净海外节点（勿用高风险共享 IP），无痕窗口下发成功率更高。",
+        "收到 6 位数字后第一时间手动敲入提交，避免复制带入看不见的空格触发 expired。"
+      ],
+      "avoid": [
+        "不要在还没点 OpenAI 页面「Send code」之前就提前点完接码平台的完成/释放按钮。"
+      ],
+      "faqs": [
+        {
+          "q": "自助接码卡密如果某个号没收到短信会白扣费吗？",
+          "a": "正规自助接码卡密在超时未收到短信前可取消释放并重取新号，确认收到验证码并激活成功才算消耗。"
+        },
+        {
+          "q": "Codex 激活需要美国手机号，其他国家号码可以吗？",
+          "a": "支持区内的实体号码大多可用，但美区实体段对 OpenAI / Codex 兼容性最高、成功率最稳。"
+        }
+      ],
+      "related_guide": "codex-sms-verify-guide",
+      "recommended_sku_id": 14
+    },
+    {
+      "slug": "cursor-claude-connection-failed",
+      "platform": "codex",
+      "category_label": "API 与 IDE 报错",
+      "error_code": "Connection failed / Unable to reach the model provider",
+      "title": "Cursor / Claude Code 提示 Connection failed 无法连接模型怎么修？IDE 网络与中转配置",
+      "severity": "medium",
+      "summary": "在 Cursor、Windsurf、Cline 或 Claude Code 接入 API 时报 Connection failed，4 步搞定 Base URL、代理与 HTTP/2 冲突。",
+      "quick_answer": "IDE 提示 Connection failed 或 Unable to reach the model provider，90% 是三个配置坑：① Base URL 末尾多写或漏写了 /v1（不同客户端规则不同）；② 代理软件没开 TUN 且 Cursor 的 HTTP/2 与本地代理冲突；③ API Key 带了多余空格或模型名拼写不对。按下面 4 步逐条核对基本 2 分钟修好。",
+      "causes": [
+        "Base URL 格式填错（例如 Anthropic 兼容端多填了 /v1/messages，或 OpenAI 兼容端漏填 /v1）。",
+        "Cursor 默认走 HTTP/2 长连接，与部分本地代理内核存在兼容性断流。",
+        "中转 API Key 失效、余额耗尽，或在客户端勾选了该中转未映射的模型 ID。"
+      ],
+      "steps": [
+        "在 Cursor 设置中搜索 HTTP Compatibility Mode，将默认 HTTP/2 切换为 HTTP/1.1，重启编辑器测试（最常见立效解）。",
+        "核对代理客户端是否开启 TUN/系统代理，并打开终端用 curl 带上你的 Base URL 与 Key 发一条最小请求验证链路本身通不通。",
+        "逐字核对 Base URL 规范：Claude Code 一般填根域名（不带 /v1/messages），OpenAI 兼容类插件通常以 /v1 结尾，去掉首尾空格。",
+        "检查所选模型名称是否在当前套餐/中转可用列表内；需稳定满血接入可直接选用标准 Anthropic 兼容的 Claude API $100 中转。"
+      ],
+      "avoid": [
+        "不要在排查时同时开启两个代理软件（如系统代理 + 另一款客户端 TUN 互抢端口），必导致 IDE 全部断流。"
+      ],
+      "faqs": [
+        {
+          "q": "Cursor 里填自定义 API Key 后，还能用 Agent / Composer 模式吗？",
+          "a": "Cursor 官方对自带 Key 模式有功能边界限制（部分官方专属功能仅限官方订阅）；如需满血 Agent 编程体验，推荐直接在终端搭配 Claude Code 接满血中转或用 Codex Pro 订阅。"
+        },
+        {
+          "q": "报 401 Unauthorized 和 Connection failed 区别在哪？",
+          "a": "Connection failed 是网络/URL 根本没连上或握手失败；401 是已经连上服务器，但 API Key 填错、过期或权限头不对。"
+        }
+      ],
+      "related_guide": "cursor-vs-claude-code-vs-codex",
+      "recommended_sku_id": 16
+    },
+    {
+      "slug": "apple-id-locked-or-store-unavailable",
+      "platform": "apple",
+      "category_label": "地区与登录",
+      "error_code": "Your Apple Account has been locked / Account not in this store",
+      "title": "美区 Apple ID 提示账号已锁定或不在当前商店怎么办？安全登录与下载避坑",
+      "severity": "high",
+      "summary": "用美区 Apple ID 下载 ChatGPT / Claude / Gemini 时弹出账号已锁定、未激活或不在当前商店，防锁机正确姿势。",
+      "quick_answer": "出现 Your Apple Account has been locked 通常是多人共用免费共享美区 ID 触发苹果安全风控，或频繁换设备登录未绑定密保；Account not in this store 则代表 App Store 尚未成功切到美区。**务必只在 App Store 里登美区号（绝不登进手机 iCloud 设置）**，长期更新与内购建议用带密保的独享耐用美区 ID。",
+      "causes": [
+        "使用了网上公开流传的免费共享美区 ID，几十人同时登或有人输错密码触发苹果自动锁定。",
+        "直接从手机「系统设置顶部 Apple 账户（iCloud）」登录他人账号，存在极大锁机与通讯录同步风险。",
+        "刚刚退出国区 ID 但未彻底刷出美区首页，直接点外链跳转提示 Account not in this store。"
+      ],
+      "steps": [
+        "打开 iPhone「App Store」→ 点右上角头像 → 划到最底部点「退出登录」（千万别在系统设置 iCloud 里退主号）。",
+        "输入独享美区 Apple ID 与密码登录；若弹出提示「Account not in this store」，点 Change Store 确认即可自动切回美区商店。",
+        "搜索 ChatGPT（核对开发者为 OpenAI）或 Claude / Gemini 下载，下载完后随时可切回你自己的国区 ID，不影响已装 App 正常使用。",
+        "如原免费共享号已报 locked，直接弃用，换成带完整密保可改密码的独享美区/港区 Apple ID，避免每次更新 App 都卡住。"
+      ],
+      "avoid": [
+        "绝对不要在「设置 → iCloud」登录任何非本人注册的第三方 Apple ID，防止开启查找我的 iPhone 导致设备被远程锁定！"
+      ],
+      "faqs": [
+        {
+          "q": "用美区 ID 下完 ChatGPT 后切回国区 ID，以后能正常更新吗？",
+          "a": "App 正常使用不受影响，但在 App Store 点更新时需要再次验证当时下载该 App 的美区 ID 密码，所以拥有一个自己的独享美区号最省心。"
+        },
+        {
+          "q": "独享带密保的美区 Apple ID 拿到手后第一件事做什么？",
+          "a": "先在 appleid.apple.com 修改登录密码与密保问题（或按说明绑定自己的备用保护方式），再只到 App Store 里登录下载。"
+        }
+      ],
+      "related_guide": "us-apple-id-download-chatgpt-guide",
+      "recommended_sku_id": 9
+    }
+  ]
+}

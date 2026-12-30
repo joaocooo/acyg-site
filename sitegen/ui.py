@@ -268,10 +268,11 @@ def render_shell(
         ("home", url_for("/", lang), t("直充目录", lang)),
         ("agents", url_for("/agents/", lang), t("Agent 官网", lang)),
         ("tools", url_for("/tools/", lang), t("免费工具", lang)),
+        ("errors", url_for("/errors/", lang), t("报错库", lang)),
         ("guides", url_for("/guides/", lang), t("避坑指南", lang)),
     ]
     hub_nav_keys = {"chatgpt", "gemini", "claude", "codex"}
-    effective_nav = "home" if active_nav in hub_nav_keys else active_nav
+    effective_nav = "home" if active_nav in hub_nav_keys else ("errors" if active_nav == "status" else active_nav)
     nav_parts = []
     for key, href, label in nav_items:
         cls_attr = ' class="active"' if key == effective_nav else ""
@@ -402,11 +403,13 @@ def render_shell(
             <li><a href="{url_for('/codex/', lang)}">{esc('Codex 接码与点数', lang)}</a></li>
             <li><a href="{url_for('/agents/', lang)}">{esc('主流 Agent 官网导航', lang)}</a></li>
             <li><a href="{url_for('/tools/', lang)}">{esc('AI 省钱算账与报错诊断', lang)}</a></li>
+            <li><a href="{url_for('/status/', lang)}">{esc('AI 官方服务实时状态', lang)}</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <p class="footer-heading">{esc('高频避坑指南', lang)}</p>
           <ul>
+            <li><a href="{url_for('/errors/', lang)}">{esc('30 条英文报错急救库', lang)}</a></li>
             <li><a href="{url_for('/guides/', lang)}">{esc('全部购前与排障指南', lang)}</a></li>
             <li><a href="{url_for('/guide/card-declined/', lang)}">{esc('ChatGPT 银行卡被拒解决', lang)}</a></li>
             <li><a href="{url_for('/guide/chatgpt-plus-renew/', lang)}">{esc('Plus / Pro 原号续费方法', lang)}</a></li>
