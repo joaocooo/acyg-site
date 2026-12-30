@@ -126,7 +126,8 @@ def render_errors_index_page(
             <div class="hero-cta">
               <a class="btn btn-primary" href="#error-directory">{esc('搜索报错原话', lang)}</a>
               <a class="btn btn-outline" href="{url_for('/status/', lang)}">{esc('先查官方是否宕机 →', lang)}</a>
-              <a class="btn btn-soft" href="{url_for('/tools/', lang)}">{esc('免费算账与截图打码工具', lang)}</a>
+              <a class="btn btn-soft" href="{url_for('/bookmarklet/', lang)}">{esc('零安装书签 / iOS 快捷指令', lang)}</a>
+              <a class="btn btn-soft" href="/en/errors/">English Hub ↗</a>
             </div>
           </div>
         </div>
@@ -224,6 +225,7 @@ def render_errors_index_page(
         body_html=body,
         json_lds=[item_list_ld, faq_ld, crumb_ld],
         updated_date=updated_date,
+        en_href=base_url.rstrip("/") + "/en/errors/",
     )
 
 
@@ -314,6 +316,7 @@ def render_error_detail_page(
             <div class="error-code-actions">
               <button type="button" class="btn btn-soft btn-sm" data-copy-text="{html.escape(err['error_code'], quote=True)}" data-copy-done="{esc('已复制原话', lang)}">{esc('复制报错原话', lang)}</button>
               <a class="btn btn-outline btn-sm" href="{url_for('/status/', lang)}">{esc('先查官方是否宕机', lang)}</a>
+              <a class="btn btn-soft btn-sm" href="/en/errors/{err['slug']}/">English</a>
             </div>
           </div>
 
@@ -435,6 +438,7 @@ def render_error_detail_page(
         json_lds=[article_ld, howto_ld, faq_ld, crumb_ld],
         updated_date=updated_date,
         og_type="article",
+        en_href=base_url.rstrip("/") + f"/en/errors/{err['slug']}/",
     )
 
 

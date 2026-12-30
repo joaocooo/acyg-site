@@ -21,7 +21,13 @@ from pathlib import Path
 from typing import Any
 
 from sitegen.catalog import load_catalog, normalize_products
-from sitegen.config import ASSETS_DIR, DEFAULT_DIST, ERRORS_PATH, GUIDES_PATH, IMAGE_CACHE_DIR, LINKS_PATH, ROOT
+from sitegen.config import ALERTS_PATH, ASSETS_DIR, DEFAULT_DIST, ERRORS_EN_PATH, ERRORS_PATH, GUIDES_PATH, IMAGE_CACHE_DIR, LINKS_PATH, ROOT
+from sitegen.en_and_extras import (
+    render_alert_page,
+    render_bookmarklet_page,
+    render_en_error_detail_page,
+    render_en_errors_index_page,
+)
 from sitegen.growth_pages import (
     render_embed_page,
     render_error_detail_page,
@@ -69,9 +75,11 @@ def build_site(
     guides_cfg = json.loads(GUIDES_PATH.read_text(encoding="utf-8"))
     links_cfg = json.loads(LINKS_PATH.read_text(encoding="utf-8"))
     errors_cfg = json.loads(ERRORS_PATH.read_text(encoding="utf-8")) if ERRORS_PATH.exists() else {"platforms": [], "errors": []}
+    errors_en_cfg = json.loads(ERRORS_EN_PATH.read_text(encoding="utf-8")) if ERRORS_EN_PATH.exists() else {"platforms": [], "errors": {}}
+    alerts_cfg = json.loads(ALERTS_PATH.read_text(encoding="utf-8")) if ALERTS_PATH.exists() else {"alerts": []}
     updated_date = str(snapshot.get("fetched_at") or "")[:10] or dt.date.today().isoformat()
 
-    rel_paths: list[str] = ["/", "/agents/", "/tools/", "/errors/", "/status/", "/guides/", "/links/"]
+    rel_paths: list[str] = ["/", "/agents/", "/tools/", "/errors/", "/status/", "/bookmarklet/", "/guides/", "/links/"]
     for hub in guides_cfg["hubs"]:
         rel_paths.append(f"/{hub['slug']}/")
     for p in products:
@@ -80,6 +88,16 @@ def build_site(
         rel_paths.append(f"/guide/{g['slug']}/")
     for err in errors_cfg.get("errors", []):
         rel_paths.append(f"/errors/{err['slug']}/")
+    for al in alerts_cfg.get("alerts", []):
+        rel_paths.append(f"/alert/{al['slug']}/")
+
+    en_error_rel_paths: list[str] = []
+    if errors_en_cfg.get("errors"):
+        en_error_rel_paths.append("/errors/")
+        for err in errors_cfg.get("errors", []):
+            if err["slug"] in errors_en_cfg["errors"]:
+                en_error_rel_paths.append(f"/errors/{err['slug']}/")
+    en_abs_paths = [f"/en{rp}" for rp in en_error_rel_paths]
 
     # Atomic stage build inside sibling temp directory
     dist_dir.parent.mkdir(parents=True, exist_ok=True)
@@ -132,11 +150,22 @@ def build_site(
                 url_for("/embed/", lang),
                 render_embed_page(products, errors_cfg, lang, base_url, updated_date),
             )
+            write_page(
+                tmp_dir,
+                url_for("/bookmarklet/", lang),
+                render_bookmarklet_page(lang, base_url, updated_date),
+            )
             for err in errors_cfg.get("errors", []):
                 write_page(
                     tmp_dir,
                     url_for(f"/errors/{err['slug']}/", lang),
                     render_error_detail_page(err, errors_cfg.get("errors", []), products, guides_cfg, lang, base_url, updated_date),
+                )
+            for al in alerts_cfg.get("alerts", []):
+                write_page(
+                    tmp_dir,
+                    url_for(f"/alert/{al['slug']}/", lang),
+                    render_alert_page(al, errors_cfg, products, lang, base_url, updated_date),
                 )
             for hub in guides_cfg["hubs"]:
                 write_page(
@@ -157,6 +186,21 @@ def build_site(
                     render_guide_page(g, products, guides_cfg["guides"], lang, base_url, updated_date),
                 )
 
+        if errors_en_cfg.get("errors"):
+            write_page(
+                tmp_dir,
+                "/en/errors/",
+                render_en_errors_index_page(errors_cfg, errors_en_cfg, base_url, updated_date),
+            )
+            for err in errors_cfg.get("errors", []):
+                err_en = errors_en_cfg["errors"].get(err["slug"])
+                if err_en:
+                    write_page(
+                        tmp_dir,
+                        f"/en/errors/{err['slug']}/",
+                        render_en_error_detail_page(err, err_en, errors_cfg.get("errors", []), errors_en_cfg, base_url, updated_date),
+                    )
+
         b_origin = base_url.rstrip("/")
         page_images: dict[str, tuple[str, str]] = {
             "/": (f"{b_origin}/assets/og-card.png", "AI 极速补给站｜ChatGPT Plus · Pro · Gemini Ultra · Claude API 直充导购"),
@@ -168,7 +212,7 @@ def build_site(
 
         write_page(tmp_dir, "/404.html", render_404_page(base_url, updated_date))
         (tmp_dir / "robots.txt").write_text(build_robots(base_url), encoding="utf-8")
-        (tmp_dir / "sitemap.xml").write_text(build_sitemap(base_url, rel_paths, updated_date, page_images), encoding="utf-8")
+        (tmp_dir / "sitemap.xml").write_text(build_sitemap(base_url, rel_paths, updated_date, page_images, en_error_rel_paths), encoding="utf-8")
         (tmp_dir / "feed.xml").write_text(build_feed_xml(base_url, products, guides_cfg, updated_date), encoding="utf-8")
         (tmp_dir / "llms.txt").write_text(build_llms_txt(base_url, products, guides_cfg, updated_date, errors_cfg), encoding="utf-8")
         (tmp_dir / "llms-full.txt").write_text(build_llms_full_txt(base_url, products, guides_cfg, updated_date, errors_cfg), encoding="utf-8")
@@ -181,7 +225,7 @@ def build_site(
         if effective_key:
             (tmp_dir / f"{effective_key}.txt").write_text(effective_key + "\n", encoding="utf-8")
         (tmp_dir / "indexnow-urls.json").write_text(
-            json.dumps({"rel_paths": rel_paths, "updated_date": updated_date}, ensure_ascii=False, indent=2) + "\n",
+            json.dumps({"rel_paths": rel_paths, "extra_paths": en_abs_paths, "updated_date": updated_date}, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )
 
@@ -205,7 +249,7 @@ def build_site(
     if do_ping_indexnow:
         if not effective_key:
             raise RuntimeError("使用 --ping-indexnow 时必须提供 --indexnow-key、环境变量 INDEXNOW_KEY 或 data/indexnow.key")
-        ping_indexnow(base_url, effective_key, rel_paths)
+        ping_indexnow(base_url, effective_key, rel_paths, en_abs_paths)
 
     return {
         "updated_date": updated_date,
@@ -213,7 +257,9 @@ def build_site(
         "hubs": len(guides_cfg["hubs"]),
         "guides": len(guides_cfg["guides"]),
         "errors": len(errors_cfg.get("errors", [])),
-        "total_pages": len(rel_paths) * 2 + 3,
+        "errors_en": len(en_abs_paths),
+        "alerts": len(alerts_cfg.get("alerts", [])),
+        "total_pages": len(rel_paths) * 2 + len(en_abs_paths) + 3,
         "dist": str(dist_dir),
     }
 
@@ -231,14 +277,17 @@ def main() -> int:
 
     if args.ping_only:
         urls_file = Path(args.urls_file) if args.urls_file else (Path(args.dist) / "indexnow-urls.json")
+        extra_paths: list[str] = []
         if urls_file.exists():
-            rel_paths = json.loads(urls_file.read_text(encoding="utf-8")).get("rel_paths") or []
+            u_data = json.loads(urls_file.read_text(encoding="utf-8"))
+            rel_paths = u_data.get("rel_paths") or []
+            extra_paths = u_data.get("extra_paths") or []
         else:
             snapshot = load_catalog(offline=True)
             products = normalize_products(snapshot, offline=True)
             guides_cfg = json.loads(GUIDES_PATH.read_text(encoding="utf-8"))
             errors_cfg = json.loads(ERRORS_PATH.read_text(encoding="utf-8")) if ERRORS_PATH.exists() else {"errors": []}
-            rel_paths = ["/", "/agents/", "/tools/", "/errors/", "/status/", "/guides/", "/links/"]
+            rel_paths = ["/", "/agents/", "/tools/", "/errors/", "/status/", "/bookmarklet/", "/guides/", "/links/"]
             rel_paths.extend(f"/{h['slug']}/" for h in guides_cfg["hubs"])
             rel_paths.extend(f"/p/{p['clean_slug']}/" for p in products)
             rel_paths.extend(f"/guide/{g['slug']}/" for g in guides_cfg["guides"])
@@ -246,7 +295,7 @@ def main() -> int:
         key = load_indexnow_key(args.indexnow_key)
         if not key:
             raise RuntimeError("Missing IndexNow key")
-        ping_indexnow(args.base_url, key, rel_paths)
+        ping_indexnow(args.base_url, key, rel_paths, extra_paths)
         return 0
 
     summary = build_site(

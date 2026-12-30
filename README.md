@@ -32,8 +32,9 @@
 - [**Codex 接码与点数专区**](https://www.acyg.cc/codex/)：美国手机号自助短信验证与邀请活动点数
 - [**12 个主流 AI Agent 官网导航**](https://www.acyg.cc/agents/)：OpenAI Codex / ChatGPT、Claude / Claude Code、Google Antigravity、Google Gemini、Cursor、Windsurf、GitHub Copilot、Trae 等正版官方入口与配套订阅
 - [**AI 省钱算账器 & 报错诊断台**](https://www.acyg.cc/tools/)：10 秒算清 Plus/Pro/API 真实差价，支持导出对比图、截图本地打码与 iframe 嵌入
-- [**30 条英文报错急救库**](https://www.acyg.cc/errors/)：覆盖 Card Declined、429/529、Claude 封号、降智与美区 Apple ID 一错一页排障
+- [**30 条英文报错急救库**](https://www.acyg.cc/errors/)：覆盖 Card Declined、429/529、Claude 封号、降智与美区 Apple ID 一错一页排障（[English Hub](https://www.acyg.cc/en/errors/)）
 - [**AI 官方实时状态监测**](https://www.acyg.cc/status/)：实时探测 OpenAI / Claude / Gemini 官方状态，5 秒分清官方宕机与本地节点风控
+- [**零安装书签小工具 & iOS 快捷指令**](https://www.acyg.cc/bookmarklet/)：拖拽到书签栏或在 iPhone 快捷指令 15 秒配置一键报错自检
 
 ## 三、高频避坑与排障指南（共 21 篇）
 

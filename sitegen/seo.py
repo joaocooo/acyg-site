@@ -35,9 +35,11 @@ def build_sitemap(
     rel_paths: list[str],
     updated_date: str,
     page_images: dict[str, tuple[str, str]] | None = None,
+    en_error_rel_paths: list[str] | None = None,
 ) -> str:
     b = base_url.rstrip("/")
     page_images = page_images or {}
+    en_map = {rp: f"{b}/en{rp}" for rp in (en_error_rel_paths or [])}
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
@@ -47,19 +49,25 @@ def build_sitemap(
     for rp in rel_paths:
         sc = b + url_for(rp, "zh-CN")
         tc = b + url_for(rp, "zh-TW")
+        en = en_map.get(rp, "")
         prio = "1.0" if rp == "/" else ("0.9" if rp.startswith("/p/") or rp.count("/") == 2 else "0.8")
         freq = "daily" if rp == "/" or rp.startswith("/p/") else "weekly"
         img_info = page_images.get(rp)
-        for lang_code, loc in (("zh-CN", sc), ("zh-TW", tc)):
+        variants = [("zh-CN", sc), ("zh-TW", tc)]
+        if en:
+            variants.append(("en", en))
+        for lang_code, loc in variants:
             lines.append("  <url>")
             lines.append(f"    <loc>{html.escape(loc)}</loc>")
             lines.append(f'    <xhtml:link rel="alternate" hreflang="zh-Hans" href="{html.escape(sc)}"/>')
             lines.append(f'    <xhtml:link rel="alternate" hreflang="zh-Hant" href="{html.escape(tc)}"/>')
+            if en:
+                lines.append(f'    <xhtml:link rel="alternate" hreflang="en" href="{html.escape(en)}"/>')
             lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{html.escape(sc)}"/>')
             lines.append(f"    <lastmod>{updated_date}</lastmod>")
             lines.append(f"    <changefreq>{freq}</changefreq>")
             lines.append(f"    <priority>{prio}</priority>")
-            if img_info:
+            if img_info and lang_code != "en":
                 img_loc, img_title = img_info
                 lines.append("    <image:image>")
                 lines.append(f"      <image:loc>{html.escape(img_loc)}</image:loc>")
@@ -80,7 +88,7 @@ def build_feed_xml(
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<feed xmlns="http://www.w3.org/2005/Atom">',
-        f"  <title>{html.escape('AI 极速补给站（www.acyg.cc）· 避坑指南与直充目录更新')}</title>",
+        f"  <title>{html.escape('AI 极速补给站（www.acyg.cc）· 避坑指南与商品目录更新')}</title>",
         f'  <link href="{html.escape(b + "/feed.xml")}" rel="self" type="application/atom+xml"/>',
         f'  <link href="{html.escape(b + "/")}" rel="alternate" type="text/html"/>',
         f"  <id>{html.escape(b + '/feed.xml')}</id>",
@@ -165,8 +173,9 @@ def build_readme_md(
             f"- [**Codex 接码与点数专区**]({b}/codex/)：美国手机号自助短信验证与邀请活动点数",
             f"- [**{len(guides_cfg.get('agents', []))} 个主流 AI Agent 官网导航**]({b}/agents/)：{agent_names} 等正版官方入口与配套订阅",
             f"- [**AI 省钱算账器 & 报错诊断台**]({b}/tools/)：10 秒算清 Plus/Pro/API 真实差价，支持导出对比图、截图本地打码与 iframe 嵌入",
-            f"- [**{len((errors_cfg or {}).get('errors', []))} 条英文报错急救库**]({b}/errors/)：覆盖 Card Declined、429/529、Claude 封号、降智与美区 Apple ID 一错一页排障",
+            f"- [**{len((errors_cfg or {}).get('errors', []))} 条英文报错急救库**]({b}/errors/)：覆盖 Card Declined、429/529、Claude 封号、降智与美区 Apple ID 一错一页排障（[English Hub]({b}/en/errors/)）",
             f"- [**AI 官方实时状态监测**]({b}/status/)：实时探测 OpenAI / Claude / Gemini 官方状态，5 秒分清官方宕机与本地节点风控",
+            f"- [**零安装书签小工具 & iOS 快捷指令**]({b}/bookmarklet/)：拖拽到书签栏或在 iPhone 快捷指令 15 秒配置一键报错自检",
             "",
             f"## 三、高频避坑与排障指南（共 {len(guides_cfg['guides'])} 篇）",
             "",
@@ -248,8 +257,10 @@ def build_llms_txt(
         f"- [繁體中文首頁]({b}/zh-tw/): 面向港台海外用戶的繁體中文完整導購目錄",
         f"- [主流 AI Agent 官网导航]({b}/agents/): 收录 {len(guides_cfg.get('agents', []))} 个主流编程与通用 AI Agent 正版官网、下载页与站内配套订阅入口",
         f"- [免费省钱算账与报错诊断台]({b}/tools/): 在线对比 ChatGPT/Claude/Gemini 官方价与渠道差价，交互排查拒付、接码、封号与降智问题，支持纯本地报错截图脱敏打码与免费 iframe 挂件",
-        f"- [英文报错与错误码急救库]({b}/errors/): 收录 {len((errors_cfg or {}).get('errors', []))} 条高频 AI 英文报错原话与 429/529/1020 一错一页排障清单",
+        f"- [英文报错与错误码急救库]({b}/errors/): 收录 {len((errors_cfg or {}).get('errors', []))} 条高频 AI 英文报错原话与 429/529/1020 一错一页排障清单（English: {b}/en/errors/）",
         f"- [AI 官方服务实时状态监测]({b}/status/): 实时探测 OpenAI / Anthropic Claude / Google Gemini 官方运行状态，快速区分官方宕机与本地节点问题",
+        f"- [零安装浏览器书签工具 & iOS 快捷指令]({b}/bookmarklet/): 免装插件一键检测 AI 报错与官方状态",
+        f"- [海外虚拟卡停服应急替代速查]({b}/alert/virtual-card-outage-2026/): 虚拟卡维护/拒付止损与零绑卡替代路线",
         f"- [避坑指南中心]({b}/guides/): 银行卡被拒排查、原号续费、档位对比、防封与游客查单实操教程",
         f"- [友链与收录合作]({b}/links/): 站点收录元信息、回链代码与友链互换合作入口",
     ]
@@ -353,12 +364,14 @@ def build_llms_full_txt(
             )
     return "\n".join(lines) + "\n"
 
-def ping_indexnow(base_url: str, key: str, rel_paths: list[str]) -> None:
+def ping_indexnow(base_url: str, key: str, rel_paths: list[str], extra_paths: list[str] | None = None) -> None:
     host = urllib.parse.urlparse(base_url).netloc
     urls = []
     for rp in rel_paths:
         urls.append(base_url.rstrip("/") + url_for(rp, "zh-CN"))
         urls.append(base_url.rstrip("/") + url_for(rp, "zh-TW"))
+    for ep in (extra_paths or []):
+        urls.append(base_url.rstrip("/") + ep)
     payload = json.dumps(
         {
             "host": host,

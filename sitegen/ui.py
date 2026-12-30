@@ -255,6 +255,7 @@ def render_shell(
     og_image: str = "",
     og_image_w: int = 1200,
     og_image_h: int = 630,
+    en_href: str = "",
 ) -> str:
     html_lang = "zh-Hant" if lang == "zh-TW" else "zh-Hans"
     sc_url = base_url.rstrip("/") + url_for(rel_path, "zh-CN")
@@ -265,7 +266,7 @@ def render_shell(
     other_label = "简体中文" if lang == "zh-TW" else "繁體中文"
 
     nav_items = [
-        ("home", url_for("/", lang), t("直充目录", lang)),
+        ("home", url_for("/", lang), t("商品目录", lang)),
         ("agents", url_for("/agents/", lang), t("Agent 官网", lang)),
         ("tools", url_for("/tools/", lang), t("免费工具", lang)),
         ("errors", url_for("/errors/", lang), t("报错库", lang)),
@@ -312,6 +313,11 @@ def render_shell(
 
     og_locale = "zh_TW" if lang == "zh-TW" else "zh_CN"
     og_locale_alt = "zh_CN" if lang == "zh-TW" else "zh_TW"
+    en_alt_link = (
+        f'\n  <link rel="alternate" hreflang="en" href="{html.escape(en_href, quote=True)}">'
+        if en_href
+        else ""
+    )
 
     return f"""<!doctype html>
 <html lang="{html_lang}">
@@ -327,7 +333,7 @@ def render_shell(
   <link rel="alternate" type="application/atom+xml" title="{esc('AI 极速补给站 · 避坑指南与目录更新', lang)}" href="/feed.xml">
   <link rel="canonical" href="{html.escape(canon_url, quote=True)}">
   <link rel="alternate" hreflang="zh-Hans" href="{html.escape(sc_url, quote=True)}">
-  <link rel="alternate" hreflang="zh-Hant" href="{html.escape(tc_url, quote=True)}">
+  <link rel="alternate" hreflang="zh-Hant" href="{html.escape(tc_url, quote=True)}">{en_alt_link}
   <link rel="alternate" hreflang="x-default" href="{html.escape(sc_url, quote=True)}">
   <meta property="og:type" content="{html.escape(og_type, quote=True)}">
   <meta property="og:locale" content="{og_locale}">
@@ -404,12 +410,15 @@ def render_shell(
             <li><a href="{url_for('/agents/', lang)}">{esc('主流 Agent 官网导航', lang)}</a></li>
             <li><a href="{url_for('/tools/', lang)}">{esc('AI 省钱算账与报错诊断', lang)}</a></li>
             <li><a href="{url_for('/status/', lang)}">{esc('AI 官方服务实时状态', lang)}</a></li>
+            <li><a href="{url_for('/bookmarklet/', lang)}">{esc('书签小工具 & iOS 快捷指令', lang)}</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <p class="footer-heading">{esc('高频避坑指南', lang)}</p>
           <ul>
             <li><a href="{url_for('/errors/', lang)}">{esc('30 条英文报错急救库', lang)}</a></li>
+            <li><a href="/en/errors/">English Error Hub (30 Fixes)</a></li>
+            <li><a href="{url_for('/alert/virtual-card-outage-2026/', lang)}">{esc('虚拟卡停服应急替代速查', lang)}</a></li>
             <li><a href="{url_for('/guides/', lang)}">{esc('全部购前与排障指南', lang)}</a></li>
             <li><a href="{url_for('/guide/card-declined/', lang)}">{esc('ChatGPT 银行卡被拒解决', lang)}</a></li>
             <li><a href="{url_for('/guide/chatgpt-plus-renew/', lang)}">{esc('Plus / Pro 原号续费方法', lang)}</a></li>

@@ -1,0 +1,40 @@
+{
+  "alerts": [
+    {
+      "slug": "virtual-card-outage-2026",
+      "pinned": false,
+      "status_label": "持续跟踪",
+      "updated": "2026-12-30",
+      "title": "海外虚拟卡停服 / 跑路与大面积拒付应急替代速查（持续更新）",
+      "summary": "主流虚拟卡平台维护、停服或卡段遭 Stripe 大面积拦截时怎么止损、提现残余余额，并 5 分钟切换到免绑卡稳定替代路线。",
+      "quick_answer": "遇到常用虚拟卡平台停服、无法充值或 Stripe 大面积秒报 Your card was declined 时，第一时间做两件事：① 立刻把卡内残余余额消费或提现出来，切勿继续往单一高风险虚拟卡平台大额存钱；② 停止在 OpenAI / Anthropic 网页端连续刷卡（防锁 24 小时），直接按需切换至「美区 iOS 礼品卡内购」「免绑卡原号直充」或「Claude API 按量中转」三条零绑卡路线。",
+      "timeline": [
+        { "label": "第一步 · 立刻止损", "detail": "检查虚拟卡平台公告与残余余额，能消费或提现优先落袋，避免平台彻底关停后资金冻结。" },
+        { "label": "第二步 · 取消旧自动扣款", "detail": "在 ChatGPT / Claude / Apple 订阅设置核对到期日，防止旧失效卡反复扣款失败触发账号支付风控。" },
+        { "label": "第三步 · 切免绑卡平替", "detail": "日常用户优先美区 iOS 礼品卡或菲区原号直充；写代码主力（Claude Code / Cursor）直接转满血 API 中转，彻底绕过虚拟卡环节。" }
+      ],
+      "routes": [
+        { "name": "ChatGPT Plus 日常刚需", "option": "菲区直充月卡 / 美区 iOS 礼品卡", "sku_id": 1, "note": "免海外信用卡，历史对话与 GPTs 完整保留，注意跨区前等账号恢复 Free 状态。" },
+        { "name": "ChatGPT Pro 5x / 20x 开发", "option": "智利 Pro 5x / 菲区 Pro 20x", "sku_id": 12, "note": "比自己折腾高额虚拟卡开卡费+手续费省心且总成本更低。" },
+        { "name": "Claude Code / Cursor 防封", "option": "Claude API 满血中转 $100 额度", "sku_id": 16, "note": "无需绑卡养网页号，按实际 Token 消耗计费，彻底告别官方风控封号。" },
+        { "name": "Gemini Ultra 5x / 20x", "option": "美区 iOS 礼品卡质保订阅", "sku_id": 26, "note": "绕过 Google Play 跨区锁卡报错，电脑网页与手机端同步可用。" }
+      ],
+      "faqs": [
+        {
+          "q": "虚拟卡平台停服前刚绑过 ChatGPT，现在会员还会立刻掉吗？",
+          "a": "已扣款成功的当月周期不会立刻失效，但下个月自动续费会失败。建议等当月自然到期变回 Free 后，再换免绑卡路线原号续费。"
+        },
+        {
+          "q": "市面上还有完全永不跑路的海外虚拟卡吗？",
+          "a": "受上游发卡行合规与 Stripe 风控收紧影响，任何第三方预付虚拟卡都存在随时调整或关停的风险。若坚持自用卡，只建议小额随用随充或使用本人真实海外银行卡；不想折腾直接走礼品卡或直充更稳。"
+        }
+      ],
+      "related_errors": [
+        "your-card-was-declined",
+        "card-does-not-support-this-type-of-purchase",
+        "apple-in-app-purchase-unavailable",
+        "already-have-active-subscription"
+      ]
+    }
+  ]
+}

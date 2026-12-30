@@ -37,8 +37,13 @@ def main() -> int:
         "zh-tw/tools/index.html",
         "errors/index.html",
         "zh-tw/errors/index.html",
+        "en/errors/index.html",
         "status/index.html",
         "zh-tw/status/index.html",
+        "bookmarklet/index.html",
+        "zh-tw/bookmarklet/index.html",
+        "alert/virtual-card-outage-2026/index.html",
+        "zh-tw/alert/virtual-card-outage-2026/index.html",
         "embed/index.html",
         "zh-tw/embed/index.html",
         "links/index.html",
@@ -76,11 +81,17 @@ def main() -> int:
                 errors.append(f"{tf}: diagnostic default content is empty for non-JS crawlers")
             if 'id="redact-canvas"' not in t_txt or 'id="calc-export-png"' not in t_txt:
                 errors.append(f"{tf}: missing screenshot redactor or PNG compare exporter")
-    for ef in ("errors/index.html", "zh-tw/errors/index.html"):
+    for ef in ("errors/index.html", "zh-tw/errors/index.html", "en/errors/index.html"):
         if (DIST / ef).exists():
             e_txt = (DIST / ef).read_text(encoding="utf-8")
             if e_txt.count("data-error-card") < 30:
                 errors.append(f"{ef}: expected >= 30 error cards")
+            if 'class="filter-tab active"' not in e_txt:
+                errors.append(f"{ef}: missing Liquid Glass filter-tab class")
+    if (DIST / "index.html").exists():
+        home_txt = (DIST / "index.html").read_text(encoding="utf-8")
+        if ">商品目录<" not in home_txt:
+            errors.append("index.html: nav label should be 商品目录")
     for sf in ("status/index.html", "zh-tw/status/index.html"):
         if (DIST / sf).exists():
             s_txt = (DIST / sf).read_text(encoding="utf-8")

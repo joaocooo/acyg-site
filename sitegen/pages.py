@@ -141,7 +141,7 @@ def render_agents_page(
             <div class="hero-cta">
               <a class="btn btn-primary" href="#agents-list">{esc('浏览全部官方入口', lang)}</a>
               <a class="btn btn-soft" href="#agent-pairing">{esc('看配套直充与 API 推荐', lang)}</a>
-              <a class="btn btn-outline" href="{url_for('/', lang)}">{esc('返回直充目录', lang)}</a>
+              <a class="btn btn-outline" href="{url_for('/', lang)}">{esc('返回商品目录', lang)}</a>
             </div>
           </div>
         </div>

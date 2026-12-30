@@ -1,0 +1,733 @@
+{
+  "platforms": [
+    { "key": "all", "label": "All Errors" },
+    { "key": "chatgpt", "label": "ChatGPT / OpenAI" },
+    { "key": "claude", "label": "Claude / Anthropic" },
+    { "key": "gemini", "label": "Gemini / Google" },
+    { "key": "codex", "label": "Codex / IDE" },
+    { "key": "apple", "label": "US Apple ID" }
+  ],
+  "errors": {
+    "your-card-was-declined": {
+      "category_label": "Billing & Declines",
+      "title": "How to Fix \"Your card was declined\" on ChatGPT / OpenAI (4-Step Checklist)",
+      "summary": "Stripe declining your debit or virtual card on ChatGPT Plus/Pro? Understand BIN blocks, IP-billing mismatches, cooldown locks, and no-card workarounds.",
+      "quick_answer": "\"Your card was declined\" on ChatGPT almost never means insufficient funds—OpenAI's Stripe Radar blocks mismatched BIN countries, blacklisted virtual card ranges, or proxy IPs that conflict with your billing postal code. Retrying more than 3 times triggers a 24-hour lockout; stop retrying, cool down, and switch to Apple App Store in-app purchase (US gift card) or a verified card-free top-up.",
+      "causes": [
+        "Issuer BIN range belongs to a restricted country or an abused prepaid/virtual card provider flagged by Stripe Radar.",
+        "Your VPN/proxy exit country conflicts with the billing address or card-issuing bank country.",
+        "Repeated failed checkout attempts triggered a temporary 6–24 hour fraud cooldown on the OpenAI account."
+      ],
+      "steps": [
+        "Stop clicking Subscribe immediately and wait 6–24 hours so your account risk score stops escalating.",
+        "If retrying with a real foreign credit card, use a clean single-country IP matching your bank, an incognito browser without ad blockers, and a valid billing address.",
+        "Skip high-fee virtual cards that frequently get blocked—use US Apple App Store gift-card in-app billing or a verified card-free regional recharge.",
+        "Before switching billing methods or regions, verify your account currently shows Free (no active subscription) to avoid cross-region conflicts."
+      ],
+      "avoid": [
+        "Do not brute-force 4–5 different virtual cards in one session—Stripe may permanently blacklist the account from web checkout.",
+        "Avoid depositing large balances into unverified prepaid virtual card platforms that may shut down or block refunds."
+      ],
+      "faqs": [
+        { "q": "Why does ChatGPT say my card was declined when I have enough USD balance?", "a": "Stripe Radar evaluates card BIN history, issuer region, and proxy IP reputation before attempting authorization—balance alone cannot bypass a BIN or IP fraud block." },
+        { "q": "Will switching to iOS App Store billing keep my existing ChatGPT history?", "a": "Yes. Sign into the same OpenAI account inside the iOS ChatGPT app; all chats, projects, and custom GPTs stay intact." }
+      ]
+    },
+    "card-does-not-support-this-type-of-purchase": {
+      "category_label": "Billing & Declines",
+      "title": "Fix \"Your card does not support this type of purchase\" on ChatGPT / OpenAI",
+      "summary": "Your card blocks recurring international subscription charges. Learn why changing IPs won't help and the fastest reliable alternatives.",
+      "quick_answer": "This message comes straight from your card network or issuer rejecting international recurring/subscription billing (common with debit cards, single-use prepaid cards, and regionally restricted cards). Changing proxies or billing addresses cannot override issuer rules—switch to a recurring-enabled credit card or Apple App Store gift-card billing.",
+      "causes": [
+        "The card is a single-use prepaid or debit card with recurring merchant charges disabled.",
+        "Your bank blocks cross-border SaaS/AI subscription merchant category codes (MCC 5734) by default.",
+        "Card controls restrict international card-not-present (CNP) or US-dollar transactions."
+      ],
+      "steps": [
+        "Open your banking app and check whether International Online / Recurring Card-Not-Present transactions are enabled.",
+        "If it is a prepaid virtual card that disallows recurring billing, abandon that card instead of retrying.",
+        "Use US Apple ID + App Store gift card balance inside the official ChatGPT iOS app to bypass direct card billing.",
+        "For heavy coding workflows, consider pay-as-you-go API relay credits instead of recurring web subscriptions."
+      ],
+      "avoid": [
+        "Do not enter a fake US billing address to force a domestic debit card through—the card network still declines it at the issuer layer."
+      ],
+      "faqs": [
+        { "q": "Can my bank unlock this error if I call support?", "a": "Full multi-currency credit cards can sometimes be whitelisted, but most restricted debit and prepaid cards are blocked by card-network policy." },
+        { "q": "Does API billing accept cards that Plus rejects?", "a": "Prepaid API credits occasionally have slightly different merchant routing, but blacklisted virtual card BINs are usually declined on both." }
+      ]
+    },
+    "unable-to-authenticate-payment-method": {
+      "category_label": "Billing & Declines",
+      "title": "Fix \"We are unable to authenticate your payment method\" (Stripe 3DS Failure)",
+      "summary": "Checkout stuck on 3D Secure verification or failing without a popup? Fix blocked iframes, proxy split-routing, and silent 3DS declines.",
+      "quick_answer": "\"We are unable to authenticate your payment method\" occurs during 3D Secure (3DS) verification—usually because ad/privacy extensions block the bank's challenge iframe, split-tunneling breaks the callback, or the issuer silently fails authentication due to IP/card mismatch. Retry once in a clean incognito window with extensions off; if it still fails, switch to App Store gift card billing.",
+      "causes": [
+        "Ad blockers or anti-tracking browser extensions block the Stripe 3DS authentication modal.",
+        "Split-tunnel proxy rules route Stripe or bank domains differently from chatgpt.com, dropping the 3DS callback.",
+        "The card does not support 3DS 2.0 or fails frictionless risk checks silently."
+      ],
+      "steps": [
+        "Disable uBlock / AdBlock / privacy shields and retry once inside a fresh Chrome or Safari incognito window.",
+        "Keep a single global proxy node active throughout checkout (do not switch nodes mid-verification) and approve the bank prompt within 60 seconds.",
+        "Double-check that cardholder name and postal code match your bank's records.",
+        "If no verification prompt ever appears before failing, switch to card-free Apple gift card or direct recharge methods."
+      ],
+      "avoid": [
+        "Do not trigger 3DS repeatedly over unstable split-tunnel proxies; repeated auth failures raise fraud flags."
+      ],
+      "faqs": [
+        { "q": "Why did it fail without ever showing an SMS or banking app popup?", "a": "Frictionless 3DS rejected the transaction in the background due to card BIN or proxy IP risk before issuing a challenge." },
+        { "q": "Will Apple Pay on the web bypass this?", "a": "If Apple Pay is backed by the same blocked card, it usually fails too; Apple Account gift-card balance in the iOS app has far higher success." }
+      ]
+    },
+    "payment-failed-try-different-card": {
+      "category_label": "Billing & Declines",
+      "title": "Fix \"Your payment could not be processed\" on OpenAI Checkout",
+      "summary": "Checkout fails with a generic processing error. Rule out expired Stripe tokens, rate-limited shared IPs, and pre-auth balance gaps.",
+      "quick_answer": "\"Your payment could not be processed\" typically means the Stripe checkout session expired, your shared VPN IP is temporarily rate-limited at checkout, or your balance lacks a small $1–$3 buffer for pre-authorization holds. Clear OpenAI/Stripe cookies, keep a $3–$5 balance buffer, test once on a clean IP, or move to iOS gift-card billing.",
+      "causes": [
+        "Leaving the Stripe checkout tab open for over 15 minutes expired the payment intent token.",
+        "High checkout volume from a shared proxy IP triggered Stripe temporary rate limiting.",
+        "Card balance covers the exact plan price but not the $1–$2 verification pre-auth or FX spread."
+      ],
+      "steps": [
+        "Ensure available card balance exceeds the subscription fee by at least $3–$5.",
+        "Sign out, clear cookies for chatgpt.com and stripe.com, switch to a low-traffic clean IP, and start a fresh checkout.",
+        "Switch off corporate/campus firewalls (test via mobile hotspot + clean proxy if needed).",
+        "If it fails again, stop retrying and switch to App Store gift card or direct top-up options."
+      ],
+      "avoid": [
+        "Avoid rapidly refreshing and resubmitting checkout—this can leave multiple pending pre-auth holds on your card."
+      ],
+      "faqs": [
+        { "q": "My bank sent a charge alert even though checkout failed—will I get refunded?", "a": "Usually it is a pending authorization hold that drops automatically within 3–14 business days." },
+        { "q": "Should I create a brand new OpenAI account and try the same card?", "a": "No—if the BIN or IP is flagged, a fresh account will hit the same decline and raise multi-account flags." }
+      ]
+    },
+    "already-have-active-subscription": {
+      "category_label": "Renewals & Plans",
+      "title": "Fix \"You already have an active subscription\" When Upgrading or Renewing ChatGPT",
+      "summary": "Blocked from switching payment channels or upgrading to Pro because an existing Apple/Google or regional plan hasn't fully expired yet.",
+      "quick_answer": "This error means your OpenAI account still has an active billing cycle—often managed externally by Apple App Store or Google Play, which locks web checkout from overwriting it. Cancel auto-renew in the original store, wait until the cycle fully ends and your badge returns to Free, then subscribe via your new plan or region.",
+      "causes": [
+        "Your current subscription is billed through Apple App Store or Google Play, locking web-based plan changes.",
+        "Auto-renew was canceled, but the paid period has not yet expired.",
+        "You attempted to stack a new regional recharge on top of an active subscription from another region."
+      ],
+      "steps": [
+        "Open ChatGPT Settings -> Subscription to see whether billing is managed by Web (Stripe), Apple, or Google Play.",
+        "Cancel auto-renew inside the original platform (iPhone Subscriptions or Google Play Subscriptions).",
+        "Wait until the exact expiration timestamp passes and your workspace reverts to Free.",
+        "Once Free, proceed with your new Plus or Pro upgrade—or use a matching same-region renewal window if renewing in place."
+      ],
+      "avoid": [
+        "Do not purchase a 'Free-account-only' regional upgrade before your existing subscription actually expires."
+      ],
+      "faqs": [
+        { "q": "Will letting Plus expire back to Free delete my chat history or custom GPTs?", "a": "No. Dropping back to Free only limits model quotas temporarily; all chats and custom GPTs remain preserved." },
+        { "q": "How do I verify my account is truly back on Free?", "a": "Refresh chatgpt.com—once the Plus/Pro badge disappears and Upgrade opens the tier selector normally, the lock is cleared." }
+      ]
+    },
+    "apple-in-app-purchase-unavailable": {
+      "category_label": "Billing & Declines",
+      "title": "Fix \"Your purchase could not be completed\" on iOS ChatGPT Subscription",
+      "summary": "Apple App Store blocking your ChatGPT Plus/Pro gift-card purchase? Fix US sales-tax shortfall, new Apple ID velocity holds, and fraud locks.",
+      "quick_answer": "\"Your purchase could not be completed\" on iOS is typically caused by US state sales tax pushing the total slightly over your $20/$100/$200 balance, or Apple placing a velocity review on a brand-new US Apple ID redeeming large gift cards. Change the billing address to a tax-free US state (Oregon/Delaware), keep a $1 buffer, and warm up new Apple IDs with free app downloads first.",
+      "causes": [
+        "Billing address is set to a taxable state (e.g., California or New York), making a $20.00 balance fall short after tax.",
+        "A brand-new US Apple ID immediately redeemed a large gift card and tried a high-value subscription, triggering Apple's automated hold.",
+        "Using a shared Apple ID or a grey-market gift card caused Apple to restrict purchasing on the account."
+      ],
+      "steps": [
+        "Go to iPhone Settings -> Apple Account -> Payment & Shipping and set the US billing address to a tax-free state (Oregon, Delaware, or Alaska).",
+        "Confirm your Apple Account balance covers the full plan price plus at least $1 spare buffer.",
+        "If the US Apple ID is brand new, download a few free apps and wait 24 hours before attempting a high-value subscription.",
+        "If purchases remain blocked, contact Apple Support chat to lift the billing hold—or switch to an aged, dedicated US Apple ID."
+      ],
+      "avoid": [
+        "Never sign into a third-party or shared Apple ID under iPhone System Settings (iCloud)—only switch accounts inside the App Store app."
+      ],
+      "faqs": [
+        { "q": "Can Apple Support unlock my US Apple ID billing hold?", "a": "Yes—if you redeemed legitimate gift cards, a brief chat with Apple Support usually clears false-positive velocity holds within 24–48 hours." },
+        { "q": "Why can't I change my Apple ID country back while I have leftover balance?", "a": "Apple requires your store credit balance to be $0.00 (and no active subscriptions) before changing storefront regions." }
+      ]
+    },
+    "chatgpt-plus-deducted-still-free": {
+      "category_label": "Renewals & Plans",
+      "title": "ChatGPT Charged My Card / Apple Account But Still Shows Free Plan — Fix",
+      "summary": "Payment succeeded yet ChatGPT still acts like a Free account? Resolve mismatched login methods, iOS receipt delays, and Restore Purchases.",
+      "quick_answer": "In 80% of cases where payment succeeded but ChatGPT shows Free, you accidentally logged in via a different auth method (for example, paying under Google OAuth vs. logging in with email/password or Apple Hide My Email). Check the exact email on your payment receipt, tap Restore Purchases inside the iOS app, and sign in using the exact matching auth method.",
+      "causes": [
+        "Signing in via Email+Password, Google Sign-In, or Apple Private Relay created separate OpenAI accounts.",
+        "Apple App Store / Google Play subscription webhook delayed syncing to OpenAI for 5–15 minutes.",
+        "Browser cached an old Free session token before the upgrade completed."
+      ],
+      "steps": [
+        "Check your email receipt (Stripe or Apple invoice) for the exact email address tied to the charge.",
+        "Fully log out of chatgpt.com and sign back in using the exact same authentication provider you originally used.",
+        "On iOS, open ChatGPT app Settings -> Restore Purchases, then force-quit and relaunch the app.",
+        "If purchased through a verified recharge storefront, check your guest order status and contact support with your order number."
+      ],
+      "avoid": [
+        "Do not immediately pay a second time before checking login methods—you risk double-charging or upgrading the wrong account."
+      ],
+      "faqs": [
+        { "q": "Apple charged me over 2 hours ago and Restore Purchases still fails—what now?", "a": "Request a refund via reportaproblem.apple.com while verifying you are signed into the matching OpenAI account." },
+        { "q": "How do I confirm the upgrade actually activated?", "a": "Refresh chatgpt.com and verify both the Plus/Pro badge and Settings -> Subscription renewal date." }
+      ]
+    },
+    "openai-api-insufficient-quota-429": {
+      "category_label": "API & IDE Errors",
+      "title": "Fix OpenAI API Error 429: \"You exceeded your current quota\" (insufficient_quota)",
+      "summary": "Getting HTTP 429 insufficient_quota in Codex, Cursor, or Python scripts? ChatGPT Plus does not include OpenAI API credits.",
+      "quick_answer": "Error 429 insufficient_quota is a billing error, not a speed limit—your OpenAI Platform prepaid credit balance is $0 or your free trial expired. Crucially, a $20/mo ChatGPT Plus web subscription includes zero API credits. Either add prepaid credits on platform.openai.com, sign into Codex CLI via ChatGPT subscription OAuth, or switch your IDE to a pay-as-you-go API relay.",
+      "causes": [
+        "Assuming a ChatGPT Plus web subscription unlocks OpenAI Platform API keys (billing systems are completely separate).",
+        "OpenAI Platform uses prepaid billing—accounts with $0 credit balance immediately return 429 insufficient_quota.",
+        "Your organization's Monthly Usage Limit (Hard Limit) was set too low and has been reached."
+      ],
+      "steps": [
+        "Open platform.openai.com/settings/organization/billing/overview and check if Credit balance is above $0.",
+        "Check Settings -> Limits to make sure your Hard/Soft monthly usage caps aren't blocking calls.",
+        "If you only want terminal coding with Codex CLI, sign in with your ChatGPT Plus/Pro account instead of paying separately for API credits.",
+        "If your IDE or script requires an API key without foreign card hassles, route via a reliable pay-as-you-go API relay."
+      ],
+      "avoid": [
+        "Regenerating new API keys will not add credits—all keys inside an organization share the same billing balance."
+      ],
+      "faqs": [
+        { "q": "Do new OpenAI accounts still get $5 free API trial credits?", "a": "No—OpenAI discontinued free default $5 trial grants for most new accounts; prepaid funding or subscription OAuth is required." },
+        { "q": "How do I tell 429 quota exhaustion apart from rate limiting?", "a": "Inspect the JSON error code: insufficient_quota means $0 balance/cap reached; rate_limit_exceeded means too many RPM/TPM." }
+      ]
+    },
+    "openai-unable-to-verify-phone": {
+      "category_label": "SMS & Verification",
+      "title": "Fix \"We couldn't verify your phone number\" on OpenAI / Codex",
+      "summary": "Blocked during OpenAI API or Codex SMS verification? Avoid blacklisted VoIP numbers, dirty proxy IPs, and resend cooldown locks.",
+      "quick_answer": "\"We couldn't verify your phone number\" occurs 90% of the time because OpenAI blocks VoIP virtual numbers (Google Voice, TextNow, free public SMS sites) or flags your shared VPN exit IP. Stop hammering Send code, cool down for 20 minutes, switch to a clean low-traffic IP in incognito mode, and use a dedicated real-carrier SMS number.",
+      "causes": [
+        "Entering a Google Voice, TextNow, Skype, or public free-SMS VoIP number already blacklisted by OpenAI.",
+        "Your proxy exit IP has a high abuse score, causing OpenAI to reject SMS dispatch before sending.",
+        "Clicking Send code across 3+ numbers rapidly triggered a 30-minute to 24-hour SMS cooldown."
+      ],
+      "steps": [
+        "Close the verification page and wait 15–30 minutes if you recently retried multiple times.",
+        "Switch to a clean, low-share US/JP/SG proxy node and open a fresh incognito browser window.",
+        "Use a dedicated carrier-grade US SMS verification number; select +1 United States and enter only the 10 raw digits (no duplicate +1).",
+        "Enter the 6-digit OTP within 2 minutes; if no SMS arrives after 90 seconds, release and swap numbers once."
+      ],
+      "avoid": [
+        "Never paste numbers from public free SMS websites—they are reused hundreds of times and raise your account's risk score."
+      ],
+      "faqs": [
+        { "q": "Can I reuse a phone number that already verified another OpenAI account?", "a": "OpenAI strictly caps accounts per phone number (typically 1–2); reusing numbers frequently triggers verification failures." },
+        { "q": "Will I need to receive SMS again every time I log in?", "a": "Usually verification is one-time for activation as long as you keep a stable login environment." }
+      ]
+    },
+    "openai-unsupported-country": {
+      "category_label": "Region & Login",
+      "title": "Fix \"OpenAI's services are not available in your country\" on ChatGPT",
+      "summary": "ChatGPT or auth.openai.com blocking your location? Fix Hong Kong exit nodes, leaky proxy split-rules, IPv6 leaks, and stale cookies.",
+      "quick_answer": "This block appears when your traffic to OpenAI authentication or web domains exits from an unsupported region (most commonly Hong Kong, mainland China, or Russia) or when outdated proxy rules miss chatgpt.com and auth.openai.com. Lock all OpenAI domains onto a single US/JP/SG/TW exit node, disable IPv6 leaks, and clear cookies.",
+      "causes": [
+        "Proxy node exits in Hong Kong (HK) or another unsupported jurisdiction (Hong Kong is unsupported by OpenAI).",
+        "Outdated proxy rules only route chat.openai.com while leaking chatgpt.com or auth.openai.com direct.",
+        "Browser cached an earlier unsupported-region redirect cookie even after switching proxies."
+      ],
+      "steps": [
+        "Pin your proxy explicitly to a supported country (US, Japan, Singapore, or Taiwan)—never Hong Kong or auto-latency switching.",
+        "Ensure chatgpt.com, openai.com, auth.openai.com, oaistatic.com, and oaiusercontent.com all share the exact same exit rule.",
+        "Clear browser cookies/site data for openai.com and chatgpt.com, or test in a fresh incognito window.",
+        "On mobile, force-quit the ChatGPT app and enable full TUN/global proxy mode before reopening."
+      ],
+      "avoid": [
+        "Do not use auto-speedtest load-balancing groups that jump between Hong Kong and Japan mid-session."
+      ],
+      "faqs": [
+        { "q": "My VPN says Japan—why does OpenAI still say unsupported country?", "a": "Some budget VPNs use broadcast IPs geolocated to Hong Kong/China, or leak your real IPv6 address—disable IPv6 or switch to a native exit IP." },
+        { "q": "Does this message mean my account is banned?", "a": "No—it is purely a geolocation gate. Switching to a clean supported IP and clearing cookies restores access immediately." }
+      ]
+    },
+    "chatgpt-unusual-activity-detected": {
+      "category_label": "Bans & Risk",
+      "title": "Fix \"Unusual activity has been detected\" on ChatGPT (4-Step Recovery)",
+      "summary": "ChatGPT interrupting responses with Unusual Activity warnings? Isolate abusive shared VPN IPs, conflicting browser extensions, and clock drift.",
+      "quick_answer": "\"Unusual activity has been detected\" means OpenAI's Sentinel anti-abuse engine scored your exit IP or browser fingerprint as high risk—typically due to crowded public VPN IPs, third-party ChatGPT extensions polling internal endpoints, or rapid region hopping. Disable extensions in incognito, switch to a clean low-share IP, and verify system clock sync.",
+      "causes": [
+        "Shared VPN/proxy IP is heavily abused by reverse-engineered API scrapers or automated bots.",
+        "Third-party browser extensions (auto-translators, prompt injectors, exporters) trigger abnormal Sentinel telemetry.",
+        "Rapid country hopping or multiple users sharing one credentialed account simultaneously."
+      ],
+      "steps": [
+        "Test inside a clean incognito window (all extensions disabled) to rule out conflicting browser add-ons.",
+        "Switch from popular/free proxy nodes to a low-share native node in a single supported region.",
+        "Enable automatic system date & time sync—clock skew over 2 minutes breaks Sentinel token validation.",
+        "If using a shared/group account, move to a dedicated single-owner account to avoid collateral risk flags."
+      ],
+      "avoid": [
+        "Never use auto-retry scripts when Unusual Activity appears—it confirms bot behavior and can escalate into an account ban."
+      ],
+      "faqs": [
+        { "q": "I see Unusual activity on the mobile ChatGPT app too—what helps?", "a": "Mobile apps are even stricter on IP reputation; switch to a clean native IP, log out, clear app cache/reinstall, and sign back in." },
+        { "q": "How can I check IP risk before starting heavy work?", "a": "Inspect your Sentinel PoW difficulty leading zeros or run a connectivity/region check before logging in." }
+      ]
+    },
+    "chatgpt-silent-downgrade-pow": {
+      "category_label": "Downgrade & Limits",
+      "title": "ChatGPT Silent Downgrade & High PoW Difficulty — How to Detect and Fix",
+      "summary": "Paid Plus/Pro acting dumb, refusing web search or Python? Verify silent model downgrade via tool tests and PoW difficulty, and restore full power.",
+      "quick_answer": "ChatGPT silent downgrade happens when a dirty proxy IP triggers OpenAI Sentinel risk routing—quietly falling back to a lighter model and disabling web browsing/code interpreter without showing a red error. Don't ask ChatGPT its model name (it hallucinates); test live web search + Python execution or inspect PoW difficulty leading zeros, then switch to a clean pinned IP in incognito.",
+      "causes": [
+        "Crowded proxy exit IP flagged by Sentinel elevates PoW difficulty and quietly routes traffic to degraded models.",
+        "Auto-switching proxy groups change your exit IP mid-conversation.",
+        "Hitting rolling 3-hour Plus quota caps legitimately steps the chat down to a lightweight fallback model."
+      ],
+      "steps": [
+        "Run a real capability test in a brand-new chat: ask for today's live news via web search plus a Python computation.",
+        "If tools fail or answers stay unusually shallow, switch to a clean, low-share fixed proxy node (US/JP/SG/TW).",
+        "Clear chatgpt.com cookies or open an incognito window to obtain a fresh low-risk Sentinel session.",
+        "If you genuinely hit Plus caps during heavy coding/Codex sessions, upgrade to Pro 5x/20x or offload coding to Claude API."
+      ],
+      "avoid": [
+        "Never judge downgrade by asking 'Are you GPT-4o or GPT-5?'—LLMs routinely misstate their own version."
+      ],
+      "faqs": [
+        { "q": "Is my account permanently ruined once downgraded?", "a": "No. Over 90% of silent downgrades tie to the dirty IP and session token—switching to a clean IP in incognito restores normal quality immediately." },
+        { "q": "Can Pro 20x accounts still suffer IP-based downgrade?", "a": "Yes. Pro raises your official quota ceiling, while clean IP reputation still governs Sentinel risk routing." }
+      ]
+    },
+    "chatgpt-access-denied-1020": {
+      "category_label": "Region & Login",
+      "title": "Fix ChatGPT Cloudflare \"Error 1020 / Access Denied\" or Infinite Turnstile Loop",
+      "summary": "Blocked by Cloudflare 1020 before ChatGPT even loads? Resolve blacklisted datacenter IPs, fingerprint blockers, and Turnstile loops.",
+      "quick_answer": "Error 1020 / Access Denied is a Cloudflare WAF block triggered before your request reaches OpenAI—almost always caused by a blacklisted budget VPS/datacenter IP, strict anti-fingerprinting settings, or clock skew breaking Turnstile tokens. Switch to a cleaner exit IP (or route self-hosted VPS via Cloudflare WARP) and use a standard browser with cookies enabled.",
+      "causes": [
+        "Your VPN or self-hosted VPS sits on a datacenter IP range blacklisted for scraping abuse.",
+        "Browser blocks required cookies, JavaScript, or spoofs an abnormal User-Agent.",
+        "Local OS clock drift causes Cloudflare Turnstile challenges to fail in an endless loop."
+      ],
+      "steps": [
+        "Switch proxy exit providers/regions away from heavily abused budget cloud ranges.",
+        "If running your own VPS proxy, route OpenAI domains outbound through Cloudflare WARP.",
+        "Test in standard Chrome, Edge, or Safari with privacy-spoofing extensions disabled and cookies allowed.",
+        "Sync your OS clock/timezone automatically and hard-refresh the page."
+      ],
+      "avoid": [
+        "Do not run headless browsers or curl loops against a 1020 block—that extends the IP ban window."
+      ],
+      "faqs": [
+        { "q": "Why does the human checkbox keep spinning forever after I change IPs?", "a": "Usually an extension blocks Cloudflare's challenge script or your proxy drops UDP/HTTPS cleanly—test in incognito with extensions off." },
+        { "q": "Could Cloudflare itself be having an outage?", "a": "Occasionally yes—check our live /status/ page first to confirm whether OpenAI or edge infrastructure is degraded." }
+      ]
+    },
+    "chatgpt-something-went-wrong-generate": {
+      "category_label": "Downgrade & Limits",
+      "title": "Fix \"Something went wrong. If this issue persists please contact us\" on ChatGPT",
+      "summary": "Red error banner halting every ChatGPT reply? Isolate OpenAI outages, oversized threads, DOM-modifying translation extensions, and SSE drops.",
+      "quick_answer": "\"Something went wrong\" is ChatGPT's catch-all frontend failure caused by one of three things: a live OpenAI service hiccup, a corrupted/oversized conversation thread, or a browser extension (like bilingual page translators) / unstable proxy breaking Server-Sent Events (SSE) streaming. Check /status/ first, test a brand-new blank chat, and disable translation extensions on chatgpt.com.",
+      "causes": [
+        "Partial OpenAI backend outage or model inference queue timeout.",
+        "The current thread accumulated excessive turns, images, or large file attachments.",
+        "Live webpage translation extensions mutate ChatGPT's React DOM, or packet-loss proxies drop SSE streams."
+      ],
+      "steps": [
+        "Check live OpenAI status (/status/) first—if OpenAI is degraded, wait instead of resetting your account.",
+        "Start a brand-new blank chat and send a short prompt; if it works, the old thread hit context/state corruption.",
+        "Disable webpage translation extensions on chatgpt.com and hard-reload (Ctrl/Cmd + Shift + R).",
+        "Switch to a lower-packet-loss proxy node or log out and back in to refresh your session token."
+      ],
+      "avoid": [
+        "Do not click Regenerate 10 times inside a broken mega-thread—it burns quota without fixing corrupted thread state."
+      ],
+      "faqs": [
+        { "q": "It only fails when I upload PDFs or images—why?", "a": "File sandbox timeouts or oversized uploads trigger the same banner; split large PDFs and ensure stable upload bandwidth." },
+        { "q": "Web fails with this error, but my phone app works fine—what's wrong?", "a": "That confirms a local desktop browser extension or stale cookie conflict—incognito mode will immediately verify it." }
+      ]
+    },
+    "chatgpt-too-many-requests-1h": {
+      "category_label": "Downgrade & Limits",
+      "title": "Fix ChatGPT \"Too many requests in 1 hour. Try again later\"",
+      "summary": "Hit hourly rate limits after barely sending any messages? Distinguish shared-IP collateral throttling from real rolling quota caps.",
+      "quick_answer": "\"Too many requests in 1 hour\" happens either when your Free/Plus tier hits its rolling hourly cap or when other users on your crowded shared VPN IP exhaust the IP-level bucket. Close duplicate tabs and switch to a clean low-share IP first; if you are genuinely hitting personal coding caps daily, upgrade to Pro 5x/20x.",
+      "causes": [
+        "Rapid burst of long reasoning, image generation, or multi-turn prompts on Free or Plus tiers.",
+        "Crowded shared VPN IP or multi-user shared account triggering IP/account-level rate limits.",
+        "Multiple open ChatGPT tabs reconnecting simultaneously."
+      ],
+      "steps": [
+        "Close all duplicate ChatGPT browser tabs and keep a single active window.",
+        "If you barely sent any messages, immediately switch to a clean low-share IP and refresh.",
+        "If you use a group/shared account, switch to a private single-owner plan so others don't drain your quota.",
+        "For heavy daily coding, upgrade to Pro 5x/20x or split coding tasks onto Claude API."
+      ],
+      "avoid": [
+        "Do not run auto-retry scripts while throttled—it can escalate a benign rate limit into a Sentinel risk block."
+      ],
+      "faqs": [
+        { "q": "Do I always have to wait a full 60 minutes?", "a": "Limits use a sliding window and often recover within 20–60 minutes; IP-level collateral limits clear immediately when switching to a clean IP." },
+        { "q": "Can I switch to a lighter model while waiting?", "a": "Yes—on most tiers, lightweight models remain available while flagship quotas cool down." }
+      ]
+    },
+    "chatgpt-usage-cap-reached": {
+      "category_label": "Downgrade & Limits",
+      "title": "Fix \"You've reached the current usage cap\" on ChatGPT / Codex",
+      "summary": "Constantly hitting usage caps while coding or running Codex? Learn prompt batching, reset windows, and Plus vs. Pro 5x/20x/50x capacity.",
+      "quick_answer": "\"You've reached the current usage cap\" means your rolling model quota window is full until the displayed reset timestamp. Refreshing or clearing cookies won't reset it—batch smaller follow-ups into crisp single prompts, start fresh short threads to shrink context weight, or upgrade to Pro 5x/20x (or pair with Claude API) if daily coding routinely caps out.",
+      "causes": [
+        "Plus ($20) windows for deep reasoning, Codex, and heavy agent runs fill up quickly during full-time coding.",
+        "Continuing 50-turn mega-threads multiplies context compute weight on every single message.",
+        "Running parallel Codex/agent jobs consumes quota multiple times faster than single-turn chat."
+      ],
+      "steps": [
+        "Note the exact reset timestamp shown in the banner—avoid futile logouts or cookie wipes.",
+        "Batch small iterative edits into complete instructions and start fresh threads per feature to reduce context bloat.",
+        "Match your tier to workload: Pro 5x fits daily solo coding; Pro 20x fits full-time multi-repo Codex/agent workflows.",
+        "Consider splitting workloads: Plus for general chat + pay-as-you-go Claude API credits for IDE coding."
+      ],
+      "avoid": [
+        "Do not spin up dozens of free alt accounts on one IP to dodge caps—multi-account farming triggers linked bans."
+      ],
+      "faqs": [
+        { "q": "Does upgrading to Pro preserve my current threads?", "a": "Yes—upgrading on the same account keeps all history and lifts limits immediately." },
+        { "q": "How do I choose between Pro 5x, 20x, and 50x?", "a": "Solo devs usually hit the sweet spot at 5x; full-time agent/Codex builders need 20x; 50x is only for extreme parallel automation." }
+      ]
+    },
+    "claude-account-disabled": {
+      "category_label": "Bans & Risk",
+      "title": "Fix Claude \"Your account has been disabled after an automatic review\"",
+      "summary": "Anthropic disabled your Claude account right after sign-up or payment? Learn how to appeal, avoid chain-bans, and keep coding via API.",
+      "quick_answer": "\"Your account has been disabled\" means Anthropic's strict automated risk engine flagged your account—usually due to shared VPN IP collateral damage, rapid country hopping, or virtual card/VoIP triggers. Submit one concise, factual appeal via the link in your email (automated refunds usually arrive in 3–10 business days), NEVER immediately re-register on the same IP/browser, and switch IDE coding (Claude Code/Cursor) to a stable API relay.",
+      "causes": [
+        "Shared VPN/proxy IP shared with abusive scripts or previously banned accounts.",
+        "IP country changed between signup, login, and checkout (or auto-latency node jumping).",
+        "High-risk virtual card BIN, public SMS number, or multiple accounts sharing one browser fingerprint."
+      ],
+      "steps": [
+        "Check your email inbox/spam for Anthropic's Account Disabled notice and open the official appeal form.",
+        "Submit a single polite, factual appeal stating legitimate personal coding/writing use; verify refund status if recently billed.",
+        "Do NOT immediately create a new Claude web account on the same browser, IP, and card—90% get chain-banned within hours.",
+        "If you rely on Claude Code, Cursor, or Windsurf, switch to a standard Anthropic-compatible pay-as-you-go API relay to eliminate consumer account bans."
+      ],
+      "avoid": [
+        "Never buy multiple burner accounts with the same card and proxy—Anthropic correlates device, IP, and payment fingerprints aggressively."
+      ],
+      "faqs": [
+        { "q": "I just paid $20 for Claude Pro and got disabled—will I get my money back?", "a": "Most immediate automated disables trigger an automatic refund within 3–10 business days (or request refund via Apple if billed through iOS)." },
+        { "q": "Does switching to a compliant API relay give me the same Claude models?", "a": "Yes—standard API relays route to full official Claude models via token billing without exposing your consumer account to web bans." }
+      ]
+    },
+    "claude-organization-disabled": {
+      "category_label": "Bans & Risk",
+      "title": "Fix Anthropic Console Error: \"This organization has been disabled\"",
+      "summary": "Your Anthropic API organization was suspended and all keys stopped working? Stop retry loops, claim credit refunds, and restore Claude Code fast.",
+      "quick_answer": "\"This organization has been disabled\" means your Anthropic Console API org has been suspended and every API key under it is revoked. Stop automated retry jobs immediately, open the Trust & Safety email (or Help chat) to request verification/unused balance refund, and repoint ANTHROPIC_BASE_URL + key to a reliable API relay so your dev workflow resumes in 2 minutes.",
+      "causes": [
+        "Calling official Anthropic endpoints directly from unsupported-region IPs or flagged proxy servers.",
+        "Prepaid card/chargeback risk flags linked to the Console billing profile.",
+        "Sudden automated traffic spikes or policy triggers during automated agent loops."
+      ],
+      "steps": [
+        "Stop all cron jobs or scripts retrying the revoked API key.",
+        "Check your email or Anthropic Support chat for identity verification appeals and unused prepaid balance refund instructions.",
+        "To stay unblocked, update ANTHROPIC_BASE_URL and ANTHROPIC_AUTH_TOKEN (or API key) in Claude Code / Cursor to a clean API relay.",
+        "Send a short smoke test prompt to verify model name and tool-calling behavior before resuming coding."
+      ],
+      "avoid": [
+        "Do not immediately open a second Console organization with the same card and email domain—it will be linked and disabled."
+      ],
+      "faqs": [
+        { "q": "Can I recover unused prepaid credits from a disabled organization?", "a": "For non-fraudulent automated suspensions, support typically processes remaining balance refunds within 1–2 weeks after review." },
+        { "q": "Do I have to reinstall Claude Code to switch API endpoints?", "a": "No—updating environment variables and restarting your terminal takes effect immediately." }
+      ]
+    },
+    "claude-429-rate-limit-exceeded": {
+      "category_label": "API & IDE Errors",
+      "title": "Fix Claude API / Claude Code Error 429: rate_limit_error",
+      "summary": "Hitting 429 rate_limit_error after two turns in Claude Code? Understand Tier 1 ITPM limits, /compact context trimming, and .claudeignore.",
+      "quick_answer": "Claude 429 rate_limit_error means you exceeded requests per minute (RPM) or input tokens per minute (ITPM)—extremely common on Tier 1 official accounts when Claude Code loads large repos. Wait for the retry-after header, run /compact or /clear, exclude build folders in .claudeignore, or use a higher-tier / pooled API relay.",
+      "causes": [
+        "New Anthropic Tier 1 accounts have tight input-tokens-per-minute caps easily saturated by a single large repo scan.",
+        "Multiple terminals or subagents firing concurrent requests against one key.",
+        "Long uncompacted sessions re-sending tens of thousands of history tokens every turn."
+      ],
+      "steps": [
+        "Respect the retry-after response header and pause 30–60 seconds instead of hammering retries.",
+        "Run /compact or /clear in Claude Code and add node_modules, dist, build, and lockfiles to .claudeignore.",
+        "Lower parallel subagent concurrency and use faster/lighter models for trivial edits.",
+        "If Tier 1 throughput bottlenecks daily work, upgrade your API tier or use a high-concurrency API relay pool."
+      ],
+      "avoid": [
+        "Do not dump untracked build artifacts or massive minified bundles into context—it hits 429 immediately and wastes token spend."
+      ],
+      "faqs": [
+        { "q": "Does 429 rate_limit_error mean I ran out of money?", "a": "No—it is a per-minute speed cap that resets within seconds. Zero balance returns a 'credit balance is too low' error instead." },
+        { "q": "Why did my very first prompt hit 429?", "a": "A single huge prompt carrying 40k+ input tokens can exceed a Tier 1 account's per-minute ITPM limit on request #1." }
+      ]
+    },
+    "claude-529-overloaded-error": {
+      "category_label": "API & IDE Errors",
+      "title": "Fix Claude Error 529: overloaded_error (Official Capacity Spike)",
+      "summary": "Seeing HTTP 529 overloaded_error on Claude API or Claude Code? Your account is NOT banned—Anthropic servers are momentarily saturated.",
+      "quick_answer": "HTTP 529 overloaded_error is Anthropic's server-side capacity alert—meaning global peak demand (especially US East daytime / new model launches) temporarily saturated the cluster. Your account and keys are fine: check live /status/, wait 1–3 minutes with exponential backoff, or switch temporarily to a sibling model.",
+      "causes": [
+        "Global developer peak hours (US East workday / UTC 13:00–20:00) saturating flagship Claude clusters.",
+        "Temporary upstream compute scheduling congestion after major model launches.",
+        "Single upstream relay pool experiencing transient capacity pressure."
+      ],
+      "steps": [
+        "Verify Anthropic's live status on /status/ to confirm elevated error rates.",
+        "Do NOT rotate keys, change billing, or hop VPN regions (none of those fix 529)—use exponential backoff for 30–120 seconds.",
+        "Switch temporarily to an alternate model version or backup coding tool if you have an urgent deadline.",
+        "If 529 persists past 15 minutes on a relay, check whether your provider offers a backup high-availability route."
+      ],
+      "avoid": [
+        "Never panic-change VPN countries or rebind payment cards during a 529 outage—you'll only create real risk flags."
+      ],
+      "faqs": [
+        { "q": "Am I billed for failed 529 overloaded_error calls?", "a": "No—server-rejected 529 responses do not bill output tokens." },
+        { "q": "Why do 529 spikes happen at the same time every evening in Asia?", "a": "Asia late evening aligns directly with US East Coast morning business hours when enterprise API + Claude Code traffic peaks." }
+      ]
+    },
+    "claude-app-unavailable-region": {
+      "category_label": "Region & Login",
+      "title": "Fix \"Claude is currently unavailable in your region\"",
+      "summary": "Claude blocking access by location? Pin native US/JP/SG exit nodes, fix auth subdomain leaks, and wipe cached region cookies.",
+      "quick_answer": "Anthropic enforces strict regional checks—blocking mainland China, Hong Kong, Macau, and broadcast IPs misclassified outside supported regions. Route claude.ai, anthropic.com, and statsigapi.net through a single native US/JP/SG/EU exit node, clear cookies, and reload in incognito—or use an API relay for coding without web geolocation friction.",
+      "causes": [
+        "Proxy exits in Hong Kong or a datacenter IP geolocated to an unsupported jurisdiction.",
+        "Split-tunnel rules route claude.ai via proxy but leak anthropic.com or auth endpoints direct.",
+        "Browser cached an unsupported-region flag from an earlier unproxied load."
+      ],
+      "steps": [
+        "Lock your proxy to a native supported country (US, Japan, Singapore, or EU)—never Hong Kong or auto-switching groups.",
+        "Ensure claude.ai, anthropic.com, and statsigapi.net all route through the exact same supported exit.",
+        "Clear site cookies/storage for claude.ai and reopen in a clean incognito tab.",
+        "For pure coding workloads, connect Claude Code / IDE to an API relay to bypass consumer web region gates."
+      ],
+      "avoid": [
+        "Do not try 5 different countries back-to-back in 5 minutes—jumping regions right before login often triggers an immediate ban."
+      ],
+      "faqs": [
+        { "q": "Are Singapore and Japan officially supported by Claude?", "a": "Yes—US, Japan, Singapore, Taiwan, and most of Europe are supported, provided your IP isn't misclassified as Hong Kong or a flagged proxy." },
+        { "q": "The mobile Claude app says unavailable even with VPN on—why?", "a": "Enable full TUN mode, force-close the app completely, and check whether app location permissions are exposing your region." }
+      ]
+    },
+    "claude-phone-verification-failed": {
+      "category_label": "SMS & Verification",
+      "title": "Fix Claude \"Unable to send verification code\" During Signup",
+      "summary": "Claude refusing to send signup SMS? Understand Anthropic's VoIP ban, country-IP alignment, and zero-signup API alternatives.",
+      "quick_answer": "Anthropic blocks virtually all VoIP numbers (Google Voice, TextNow), public SMS pools, and mismatched country-code/IP combinations during signup. If you lack a clean physical SIM in a supported country, spending money on burner SMS numbers rarely pays off (accounts often get auto-disabled days later)—use an API relay instead for coding and long-context work.",
+      "causes": [
+        "Using a VoIP virtual number or heavily abused online SMS pool.",
+        "Proxy exit country doesn't align with the phone number's country or carries a high risk score.",
+        "Repeatedly clicking Send code locked SMS delivery on your session."
+      ],
+      "steps": [
+        "Confirm the country code is officially supported by Anthropic and backed by a real mobile carrier.",
+        "Match your clean proxy exit region to the phone country, wait 20 minutes, and try once in a fresh incognito window.",
+        "Use a reputable long-standing personal email (Gmail/Outlook) rather than disposable domains.",
+        "If your goal is Claude Code or IDE coding, skip web signup entirely and connect via an Anthropic-compatible API relay."
+      ],
+      "avoid": [
+        "Do not buy 5–10 cheap burner SMS numbers in a row—even if one receives a code, accounts created after repeated failures rarely survive 48 hours."
+      ],
+      "faqs": [
+        { "q": "Is a friend's real overseas SIM safe for signup?", "a": "Signup succeeds far more reliably, but daily usage still requires a clean fixed supported IP to prevent subsequent bans." },
+        { "q": "Why did it accept my SMS code and then immediately show Account Disabled?", "a": "SMS passed, but the post-signup automated risk check flagged the IP reputation, browser fingerprint, or email domain." }
+      ]
+    },
+    "claude-desktop-device-check-failed": {
+      "category_label": "API & IDE Errors",
+      "title": "Fix Claude Desktop Login Loop & Claude Code CLI Connection / Device Check Failures",
+      "summary": "Claude Desktop looping back to login or Claude Code throwing fetch failed? Fix missing TUN proxy routing, stale ~/.claude caches, and TLS conflicts.",
+      "quick_answer": "80% of Claude Desktop login loops and Claude Code terminal fetch failures happen because browser proxy extensions do NOT proxy desktop apps or Node.js CLIs. Turn on system-wide TUN mode in your proxy client (or export HTTPS_PROXY in your shell), clear stale ~/.claude session files, or configure ANTHROPIC_BASE_URL + API key directly to bypass browser OAuth loops.",
+      "causes": [
+        "Only browser proxy extensions are active; desktop apps and terminal shells connect direct and time out.",
+        "Corrupted or revoked credentials cached inside ~/.claude or Claude Desktop app storage.",
+        "Corporate SSL-inspection proxies or conflicting TLS certificates breaking Node/Electron requests."
+      ],
+      "steps": [
+        "Enable TUN / Enhanced Mode in your proxy client so system apps and CLI processes route cleanly through a supported region.",
+        "In terminal, verify proxy variables (export HTTPS_PROXY=...) and test endpoint reachability with curl.",
+        "For Claude Desktop OAuth loops: quit the app completely, clear its cached session data, and complete login in an extension-free Chrome/Safari default browser.",
+        "For Claude Code via API relay, set ANTHROPIC_BASE_URL and ANTHROPIC_AUTH_TOKEN directly to skip browser OAuth."
+      ],
+      "avoid": [
+        "Avoid mixing conflicting old API keys and proxy variables in ~/.zshrc—inspect them with env | grep -iE 'proxy|anthropic'."
+      ],
+      "faqs": [
+        { "q": "Why does claude.ai work in Chrome while `claude` in terminal throws fetch failed?", "a": "Node.js CLIs ignore macOS/Windows browser PAC settings unless TUN mode is enabled or HTTPS_PROXY is explicitly exported." },
+        { "q": "Do MCP tools and multi-file edits still work via an API relay?", "a": "Yes—any standard Anthropic Messages API compatible relay supports full Claude Code tool use and MCP servers." }
+      ]
+    },
+    "gemini-not-available-in-country": {
+      "category_label": "Region & Login",
+      "title": "Fix \"Gemini isn't currently supported in your country\" (Even With VPN On)",
+      "summary": "Switched to a US VPN yet Gemini still blocks your region? Check your underlying Google Account Country and legacy payment profiles.",
+      "quick_answer": "When Gemini says unsupported country even on a US proxy, your Google Account's underlying associated country (Account Country) is usually locked to Hong Kong or mainland China. Check policies.google.com/terms at the bottom; you need BOTH a clean supported exit IP (US/JP/SG/TW, no IPv6 leak) AND a Google account whose associated country and payment profile are in a supported region.",
+      "causes": [
+        "Google Account's associated region is permanently tied to Hong Kong or mainland China from historical use.",
+        "Proxy rules route gemini.google.com but leak googleapis.com or accounts.google.com direct.",
+        "Browser geolocation or IPv6 leaks reveal your actual location."
+      ],
+      "steps": [
+        "Visit policies.google.com/terms and check the country listed at the bottom of the page.",
+        "Open pay.google.com -> Settings and close unsupported-country payment profiles (or switch to a clean US personal Gmail).",
+        "Route google.com, googleapis.com, gstatic.com, and gemini.google.com through one fixed US/JP native node with IPv6 disabled.",
+        "For Gemini Ultra 5x/20x upgrades without US card rejections, use US iOS App Store gift card billing."
+      ],
+      "avoid": [
+        "Do not try binding a domestic card right after creating a fresh US Google Payments profile—it often triggers an instant payments suspension."
+      ],
+      "faqs": [
+        { "q": "Can I ask Google to change my Account Country to the US?", "a": "Yes via Google's official Country Association Change form, though approval takes time; a clean US personal Gmail is faster." },
+        { "q": "Why can't I find the Gemini app on my phone?", "a": "iOS requires a US Apple ID storefront; Android requires a US Google Play profile with TUN proxy enabled." }
+      ]
+    },
+    "google-one-payment-country-mismatch": {
+      "category_label": "Billing & Declines",
+      "title": "Fix Google One / Gemini \"Couldn't complete your purchase. Check that you have the correct country\"",
+      "summary": "Blocked by Google Play/Google One country-mismatch lock? Learn why cross-region cards fail and how US iOS gift-card billing bypasses it.",
+      "quick_answer": "Google throws \"Check that you have the correct country\" whenever your live IP, Google Play storefront country, and payment card issuer don't strictly align. Google's cross-region lock is notoriously strict and repeated retries can suspend your Google Payments profile—switch to US iOS App Store gift-card billing for Gemini Ultra instead.",
+      "causes": [
+        "Attempting cross-region Google One billing with a card or IP outside the storefront country.",
+        "Multiple country payment profiles exist simultaneously under pay.google.com.",
+        "Switching VPN countries right before initiating a Google Pay subscription."
+      ],
+      "steps": [
+        "Check pay.google.com -> Settings and remove conflicting duplicate country profiles so only one target region remains.",
+        "Keep your exit IP strictly matched to your billing country without jumping locations.",
+        "Stop retrying rejected cards immediately to avoid permanent Google Payments errors (OR-HDT-01 / OR-CCSEH-05).",
+        "To reliably activate Gemini Ultra 5x/20x, subscribe via US iOS App Store gift-card balance instead of Google Play."
+      ],
+      "avoid": [
+        "Never upload fabricated billing documents to Google Payments verification—it leads to permanent payment account suspension."
+      ],
+      "faqs": [
+        { "q": "I already redeemed a US Google Play gift card and it still says wrong country—why?", "a": "Google Play enforces strict physical-region checks on redeemed Play credit; iOS App Store gift cards are far more reliable outside the US." },
+        { "q": "Does Gemini Ultra bought via iOS work on desktop browsers?", "a": "Yes—the entitlement syncs to your Google account and works on gemini.google.com on desktop as well." }
+      ]
+    },
+    "gemini-workspace-admin-disabled": {
+      "category_label": "Region & Login",
+      "title": "Fix \"You don't have access to Gemini\" (Workspace, School & Age Blocks)",
+      "summary": "Gemini saying you lack access isn't a proxy bug—it's almost always a school/company Google Workspace toggle or under-18 account restriction.",
+      "quick_answer": "\"You don't have access to Gemini\" almost always means Chrome defaulted to a school (.edu) or company Google Workspace account whose IT admin left Gemini disabled, or your personal account birthday is under 18 / inside a restricted Family Group. Switch to a standard adult personal @gmail.com account in a separate Chrome profile to fix it instantly.",
+      "causes": [
+        "Browser defaulted to a Google Workspace (company or school) account where the admin disabled Early Access / Gemini apps.",
+        "Personal Google account birthday is under 18 or pending age verification.",
+        "Account belongs to a cross-region or supervised Family Group."
+      ],
+      "steps": [
+        "Click your Google avatar in the top right and switch to a standard personal @gmail.com account.",
+        "Verify your birthday is over 18 at myaccount.google.com/personal-info.",
+        "If you specifically need Gemini on a work/school email, ask your Workspace admin to enable Gemini in Google Admin Console.",
+        "Leave incompatible cross-region Family Groups before subscribing to personal Gemini Ultra plans."
+      ],
+      "avoid": [
+        "Do not attach paid long-term subscriptions or critical projects to university .edu accounts that expire after graduation."
+      ],
+      "faqs": [
+        { "q": "My browser keeps defaulting back to my work Gmail—how do I stop that?", "a": "Create a dedicated Chrome Profile exclusively for your personal AI Gmail to completely isolate cookies and logins." },
+        { "q": "Will changing my birthday to 18+ ask for ID?", "a": "Occasionally yes; creating a clean adult personal Gmail is often quicker." }
+      ]
+    },
+    "gemini-429-resource-exhausted": {
+      "category_label": "API & IDE Errors",
+      "title": "Fix Gemini API / AI Studio \"429 RESOURCE_EXHAUSTED\"",
+      "summary": "Hit 429 RESOURCE_EXHAUSTED in Google AI Studio or Gemini API? Check RPM vs. daily RPD caps, Pacific reset times, and Ultra vs. API billing.",
+      "quick_answer": "429 RESOURCE_EXHAUSTED means your Gemini API project exhausted its per-minute (RPM/TPM) or daily (RPD) quota—especially tight on the Free Tier for flagship Pro models or huge contexts. Check AI Studio's Rate Limits tab to see whether it resets in 60 seconds or at midnight Pacific Time, add exponential backoff / Flash fallback, and note that consumer Gemini Ultra subscriptions are billed separately from Cloud API.",
+      "causes": [
+        "AI Studio Free Tier per-minute or daily request caps exhausted (flagship Pro models have low free ceilings).",
+        "Sending huge PDFs, videos, or codebases blows past the per-minute TPM budget in one turn.",
+        "Assuming a consumer Gemini Ultra subscription lifts Google AI Studio / Cloud API rate limits."
+      ],
+      "steps": [
+        "Open Google AI Studio -> Rate Limits to check whether you hit RPM/TPM (1-min reset) or RPD (midnight PT reset).",
+        "Add exponential backoff on 429 in your code and route lightweight/high-frequency tasks to Gemini Flash models.",
+        "Split consumer web workflows (Gemini Ultra) from developer API billing—or pair IDE coding with a pay-as-you-go Claude API relay.",
+        "For sustained official Gemini API throughput, attach a valid Google Cloud Billing account with budget alerts."
+      ],
+      "avoid": [
+        "Do not farm dozens of Google accounts to rotate free API keys—Google flags linked abuse across accounts."
+      ],
+      "faqs": [
+        { "q": "Does Gemini Ultra remove 429 errors in AI Studio?", "a": "No—Gemini Ultra covers consumer apps/web; AI Studio and Vertex API are billed separately through Google Cloud." },
+        { "q": "What time does the Gemini Free Tier daily quota reset?", "a": "Midnight US Pacific Time (00:00 PT)." }
+      ]
+    },
+    "codex-sms-code-not-received": {
+      "category_label": "SMS & Verification",
+      "title": "Fix Codex / OpenAI SMS Code Not Received or Expired",
+      "summary": "Waiting forever for an OpenAI/Codex SMS code or getting 'expired'? Fix duplicate +1 formatting, 90-second swap timing, and resend lockouts.",
+      "quick_answer": "Missing or expired Codex SMS codes usually come down to three quick mistakes: typing an extra +1/spaces into the number box, letting a delayed SMS pass the 2-minute expiry window, or spamming Resend code until OpenAI silently throttles delivery. Enter exactly 10 raw US digits, swap numbers if nothing arrives in 60–90 seconds, and pause 20 minutes after 3 consecutive misses.",
+      "causes": [
+        "Duplicate +1, parentheses, or hyphens pasted into the phone field after selecting United States (+1).",
+        "Carrier routing delay exceeding 2 minutes caused the OTP to expire before entry.",
+        "Clicking Resend code repeatedly triggered OpenAI's silent SMS throttling."
+      ],
+      "steps": [
+        "Select United States (+1) and type strictly 10 bare digits (e.g., 2135550199) with zero spaces or extra +1.",
+        "Watch the inbox for 60–90 seconds; if no SMS arrives, cancel/release the number and grab a fresh carrier number instead of retrying the same one.",
+        "Use a clean supported proxy IP and incognito browser for higher SMS delivery rates.",
+        "Type the 6-digit code manually immediately on arrival to avoid invisible copy-paste spaces triggering 'expired'."
+      ],
+      "avoid": [
+        "Never click release/finish on your SMS activation tool before actually triggering Send code on OpenAI."
+      ],
+      "faqs": [
+        { "q": "Do self-service SMS activation keys charge me if a number never receives a text?", "a": "Reputable self-service activation platforms let you cancel and swap numbers at no charge until a code actually arrives." },
+        { "q": "Must I use a US number for Codex verification?", "a": "Any supported real-carrier country can work, but US carrier ranges have the highest delivery reliability on OpenAI." }
+      ]
+    },
+    "cursor-claude-connection-failed": {
+      "category_label": "API & IDE Errors",
+      "title": "Fix Cursor / Claude Code \"Connection failed / Unable to reach the model provider\"",
+      "summary": "IDE refusing to reach your model or custom API relay? Fix Cursor HTTP/2 proxy conflicts, trailing /v1 Base URL mismatches, and dual-proxy port clashes.",
+      "quick_answer": "IDE \"Connection failed\" errors are fixed in 2 minutes 90% of the time by checking three settings: switch Cursor's HTTP Compatibility Mode from HTTP/2 to HTTP/1.1, verify your proxy client's TUN mode is active (and no second proxy is fighting for the port), and check exact Base URL formatting (Anthropic relays omit /v1/messages; OpenAI-compatible relays usually end with /v1).",
+      "causes": [
+        "Cursor's default HTTP/2 transport conflicts with local proxy cores or corporate middleboxes.",
+        "Malformed Base URL (extra /v1/messages on Anthropic endpoints, missing /v1 on OpenAI-compatible endpoints, or trailing spaces).",
+        "Two proxy clients running simultaneously or an invalid/depleted API key."
+      ],
+      "steps": [
+        "In Cursor Settings, search 'HTTP Compatibility Mode', switch from HTTP/2 to HTTP/1.1, and restart Cursor.",
+        "Confirm only ONE proxy client is running with TUN/system proxy enabled, then run a minimal curl test against your Base URL.",
+        "Verify exact Base URL syntax and strip leading/trailing whitespace from both URL and API key.",
+        "Confirm the selected model ID is supported by your plan or API relay."
+      ],
+      "avoid": [
+        "Never run two VPN/proxy clients at the same time (e.g., system proxy + another client's TUN interface)—IDE sockets will break immediately."
+      ],
+      "faqs": [
+        { "q": "Why does Cursor block Agent/Composer mode when I bring my own API key?", "a": "Cursor restricts certain native agent features to official subscriptions; for full agentic coding with custom API keys, use Claude Code CLI or Cline." },
+        { "q": "How is 401 Unauthorized different from Connection failed?", "a": "Connection failed means the network/TLS handshake never reached a valid endpoint; 401 means you connected, but the API key or header is invalid." }
+      ]
+    },
+    "apple-id-locked-or-store-unavailable": {
+      "category_label": "Region & Login",
+      "title": "Fix \"Your Apple Account has been locked\" or \"Account not in this store\" (US Apple ID)",
+      "summary": "Shared US Apple ID locked or unable to download ChatGPT/Claude on iPhone? Follow the #1 safety rule to avoid iCloud device lock.",
+      "quick_answer": "\"Your Apple Account has been locked\" usually happens on free public shared US Apple IDs triggered by dozens of concurrent logins; \"Account not in this store\" means the App Store hasn't refreshed into the US storefront yet. CRITICAL RULE: ONLY sign into foreign Apple IDs inside the App Store app—NEVER inside iPhone System Settings (iCloud)—and use a dedicated private US Apple ID with security questions for long-term app updates.",
+      "causes": [
+        "Public free shared US Apple IDs get auto-locked by Apple due to simultaneous multi-device logins or failed passwords.",
+        "Clicking a direct App Store link before signing out of your domestic store shows 'Account not in this store'.",
+        "Signing into someone else's Apple ID under iPhone System Settings risks remote Find My device lock."
+      ],
+      "steps": [
+        "Open the App Store app -> tap your top-right avatar -> scroll to the bottom and tap Sign Out (leave iPhone Settings iCloud untouched).",
+        "Sign in with your dedicated US Apple ID; if prompted 'Account not in this store', tap Change Store to refresh the US storefront.",
+        "Search and download official ChatGPT (by OpenAI), Claude, or Gemini—afterward you may switch back to your domestic store ID anytime.",
+        "Abandon locked public shared IDs and keep a dedicated private US Apple ID whose password and security questions you control."
+      ],
+      "avoid": [
+        "NEVER sign into any third-party or shared Apple ID under iPhone Settings -> iCloud—enabling Find My iPhone can remotely lock your device!"
+      ],
+      "faqs": [
+        { "q": "If I switch back to my home App Store ID after installing ChatGPT, will it keep working?", "a": "Yes—the app works normally, though future updates in the App Store will ask for the password of the US Apple ID that originally downloaded it." },
+        { "q": "What should I do first with a new private US Apple ID?", "a": "Update the password and security questions at appleid.apple.com first, then sign in strictly inside the App Store app." }
+      ]
+    }
+  }
+}
