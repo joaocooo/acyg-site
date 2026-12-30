@@ -77,6 +77,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Push newly added guides to Telegram channel.")
     parser.add_argument("--compare-ref", default="", help="Git ref/SHA before push (defaults to BEFORE_SHA env)")
     parser.add_argument("--dry-run", action="store_true", help="Print formatted messages without sending")
+    parser.add_argument("--send-latest", action="store_true", help="Send the latest guide (index 0) for manual testing")
     parser.add_argument("--max-posts", type=int, default=3, help="Maximum messages to send per run")
     args = parser.parse_args()
 
@@ -89,22 +90,30 @@ def main() -> int:
         print("[tg-notify] TG_BOT_TOKEN not configured; skipping cleanly.")
         return 0
 
-    prev_guides = load_guides_from_git(compare_ref)
-    if prev_guides is None:
-        print(f"[tg-notify] No readable baseline guides at ref={compare_ref!r}; skipping to avoid flooding.")
-        return 0
-
     curr_data = json.loads(GUIDES_PATH.read_text(encoding="utf-8"))
     curr_guides = list(curr_data.get("guides") or [])
-    prev_slugs = {str(g.get("slug") or "") for g in prev_guides}
-    new_guides = [g for g in curr_guides if str(g.get("slug") or "") and str(g.get("slug") or "") not in prev_slugs]
 
-    if not new_guides:
-        print("[tg-notify] No newly added guides detected.")
-        return 0
+    if args.send_latest:
+        if not curr_guides:
+            print("[tg-notify] No guides found in content/guides.json.")
+            return 0
+        batch = curr_guides[:1]
+        print(f"[tg-notify] Manual test mode: sending latest guide ({batch[0].get('slug')}).")
+    else:
+        prev_guides = load_guides_from_git(compare_ref)
+        if prev_guides is None:
+            print(f"[tg-notify] No readable baseline guides at ref={compare_ref!r}; skipping to avoid flooding.")
+            return 0
 
-    batch = new_guides[: max(1, args.max_posts)]
-    print(f"[tg-notify] Found {len(new_guides)} new guide(s), processing {len(batch)}.")
+        prev_slugs = {str(g.get("slug") or "") for g in prev_guides}
+        new_guides = [g for g in curr_guides if str(g.get("slug") or "") and str(g.get("slug") or "") not in prev_slugs]
+
+        if not new_guides:
+            print("[tg-notify] No newly added guides detected.")
+            return 0
+
+        batch = new_guides[: max(1, args.max_posts)]
+        print(f"[tg-notify] Found {len(new_guides)} new guide(s), processing {len(batch)}.")
 
     for guide in batch:
         msg = build_message(guide, base_url)
