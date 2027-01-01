@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-31T11:02:15+08:00",
+  "fetched_at": "2027-01-01T11:00:44+08:00",
   "categories": [
     {
       "id": 10,
@@ -1042,14 +1042,14 @@
       "min_purchase_quantity": 0,
       "max_purchase_quantity": 0,
       "stock_display_mode": "status",
-      "stock_display": "low_stock",
+      "stock_display": "out_of_stock",
       "stock_quantity_hidden": true,
       "fulfillment_type": "auto",
       "manual_form_schema": {},
       "manual_stock_available": 0,
-      "auto_stock_available": 1,
-      "stock_status": "low_stock",
-      "is_sold_out": false,
+      "auto_stock_available": 0,
+      "stock_status": "out_of_stock",
+      "is_sold_out": true,
       "payment_channel_ids": [
         1,
         2
@@ -1073,13 +1073,13 @@
           "price_amount": "799.00",
           "manual_stock_total": 0,
           "manual_stock_sold": 0,
-          "auto_stock_available": 1,
+          "auto_stock_available": 0,
           "upstream_stock": 0,
-          "stock_status": "low_stock",
+          "stock_status": "out_of_stock",
           "stock_display_mode": "status",
-          "stock_display": "low_stock",
+          "stock_display": "out_of_stock",
           "stock_quantity_hidden": true,
-          "is_sold_out": false,
+          "is_sold_out": true,
           "is_active": true
         }
       ]
